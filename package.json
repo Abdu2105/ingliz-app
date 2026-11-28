@@ -17,7 +17,9 @@
     "test:watch": "vitest",
     "content:validate": "tsx scripts/content/validate.ts",
     "content:normalize": "tsx scripts/content/normalize.ts",
-    "check": "npm run typecheck && npm run test && npm run content:validate"
+    "check": "npm run typecheck && npm run test && npm run content:validate",
+    "icons": "tsx scripts/icons/generate.ts",
+    "e2e": "node scripts/e2e/drive.mjs"
   },
   "dependencies": {
     "idb": "^8.0.4",
@@ -27,6 +29,8 @@
   "devDependencies": {
     "@types/node": "^22.20.7",
     "fake-indexeddb": "^6.2.8",
+    "puppeteer-core": "^25.19.0",
+    "sharp": "^0.35.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vite": "^8.4.0",

@@ -1,2 +1,53 @@
-const root = document.getElementById('app');
-if (root) root.textContent = 'Inglizcha';
+import './ui/styles.css';
+import { registerSW } from 'virtual:pwa-register';
+import { App } from './app/state';
+import { fetchCourse } from './app/content';
+import { now } from './clock';
+import { openAppDb } from './storage/db';
+import { Repo } from './storage/repo';
+import { uz } from './i18n/uz';
+import { h } from './ui/dom';
+import { toast } from './ui/feedback';
+import { captureInstallPrompt, renderOnboarding } from './ui/onboarding';
+import { Shell } from './ui/shell';
+import { applyTheme } from './ui/theme';
+
+captureInstallPrompt();
+
+const root = document.getElementById('app')!;
+
+async function boot(): Promise<void> {
+  root.replaceChildren(h('div', { class: 'screen', text: uz.common.loading }));
+  let app: App;
+  try {
+    const [course, db] = await Promise.all([fetchCourse(), openAppDb()]);
+    const repo = new Repo(db);
+    app = new App(course, repo, await repo.loadAll(now()));
+  } catch (e) {
+    console.error(e);
+    root.replaceChildren(h('div', { class: 'screen' }, h('div', { class: 'banner', role: 'alert', text: uz.errors.contentFailed })));
+    return;
+  }
+  applyTheme(app.settings.theme);
+  app.onChange(() => applyTheme(app.settings.theme));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(app.settings.theme));
+  void app.speaker.init();
+  // Exposed for debugging in DevTools only.
+  (window as unknown as { inglizcha: App }).inglizcha = app;
+
+  const startShell = () => {
+    root.replaceChildren();
+    new Shell(app, root).showTab('home');
+  };
+  if (app.settings.onboarded) startShell();
+  else renderOnboarding(app, root, startShell);
+}
+
+registerSW({
+  immediate: true,
+  onOfflineReady() {
+    toast(uz.update.offlineReady);
+  },
+});
+
+void boot();

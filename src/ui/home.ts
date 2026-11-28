@@ -1,0 +1,140 @@
+/** Bosh: streak, XP, the daily-goal ring, the lesson path and the Boshlash button. */
+import { lessonState, testState, unitState } from '../engine/path';
+import { buildSession } from '../engine/session';
+import { backupReminderDue, daysSince } from '../storage/backup';
+import { uz } from '../i18n/uz';
+import { h, ICONS, svgIcon } from './dom';
+import type { Shell } from './shell';
+
+function ring(fraction: number, label: string): HTMLElement {
+  const r = 27;
+  const c = 2 * Math.PI * r;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', '64');
+  svg.setAttribute('height', '64');
+  svg.setAttribute('viewBox', '0 0 64 64');
+  svg.setAttribute('aria-hidden', 'true');
+  const mk = (stroke: string, dash?: string) => {
+    const circle = document.createElementNS(ns, 'circle');
+    circle.setAttribute('cx', '32');
+    circle.setAttribute('cy', '32');
+    circle.setAttribute('r', String(r));
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', stroke);
+    circle.setAttribute('stroke-width', '7');
+    circle.setAttribute('stroke-linecap', 'round');
+    if (dash) circle.setAttribute('stroke-dasharray', dash);
+    return circle;
+  };
+  svg.append(mk('var(--surface-2)'));
+  if (fraction > 0) svg.append(mk(fraction >= 1 ? 'var(--ok)' : 'var(--primary)', `${Math.min(1, fraction) * c} ${c}`));
+  return h('div', { class: 'ring', role: 'img', 'aria-label': `${uz.home.goalLabel}: ${label}` }, svg, h('div', { class: 'ring-label', text: label }));
+}
+
+export function renderHome(shell: Shell, el: HTMLElement): void {
+  const { app } = shell;
+  const progress = app.progress();
+  const opts = app.pathOptions();
+  const today = app.today();
+  const goal = app.settings.dailyGoalMin;
+  const minutes = Math.floor(today.activeMs / 60_000);
+  const streak = app.streak().current;
+
+  el.append(
+    h(
+      'header',
+      { class: 'home-header' },
+      h('div', { class: 'stat-chip', title: uz.home.streakLabel, 'aria-label': `${uz.home.streakLabel}: ${streak}` }, '🔥', uz.home.streak(streak)),
+      h('div', { class: 'stat-chip', title: 'XP' }, h('span', { style: { color: 'var(--gold)', display: 'inline-flex' } }, svgIcon(ICONS.star)), uz.home.xp(app.meta.xp)),
+      h('div', { class: 'spacer' }),
+      ring(today.activeMs / (goal * 60_000), uz.home.goal(minutes, goal)),
+    ),
+  );
+
+  if (backupReminderDue(app.meta, app.now())) {
+    const since = app.meta.lastBackupAt ?? app.meta.firstLessonAt!;
+    el.append(
+      h(
+        'div',
+        { class: 'banner', style: { marginBottom: '12px' } },
+        h('p', { text: uz.home.backupReminder(daysSince(since, app.now())) }),
+        h('button', { class: 'btn block', text: uz.home.backupReminderButton, on: { click: () => shell.showTab('profile') } }),
+      ),
+    );
+  }
+
+  for (const unit of app.course.units) {
+    const state = unitState(app.course, progress, unit.id, opts);
+    const section = h(
+      'section',
+      { class: `unit ${state === 'preparing' ? 'preparing' : ''}` },
+      h(
+        'div',
+        { class: 'unit-head' },
+        h('h2', { text: uz.home.unitTitle(unit.order, unit.title) }),
+        state === 'preparing' ? h('span', { class: 'badge warn', text: uz.home.preparing }) : state === 'done' ? h('span', { class: 'badge ok', text: '✓' }) : null,
+      ),
+    );
+    for (const lesson of unit.lessons) {
+      const ls = lessonState(app.course, progress, lesson.id, opts);
+      section.append(
+        h(
+          'button',
+          {
+            class: `node ${ls}`,
+            disabled: ls === 'locked',
+            'aria-label': `${uz.home.lesson(lesson.index)}: ${lesson.title ?? ''} — ${uz.home[ls]}`,
+            on: { click: () => shell.start({ kind: 'lesson', lessonId: lesson.id }) },
+          },
+          h('span', { class: 'dot' }, ls === 'done' ? svgIcon(ICONS.check) : ls === 'locked' ? svgIcon(ICONS.lock) : String(lesson.index)),
+          h('span', null, h('div', { style: { fontWeight: '700' }, text: uz.home.lesson(lesson.index) }), lesson.title ? h('div', { class: 'small muted', text: lesson.title }) : null),
+        ),
+      );
+    }
+    if (unit.playable) {
+      const ts = testState(app.course, progress, unit.id, opts);
+      const best = progress.units.get(unit.id)?.bestScore;
+      section.append(
+        h(
+          'button',
+          {
+            class: `node ${ts}`,
+            disabled: ts === 'locked',
+            'aria-label': `${uz.home.unitTest} — ${uz.home[ts]}`,
+            on: { click: () => shell.start({ kind: 'test', unitId: unit.id }) },
+          },
+          h('span', { class: 'dot' }, ts === 'done' ? svgIcon(ICONS.check) : ts === 'locked' ? svgIcon(ICONS.lock) : '★'),
+          h('span', null, h('div', { style: { fontWeight: '700' }, text: uz.home.unitTest }), best !== undefined ? h('div', { class: 'small muted', text: uz.common.percent(best) }) : null),
+        ),
+      );
+    }
+    el.append(section);
+  }
+
+  const plan = buildSession(app.course, progress, app.now(), opts);
+  const sub = plan.reviews.length
+    ? plan.next
+      ? plan.next.kind === 'test'
+        ? uz.home.startReviewsThenTest(plan.reviews.length)
+        : uz.home.startReviews(plan.reviews.length)
+      : uz.home.startReviewsOnly(plan.reviews.length)
+    : plan.next
+      ? plan.next.kind === 'test'
+        ? uz.home.startTest
+        : uz.home.startLesson
+      : plan.practice.length
+        ? uz.home.startPractice
+        : uz.home.nothing;
+  el.append(
+    h(
+      'div',
+      { class: 'start-wrap' },
+      h(
+        'button',
+        { class: 'btn primary block big', on: { click: () => shell.boshlash() } },
+        h('span', null, h('div', { text: uz.home.start }), h('div', { class: 'small', style: { fontWeight: '500' }, text: sub })),
+      ),
+    ),
+  );
+}

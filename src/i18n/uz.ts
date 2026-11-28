@@ -42,6 +42,7 @@ export const uz = {
     goalLabel: 'Bugungi maqsad',
     start: 'Boshlash',
     startReviews: (n: number) => `${n} ta takrorlash, keyin yangi dars`,
+    startReviewsThenTest: (n: number) => `${n} ta takrorlash, keyin boʻlim testi`,
     startReviewsOnly: (n: number) => `${n} ta takrorlash`,
     startLesson: 'Yangi dars',
     startTest: 'Boʻlim testi',
@@ -241,6 +242,13 @@ export const uz = {
     streak: (days: number, minutes: number) => `🔥 ${days} kun ketma-ket · bugun ${minutes} daq`,
     words: (n: number) => `✅ ${n} soʻz oʻrganildi`,
     qiyin: (words: string[]) => `⚠️ Qiyin soʻzlar: ${words.join(', ')}`,
+  },
+
+  explain: {
+    spelling: 'Maʼno toʻgʻri, faqat bitta harf xato.',
+    otherWord: (en: string, meaning: string) => `“${en}” — “${meaning}” degani.`,
+    otherMeaning: (meaning: string, en: string) => `“${meaning}” inglizcha “${en}” boʻladi.`,
+    grammarTopic: (title: string) => `Grammatika qoidasini eslang: ${title}. Uni “Grammatika” boʻlimida qayta oʻqishingiz mumkin.`,
   },
 
   errors: {

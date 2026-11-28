@@ -36,6 +36,7 @@ export function waitForVoices(synth: SynthLike, timeoutMs = VOICE_WAIT_MS): Prom
 export class Speaker {
   private voice: SpeechSynthesisVoice | null = null;
   private ready: Promise<boolean> | null = null;
+  private checked = false;
 
   constructor(
     private accent: Accent,
@@ -44,12 +45,14 @@ export class Speaker {
       : null,
   ) {}
 
-  /** Resolves true when an English voice exists. */
+  /** Resolves true when an English voice exists. A "no voice" answer is re-checked next time, since voices can load late. */
   init(): Promise<boolean> {
-    if (!this.ready) {
+    if (!this.ready || (this.checked && !this.voice)) {
+      this.checked = false;
       this.ready = this.synth
         ? waitForVoices(this.synth).then((voices) => {
             this.voice = pickVoice(voices, this.accent);
+            this.checked = true;
             return this.voice !== null;
           })
         : Promise.resolve(false);
