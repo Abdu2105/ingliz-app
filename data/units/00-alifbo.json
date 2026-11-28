@@ -1,0 +1,12 @@
+{
+  "id": "u00",
+  "title": "Alifbo va tovushlar",
+  "order": 0,
+  "cefr": "A1",
+  "grammar": [],
+  "lessons": [
+    { "id": "u00l1", "title": "A, B, C, D harflari", "letters": ["a", "b", "c", "d"] },
+    { "id": "u00l2", "title": "E, F, G, H harflari", "letters": ["e", "f", "g", "h"] },
+    { "id": "u00l3", "title": "Qiyin tovushlar", "sounds": ["th", "w-v", "i-ii"] }
+  ]
+}

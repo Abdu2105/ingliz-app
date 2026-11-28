@@ -1,0 +1,25 @@
+{
+  "id": "to-be-1",
+  "title": "I am, you are",
+  "status": "approved",
+  "explanation": "Oʻzbek tilida “Men Aliman” deymiz: “-man” qoʻshimchasi ismga qoʻshiladi. Ingliz tilida buning oʻrniga alohida soʻz turadi: I am Ali. “I” (men) bilan doim “am” ishlatiladi. “You” (siz, sen) bilan esa “are” ishlatiladi: You are Tom. Ingliz tilida “siz” va “sen” farqi yoʻq — ikkalasi ham “you”. “I” soʻzi gapning qayerida boʻlmasin, doim katta harf bilan yoziladi.",
+  "examples": [
+    { "en": "I am Ali.", "uz": "Men Aliman." },
+    { "en": "You are Anna.", "uz": "Siz Annasiz." },
+    { "en": "I'm Tom. You're Anna.", "uz": "Men Tomman. Siz Annasiz." },
+    { "en": "You are my friend.", "uz": "Sen mening doʻstimsan." }
+  ],
+  "exercises": [
+    { "id": "to-be-1-e1", "type": "build", "uz": "Men Aliman.", "en": "I am Ali.", "accept": ["I'm Ali."] },
+    { "id": "to-be-1-e2", "type": "build", "uz": "Siz Annasiz.", "en": "You are Anna.", "accept": ["You're Anna."] },
+    {
+      "id": "to-be-1-e3",
+      "type": "build",
+      "uz": "Salom, men Tomman.",
+      "en": "Hello, I am Tom.",
+      "accept": ["Hello, I'm Tom.", "Hi, I am Tom.", "Hi, I'm Tom."],
+      "distractors": ["are", "you"]
+    }
+  ],
+  "note": ""
+}

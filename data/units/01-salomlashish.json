@@ -1,0 +1,39 @@
+{
+  "id": "u01",
+  "title": "Salomlashish",
+  "order": 1,
+  "cefr": "A1",
+  "grammar": ["to-be-1"],
+  "lessons": [
+    {
+      "id": "u01l1",
+      "title": "Salom va xayr",
+      "words": ["hello", "goodbye", "yes", "no", "thank-you"],
+      "extra": [
+        { "id": "u01l1b1", "type": "build", "uz": "Ha, rahmat.", "en": "Yes, thank you.", "accept": ["Yes, thanks."] },
+        {
+          "id": "u01l1b2",
+          "type": "build",
+          "uz": "Yoʻq, rahmat. Xayr!",
+          "en": "No, thank you. Goodbye!",
+          "accept": ["No, thanks. Goodbye!", "No, thank you. Bye!", "No, thanks. Bye!"]
+        }
+      ]
+    },
+    {
+      "id": "u01l2",
+      "title": "Men va siz",
+      "words": ["i", "you", "name", "sorry", "please"],
+      "grammar": "to-be-1",
+      "extra": [
+        {
+          "id": "u01l2b1",
+          "type": "build",
+          "uz": "Salom, mening ismim Ali.",
+          "en": "Hello, my name is Ali.",
+          "accept": ["Hi, my name is Ali."]
+        }
+      ]
+    }
+  ]
+}
