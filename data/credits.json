@@ -1,0 +1,64 @@
+{
+  "sources": [
+    {
+      "id": "cefrj",
+      "name": "CEFR-J Wordlist Version 1.6",
+      "url": "https://www.cefr-j.org/download.html",
+      "licence": "Iqtibos bilan bepul",
+      "use": "A1 soʻzlarini tanlash",
+      "citation": "CEFR-J Wordlist Version 1.6, Tono Laboratory, TUFS"
+    },
+    {
+      "id": "ngsl",
+      "name": "New General Service List 1.2",
+      "url": "https://www.newgeneralservicelist.com",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "use": "soʻzlar chastotasi"
+    },
+    {
+      "id": "tatoeba",
+      "name": "Tatoeba",
+      "url": "https://tatoeba.org",
+      "licence": "CC BY 2.0 FR",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "use": "misol gaplar"
+    },
+    {
+      "id": "wiktionary",
+      "name": "Wiktionary (kaikki.org orqali)",
+      "url": "https://kaikki.org",
+      "licence": "CC BY-SA",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "use": "IPA talaffuz yozuvi"
+    },
+    {
+      "id": "cmudict",
+      "name": "CMU Pronouncing Dictionary",
+      "url": "https://github.com/cmusphinx/cmudict",
+      "licence": "BSD",
+      "use": "IPA (zaxira manba)"
+    },
+    {
+      "id": "lingualibre",
+      "name": "Lingua Libre (Wikimedia Commons)",
+      "url": "https://lingualibre.org",
+      "licence": "CC BY-SA",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "use": "0-boʻlim yozib olingan ovozlari"
+    },
+    {
+      "id": "openoregon",
+      "name": "A Digital Workbook for Beginning ESOL (Open Oregon)",
+      "url": "https://openoregon.pressbooks.pub",
+      "licence": "CC BY",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "grammatika mavzulari gʻoyalari"
+    }
+  ],
+  "contributors": [
+    { "name": "Abdurrohim", "role": "kontent muallifi va tahrirchi" },
+    { "name": "Claude (Anthropic)", "role": "tarjima va tushuntirish qoralamalari" }
+  ],
+  "files": []
+}
