@@ -1,0 +1,447 @@
+/**
+ * Lesson, review and unit-test composition, and exercise generation with distractors.
+ * See docs/LEARNING.md "Lesson composition" and "Exercise types".
+ */
+import type { Course, CourseLesson } from '../content/loader';
+import type { HandExercise, Letter, Sound, SoundWord, Word } from '../content/schema';
+import { itemKey, parseItemKey, type ItemKey } from './items';
+import { shuffle, type Rng } from './rng';
+import { directionOf, type CardRecord, type ExerciseType } from './srs';
+
+export type Exercise =
+  | { type: 'choiceEnUz'; item: ItemKey; en: string; options: string[]; answer: string }
+  | { type: 'choiceUzEn'; item: ItemKey; uz: string; options: string[]; answer: string }
+  | { type: 'listen'; item: ItemKey; audio: string; options: string[]; answer: string }
+  | { type: 'typeUzEn'; item: ItemKey; uz: string; accepted: string[] }
+  | {
+      type: 'build';
+      item: ItemKey;
+      uz: string;
+      /** All tiles, shuffled: the sentence words plus distractors. */
+      tiles: string[];
+      /** The sentence words in the right order. */
+      answerTiles: string[];
+      accepted: string[];
+    }
+  | {
+      type: 'sound';
+      item: ItemKey;
+      /**
+       * letterName: hear a letter's name, pick the letter;
+       * firstLetter: hear a word, pick its first letter;
+       * pair: hear one word of a minimal pair, pick it.
+       */
+      prompt: 'letterName' | 'firstLetter' | 'pair';
+      /** Text to speak. */
+      audio: string;
+      options: string[];
+      answer: string;
+    };
+
+export interface MatchPair {
+  en: string;
+  uz: string;
+}
+
+export type Step =
+  | { kind: 'grammar'; topicId: string }
+  | { kind: 'flashcard'; item: ItemKey }
+  | { kind: 'exercise'; exercise: Exercise }
+  | { kind: 'match'; pairs: MatchPair[] };
+
+export interface ComposeContext {
+  course: Course;
+  /** Items the learner has already met (have cards). Distractors come from these. */
+  introduced: ReadonlySet<ItemKey>;
+  rng: Rng;
+  /** False when the device has no English voice: listening exercises are replaced. */
+  audio: boolean;
+}
+
+export const LESSON_EXERCISES = { min: 12, target: 14, max: 16 } as const;
+export const MATCH_PAIRS = 5;
+export const OPTIONS = 4;
+export const BUILD_DISTRACTORS = 2;
+export const UNIT_TEST_PASS = 0.8;
+
+export function exerciseType(e: Exercise): ExerciseType {
+  return e.type;
+}
+
+// ---------------------------------------------------------------------------
+// Distractors
+
+/** Unit id of every word in a playable lesson. */
+function wordUnits(course: Course): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const l of course.lessons.values()) for (const w of l.words) if (!m.has(w)) m.set(w, l.unitId);
+  return m;
+}
+
+const lower = (s: string) => s.trim().toLowerCase();
+
+/**
+ * Up to `count` words to use as wrong options for `targetId`: already-introduced words first,
+ * preferring the same unit, then the same part of speech. Words sharing an Uzbek meaning or the
+ * English form with the target (or with each other) are skipped.
+ */
+export function pickDistractorWords(targetId: string, count: number, ctx: ComposeContext): Word[] {
+  const { course } = ctx;
+  const target = course.words.get(targetId);
+  if (!target) return [];
+  const units = wordUnits(course);
+  const targetUnit = units.get(targetId);
+  const usedUz = new Set(target.uz.map(lower));
+  const usedEn = new Set([lower(target.en)]);
+  const candidates = [...course.words.values()].filter((w) => w.id !== targetId && units.has(w.id));
+  const scored = candidates.map((w) => ({
+    w,
+    introduced: ctx.introduced.has(itemKey('word', w.id)),
+    score: (units.get(w.id) === targetUnit ? 2 : 0) + (w.pos === target.pos ? 1 : 0) + ctx.rng() * 0.5,
+  }));
+  scored.sort((a, b) => Number(b.introduced) - Number(a.introduced) || b.score - a.score);
+  const out: Word[] = [];
+  for (const { w } of scored) {
+    if (out.length >= count) break;
+    if (usedEn.has(lower(w.en)) || w.uz.some((u) => usedUz.has(lower(u)))) continue;
+    out.push(w);
+    usedEn.add(lower(w.en));
+    for (const u of w.uz) usedUz.add(lower(u));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Exercise builders
+
+type WordExerciseType = 'choiceEnUz' | 'choiceUzEn' | 'listen' | 'typeUzEn';
+
+export function wordExercise(type: WordExerciseType, word: Word, ctx: ComposeContext): Exercise {
+  const item = itemKey('word', word.id);
+  const uz = word.uz.join(', ');
+  if (type === 'typeUzEn') return { type, item, uz, accepted: word.acceptEn };
+  const others = pickDistractorWords(word.id, OPTIONS - 1, ctx);
+  if (type === 'choiceEnUz') {
+    const answer = word.uz[0]!;
+    return { type, item, en: word.en, answer, options: shuffle([answer, ...others.map((w) => w.uz[0]!)], ctx.rng) };
+  }
+  const options = shuffle([word.en, ...others.map((w) => w.en)], ctx.rng);
+  if (type === 'choiceUzEn') return { type, item, uz, answer: word.en, options };
+  return { type, item, audio: word.en, answer: word.en, options };
+}
+
+function tokenize(sentence: string): string[] {
+  return sentence
+    .split(/\s+/)
+    .map((t) => t.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, ''))
+    .filter(Boolean);
+}
+
+export function buildExercise(ex: HandExercise, ctx: ComposeContext): Exercise {
+  const answerTiles = tokenize(ex.en);
+  const inSentence = new Set(answerTiles.map(lower));
+  let distractors = ex.distractors?.slice(0, BUILD_DISTRACTORS) ?? [];
+  if (distractors.length < BUILD_DISTRACTORS) {
+    const pool = [...ctx.course.words.values()]
+      .filter((w) => !/\s/.test(w.en) && !inSentence.has(lower(w.en)))
+      .map((w) => ({ en: w.en, introduced: ctx.introduced.has(itemKey('word', w.id)), r: ctx.rng() }))
+      .sort((a, b) => Number(b.introduced) - Number(a.introduced) || a.r - b.r)
+      .map((x) => x.en);
+    for (const fallback of ['the', 'a', 'and', 'to']) if (!inSentence.has(fallback)) pool.push(fallback);
+    for (const en of pool) {
+      if (distractors.length >= BUILD_DISTRACTORS) break;
+      if (!distractors.map(lower).includes(lower(en))) distractors = [...distractors, en];
+    }
+  }
+  return {
+    type: 'build',
+    item: itemKey('exercise', ex.id),
+    uz: ex.uz,
+    answerTiles,
+    tiles: shuffle([...answerTiles, ...distractors], ctx.rng),
+    accepted: [ex.en, ...ex.accept],
+  };
+}
+
+const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
+
+/** Text to speak for a letter's name. An uppercase letter makes TTS say the name, not the article. */
+export function letterSpeech(letterId: string): string {
+  return letterId.toUpperCase();
+}
+
+function letterOptions(answer: string, ctx: ComposeContext): string[] {
+  const introduced = [...ctx.course.letters.keys()].filter((l) => l !== answer && ctx.introduced.has(itemKey('letter', l)));
+  const rest = ALPHABET.filter((l) => l !== answer && !introduced.includes(l));
+  const picked = [...shuffle(introduced, ctx.rng), ...shuffle(rest, ctx.rng)].slice(0, OPTIONS - 1);
+  return shuffle([answer, ...picked], ctx.rng);
+}
+
+function letterExercise(prompt: 'letterName' | 'firstLetter', letter: Letter, ctx: ComposeContext): Exercise {
+  return {
+    type: 'sound',
+    item: itemKey('letter', letter.id),
+    prompt,
+    audio: prompt === 'letterName' ? letterSpeech(letter.id) : letter.example.en,
+    answer: letter.id,
+    options: letterOptions(letter.id, ctx),
+  };
+}
+
+/** Listen to a letter's example word and pick it among other letters' example words. */
+function letterListenExercise(letter: Letter, ctx: ComposeContext): Exercise {
+  const answer = letter.example.en;
+  const others = [...ctx.course.letters.values()]
+    .filter((l) => l.id !== letter.id && l.example.en !== answer)
+    .map((l) => ({ en: l.example.en, introduced: ctx.introduced.has(itemKey('letter', l.id)), r: ctx.rng() }))
+    .sort((a, b) => Number(b.introduced) - Number(a.introduced) || a.r - b.r)
+    .map((x) => x.en);
+  for (const w of ctx.course.words.values()) if (w.en !== answer && !others.includes(w.en)) others.push(w.en);
+  return {
+    type: 'listen',
+    item: itemKey('letter', letter.id),
+    audio: answer,
+    answer,
+    options: shuffle([answer, ...others.slice(0, OPTIONS - 1)], ctx.rng),
+  };
+}
+
+function pairExercise(sound: Sound, pair: [SoundWord, SoundWord], side: 0 | 1, ctx: ComposeContext): Exercise {
+  const answer = pair[side].en;
+  return {
+    type: 'sound',
+    item: itemKey('sound', sound.id),
+    prompt: 'pair',
+    audio: answer,
+    answer,
+    options: shuffle([pair[0].en, pair[1].en], ctx.rng),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Ordering
+
+/** Random order that avoids the same item twice in a row where possible. */
+function spread(list: Exercise[], ctx: ComposeContext, prev?: ItemKey): Exercise[] {
+  const remaining = shuffle(list, ctx.rng);
+  const out: Exercise[] = [];
+  let last = prev;
+  while (remaining.length) {
+    // Take the item with the most copies left (that is not the previous one), so copies never pile up at the end.
+    const left = new Map<ItemKey, number>();
+    for (const e of remaining) left.set(e.item, (left.get(e.item) ?? 0) + 1);
+    let i = -1;
+    remaining.forEach((e, j) => {
+      if (e.item === last) return;
+      if (i < 0 || left.get(e.item)! > left.get(remaining[i]!.item)!) i = j;
+    });
+    if (i < 0) i = 0;
+    const [e] = remaining.splice(i, 1);
+    out.push(e!);
+    last = e!.item;
+  }
+  return out;
+}
+
+function chain(phases: Exercise[][], ctx: ComposeContext): Exercise[] {
+  const out: Exercise[] = [];
+  for (const phase of phases) out.push(...spread(phase, ctx, out[out.length - 1]?.item));
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Lessons
+
+function matchPairs(primary: MatchPair[], ctx: ComposeContext): MatchPair[] {
+  const out: MatchPair[] = [];
+  const en = new Set<string>();
+  const uz = new Set<string>();
+  const add = (p: MatchPair) => {
+    if (out.length >= MATCH_PAIRS || en.has(lower(p.en)) || uz.has(lower(p.uz))) return;
+    out.push(p);
+    en.add(lower(p.en));
+    uz.add(lower(p.uz));
+  };
+  primary.forEach(add);
+  const padding = shuffle(
+    [...ctx.course.words.values()].filter((w) => ctx.introduced.has(itemKey('word', w.id))),
+    ctx.rng,
+  );
+  for (const w of padding) add({ en: w.en, uz: w.uz[0]! });
+  return out.length >= 2 ? out : [];
+}
+
+function wordLessonExercises(lesson: CourseLesson, ctx: ComposeContext): Exercise[] {
+  const { course } = ctx;
+  const words = lesson.words.map((id) => course.words.get(id)!);
+  const recognitionA = words.map((w) => wordExercise('choiceEnUz', w, ctx));
+  const typing = words.map((w) => wordExercise('typeUzEn', w, ctx));
+  const builds = lesson.exercises.map((e) => buildExercise(e, ctx));
+
+  // Extra recognition: listen and choiceUzEn, alternating so both types appear early.
+  const round1: Exercise[] = [];
+  const round2: Exercise[] = [];
+  words.forEach((w, i) => {
+    const order: WordExerciseType[] = ctx.audio ? (i % 2 === 0 ? ['listen', 'choiceUzEn'] : ['choiceUzEn', 'listen']) : ['choiceUzEn'];
+    round1.push(wordExercise(order[0]!, w, ctx));
+    if (order[1]) round2.push(wordExercise(order[1], w, ctx));
+  });
+  const fillPool = [...round1, ...round2];
+  const base = recognitionA.length + typing.length + builds.length;
+  const want = Math.max(LESSON_EXERCISES.target - base, Math.min(2, fillPool.length));
+  const fillCount = Math.max(0, Math.min(want, LESSON_EXERCISES.max - base, fillPool.length));
+  const fill = fillPool.slice(0, fillCount);
+
+  // Pad short (e.g. grammar) lessons with recognition drills on words met earlier in the unit.
+  const padding: Exercise[] = [];
+  if (base + fill.length < LESSON_EXERCISES.min) {
+    const unit = course.units.find((u) => u.id === lesson.unitId)!;
+    const inLesson = new Set(lesson.words);
+    const known = unit.lessons
+      .flatMap((l) => l.words)
+      .filter((w) => !inLesson.has(w) && ctx.introduced.has(itemKey('word', w)));
+    const types: WordExerciseType[] = ctx.audio ? ['choiceEnUz', 'listen', 'choiceUzEn'] : ['choiceEnUz', 'choiceUzEn'];
+    const pool = shuffle([...new Set(known)], ctx.rng);
+    for (let round = 0; round < 2 && base + fill.length + padding.length < LESSON_EXERCISES.min; round++) {
+      for (const id of pool) {
+        if (base + fill.length + padding.length >= LESSON_EXERCISES.min) break;
+        padding.push(wordExercise(types[(padding.length + round) % types.length]!, course.words.get(id)!, ctx));
+      }
+    }
+  }
+  return chain([recognitionA, [...fill, ...padding], typing, builds], ctx);
+}
+
+function letterLessonExercises(lesson: CourseLesson, ctx: ComposeContext): Exercise[] {
+  const letters = lesson.letters.map((id) => ctx.course.letters.get(id)!);
+  const names = letters.map((l) => letterExercise('letterName', l, ctx));
+  const listens = ctx.audio ? letters.map((l) => letterListenExercise(l, ctx)) : [];
+  const firsts = letters.map((l) => letterExercise('firstLetter', l, ctx));
+  return chain([names, listens, firsts], ctx);
+}
+
+function soundLessonExercises(lesson: CourseLesson, ctx: ComposeContext): Exercise[] {
+  const sounds = lesson.sounds.map((id) => ctx.course.sounds.get(id)!);
+  const first: Exercise[] = [];
+  const second: Exercise[] = [];
+  for (const s of sounds) {
+    for (const pair of s.pairs) {
+      const side: 0 | 1 = ctx.rng() < 0.5 ? 0 : 1;
+      first.push(pairExercise(s, pair, side, ctx));
+      second.push(pairExercise(s, pair, side === 0 ? 1 : 0, ctx));
+    }
+  }
+  const extra = shuffle(second, ctx.rng).slice(0, Math.max(0, LESSON_EXERCISES.target - first.length));
+  return chain([first, extra], ctx);
+}
+
+function withLesson(ctx: ComposeContext, lesson: CourseLesson): ComposeContext {
+  return { ...ctx, introduced: new Set([...ctx.introduced, ...lesson.items]) };
+}
+
+export function composeLesson(lessonId: string, baseCtx: ComposeContext): Step[] {
+  const lesson = baseCtx.course.lessons.get(lessonId);
+  if (!lesson) throw new Error(`unknown lesson ${lessonId}`);
+  const ctx = withLesson(baseCtx, lesson);
+  const { course } = ctx;
+  const steps: Step[] = [];
+  if (lesson.grammar) steps.push({ kind: 'grammar', topicId: lesson.grammar });
+  for (const item of lesson.items) {
+    if (parseItemKey(item).kind !== 'exercise') steps.push({ kind: 'flashcard', item });
+  }
+
+  const exercises: Exercise[] = [];
+  const pairs: MatchPair[] = [];
+  if (lesson.letters.length) {
+    exercises.push(...letterLessonExercises(lesson, ctx));
+    for (const id of lesson.letters) {
+      const l = course.letters.get(id)!;
+      pairs.push({ en: l.example.en, uz: l.example.uz });
+    }
+  }
+  if (lesson.sounds.length) {
+    exercises.push(...soundLessonExercises(lesson, ctx));
+    for (const id of lesson.sounds) {
+      for (const [a, b] of course.sounds.get(id)!.pairs) pairs.push({ en: a.en, uz: a.uz }, { en: b.en, uz: b.uz });
+    }
+  }
+  if (lesson.words.length || lesson.exercises.length) {
+    exercises.push(...wordLessonExercises(lesson, ctx));
+    for (const id of lesson.words) {
+      const w = course.words.get(id)!;
+      pairs.push({ en: w.en, uz: w.uz[0]! });
+    }
+  }
+  for (const e of exercises) steps.push({ kind: 'exercise', exercise: e });
+  const match = matchPairs(pairs, ctx);
+  if (match.length) steps.push({ kind: 'match', pairs: shuffle(match, ctx.rng) });
+  return steps;
+}
+
+// ---------------------------------------------------------------------------
+// Reviews and practice
+
+/** One exercise for an item, chosen by its card's direction. */
+export function reviewExercise(key: ItemKey, card: CardRecord | undefined, ctx: ComposeContext): Exercise | null {
+  const { kind, id } = parseItemKey(key);
+  const { course } = ctx;
+  switch (kind) {
+    case 'word': {
+      const w = course.words.get(id);
+      if (!w) return null;
+      if (directionOf(card) === 'recall') return wordExercise('typeUzEn', w, ctx);
+      const types: WordExerciseType[] = ctx.audio ? ['choiceEnUz', 'listen', 'choiceUzEn'] : ['choiceEnUz', 'choiceUzEn'];
+      return wordExercise(types[Math.floor(ctx.rng() * types.length)]!, w, ctx);
+    }
+    case 'exercise': {
+      const e = course.exercises.get(id);
+      return e ? buildExercise(e, ctx) : null;
+    }
+    case 'letter': {
+      const l = course.letters.get(id);
+      return l ? letterExercise(ctx.rng() < 0.5 ? 'letterName' : 'firstLetter', l, ctx) : null;
+    }
+    case 'sound': {
+      const s = course.sounds.get(id);
+      if (!s) return null;
+      const pair = s.pairs[Math.floor(ctx.rng() * s.pairs.length)]!;
+      return pairExercise(s, pair, ctx.rng() < 0.5 ? 0 : 1, ctx);
+    }
+  }
+}
+
+export function composeReview(keys: ItemKey[], cards: ReadonlyMap<ItemKey, CardRecord>, ctx: ComposeContext): Exercise[] {
+  return keys.flatMap((k) => {
+    const e = reviewExercise(k, cards.get(k), ctx);
+    return e ? [e] : [];
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Unit test
+
+export function composeUnitTest(unitId: string, ctx: ComposeContext): Exercise[] {
+  const unit = ctx.course.units.find((u) => u.id === unitId);
+  if (!unit) throw new Error(`unknown unit ${unitId}`);
+  const out: Exercise[] = [];
+  const types: WordExerciseType[] = ctx.audio
+    ? ['choiceEnUz', 'listen', 'choiceUzEn', 'typeUzEn']
+    : ['choiceEnUz', 'choiceUzEn', 'typeUzEn'];
+  const words = shuffle([...new Set(unit.lessons.flatMap((l) => l.words))], ctx.rng);
+  words.forEach((id, i) => out.push(wordExercise(types[i % types.length]!, ctx.course.words.get(id)!, ctx)));
+  for (const l of unit.lessons) for (const e of l.exercises) out.push(buildExercise(e, ctx));
+  for (const l of unit.lessons) {
+    l.letters.forEach((id, i) => out.push(letterExercise(i % 2 === 0 ? 'letterName' : 'firstLetter', ctx.course.letters.get(id)!, ctx)));
+    for (const id of l.sounds) {
+      const s = ctx.course.sounds.get(id)!;
+      shuffle(s.pairs, ctx.rng)
+        .slice(0, 2)
+        .forEach((pair) => out.push(pairExercise(s, pair, ctx.rng() < 0.5 ? 0 : 1, ctx)));
+    }
+  }
+  return spread(out, ctx);
+}
+
+export function testPassed(correct: number, total: number): boolean {
+  return total > 0 && correct / total >= UNIT_TEST_PASS;
+}
