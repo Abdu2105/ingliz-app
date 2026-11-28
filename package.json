@@ -1,0 +1,37 @@
+{
+  "name": "ingliz-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Inglizcha — English from zero for Uzbek speakers (offline PWA)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "content:validate": "tsx scripts/content/validate.ts",
+    "content:normalize": "tsx scripts/content/normalize.ts",
+    "check": "npm run typecheck && npm run test && npm run content:validate"
+  },
+  "dependencies": {
+    "idb": "^8.0.4",
+    "ts-fsrs": "^5.4.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "fake-indexeddb": "^6.2.8",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
+  }
+}

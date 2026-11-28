@@ -1,0 +1,102 @@
+# Content
+
+All course content is JSON under `data/`, edited on a computer and shipped by redeploying. The zod schemas in `src/content/schema.ts` are the single source of truth for its shape: the app loader and every content script import them.
+
+## Files
+
+```
+data/
+  words.json            all words
+  units/NN-slug.json    one file per unit (00-alifbo, 01-salomlashish, …)
+  grammar/slug.json     one file per grammar topic
+  sounds.json           unit 0: letters, sounds, minimal pairs
+  credits.json          sources, licences, contributors (rendered by "Mualliflar va manbalar")
+  LICENSE               CC BY-SA 4.0
+```
+
+Illustrative shapes (the schema file is authoritative once it exists):
+
+```jsonc
+// words.json element
+{ "id": "hello", "en": "hello", "pos": "interj",
+  "ipa": { "us": "həˈloʊ", "gb": "həˈləʊ" }, "uzRead": "xelou",
+  "uz": ["salom"], "acceptEn": ["hello", "hi"],
+  "examples": [{ "en": "Hello, Tom!", "uz": "Salom, Tom!", "source": { "tatoeba": 12345 } }],
+  "cefr": "A1", "lists": ["cefrj", "ngsl"], "status": "approved", "note": "" }
+
+// units/01-salomlashish.json
+{ "id": "u01", "title": "Salomlashish", "order": 1, "cefr": "A1", "grammar": ["to-be-1"],
+  "lessons": [{ "id": "u01l1", "words": ["hello", "goodbye", "yes", "no"],
+                "extra": [{ "id": "u01l1b1", "type": "build",
+                            "uz": "Salom, mening ismim Ali.", "en": "Hello, my name is Ali.",
+                            "accept": [] }] }] }
+
+// grammar/to-be-1.json
+{ "id": "to-be-1", "title": "I am, you are", "status": "approved",
+  "explanation": "3–6 short Uzbek sentences, incl. a comparison with Uzbek",
+  "examples": [{ "en": "I am Ali.", "uz": "Men Aliman." }],
+  "exercises": [{ "id": "to-be-1-e1", "type": "build", "uz": "…", "en": "…", "accept": [] }] }
+```
+
+Example sentences without a Tatoeba source carry `"source": { "author": "claude" }`.
+
+## Status and gating
+
+`status` is one of `draft | fix | approved` on words and grammar topics.
+- The app only shows approved content.
+- A unit is playable only when every word and grammar topic it references is approved. Otherwise it shows as "Tayyorlanmoqda".
+- `content:validate` fails on:
+  - schema errors;
+  - dangling ids;
+  - duplicate ids or English headwords;
+  - a word with no Uzbek meaning or no example;
+  - Cyrillic characters in any Uzbek field (`/[Ѐ-ӿ]/`);
+  - non-normalised apostrophes.
+
+## Pipeline (npm scripts)
+
+| script | does |
+|---|---|
+| `content:fetch` | downloads the raw sources into `sources/` (git-ignored; the raw lists are never committed). URLs and versions live in `scripts/content/sources.ts`. |
+| `content:build` | selects A1 words, assigns them to units/lessons per the approved unit plan, attaches Tatoeba example candidates, and writes or updates entries as `draft` without overwriting approved fields |
+| `content:normalize` | rewrites Uzbek apostrophes to their proper characters |
+| `review:export` | writes `review.csv` covering every `draft`/`fix` item |
+| `review:import` | reads the owner's decisions back into `data/` |
+| `content:validate` | all checks above; part of `npm run check` |
+
+**Translations, uzRead and Uzbek explanations** are written by Claude Code during the working session, directly into the data files as `draft`. No script calls an LLM API.
+
+**review.csv**
+- Columns: `kind` (word | example | grammar), `id`, `en`, `uz`, `uzRead`, `ipa_us`, `example_en`, `example_uz`, `status`, `comment`.
+- The owner fills `status` with `ok` or `fix` and writes a reason in `comment`.
+- Write the file as UTF-8 **with BOM** and CRLF, so Excel on Windows shows Uzbek characters correctly. Import must also accept files re-saved by Excel or Google Sheets.
+- On import, `ok` → `approved`; `fix` → status `fix` with the comment kept in `note` for the next drafting pass.
+
+## Uzbek writing rules
+
+- Latin script only. Use `oʻ gʻ` with U+02BB (ʻ) and the tutuq belgisi with U+02BC (ʼ). `content:normalize` converts `' ’ \`` after o/g to ʻ and elsewhere to ʼ.
+- Address the learner as **siz**. Keep the tone warm and plain, with short sentences.
+- **Meanings** give the 1–3 senses that match the A1 use of the English word, most common first.
+- **Word choice**: use the everyday Uzbek word, even when it is an established loan (*telefon*, *mashina*). Use a native Uzbek word over a Russian loan when both are common.
+- **Translation risks** to check on every entry:
+  1. wrong sense;
+  2. Russian loan where an Uzbek word is normal, or the reverse;
+  3. sen/siz mismatch in example sentences;
+  4. Cyrillic letters slipping in.
+- **uzRead** follows one mapping table from English sounds to Uzbek Latin approximations, kept in this file under "uzRead mapping" once the owner approves it. Mark sounds Uzbek lacks (/θ/, /ð/, /w/, /æ/) consistently and never silently merge them.
+
+## Sources and licences
+
+| source | use | licence / condition |
+|---|---|---|
+| CEFR-J Wordlist v1.6 — https://www.cefr-j.org/download.html | A1 word selection | free with citation: "CEFR-J Wordlist Version 1.6, Tono Laboratory, TUFS" |
+| NGSL 1.2 — https://www.newgeneralservicelist.com | frequency, gap-filling | CC BY-SA 4.0 |
+| Tatoeba — https://tatoeba.org | example sentences (~577 Uzbek sentences linked to English; most Uzbek examples are drafted) | CC BY 2.0 FR; credit each sentence with a link `https://tatoeba.org/en/sentences/show/{id}`. Audio only where marked CC BY / CC BY-SA |
+| Wiktionary via kaikki.org | IPA; meaning hints (messy, mixed scripts; never copied as-is) | CC BY-SA |
+| CMUdict | IPA fallback (ARPAbet → IPA) | BSD-style |
+| Lingua Libre (Wikimedia Commons, `Category:Lingua_Libre_pronunciation-eng`) | unit 0 recordings | CC BY-SA; per-file attribution in `credits.json` |
+| Open Oregon "A Digital Workbook for Beginning ESOL" | grammar scope and ideas; rewritten in Uzbek | CC BY |
+
+Never use Oxford 3000/5000, Cambridge English Vocabulary Profile, SUBTLEX or Forvo: their licences do not allow reuse here.
+
+Data derived from CC BY-SA sources stays CC BY-SA. That is why `data/` carries its own licence and the app has a credits screen.
