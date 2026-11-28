@@ -40,6 +40,13 @@ Illustrative shapes (the schema file is authoritative once it exists):
 
 Example sentences without a Tatoeba source carry `"source": { "author": "claude" }`.
 
+Conventions the validator enforces:
+- A unit file is named `NN-slug.json` where `NN` equals the unit's `order`; a grammar file is named `<id>.json`.
+- Exercise ids are global across units and grammar files. Use `<lessonId>b<n>` for a lesson's builds and `<grammarId>-e<n>` for a topic's exercises.
+- A lesson lists `words`, `letters` or `sounds` (unit 0), an optional `grammar` topic (which must also be in the unit's `grammar`), and `extra` hand-written exercises.
+- Letters and sounds in `sounds.json` carry a `status` like words do.
+- Phase 1 ships a `draft` unit 2 (`02-sonlar`, words *one, two, three*) as a placeholder, so the "Tayyorlanmoqda" state is visible. Replace it in phase 2.
+
 ## Status and gating
 
 `status` is one of `draft | fix | approved` on words and grammar topics.
@@ -84,6 +91,7 @@ Example sentences without a Tatoeba source carry `"source": { "author": "claude"
   3. sen/siz mismatch in example sentences;
   4. Cyrillic letters slipping in.
 - **uzRead** follows one mapping table from English sounds to Uzbek Latin approximations, kept in this file under "uzRead mapping" once the owner approves it. Mark sounds Uzbek lacks (/θ/, /ð/, /w/, /æ/) consistently and never silently merge them.
+  - *Provisional (phase 1, until the owner approves the table)*: /θ/ and /æ/ are written with their IPA letter (`θænk yu`, `θrii`), /w/ as `w` (`wan`), and long vowels are doubled (`pliiz`, `tuu`).
 
 ## Sources and licences
 

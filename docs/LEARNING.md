@@ -8,7 +8,7 @@ The learner starts from zero, studies 10–15 minutes a day, and needs the app t
 - **Units 1…N** (25–30 themed units, ordered by everyday usefulness: greetings, numbers, family, colours, food, time, home, city…). Each unit has 3–5 **lessons**; a lesson introduces 4–6 new words and takes 5–8 minutes.
 - **Grammar** (15–20 A1 topics) is attached to units: a unit links 0–2 grammar topics, taught where their vocabulary appears (e.g. *have/has* and *my/your* in the family unit).
 - Each unit ends with a **unit test**: a mixed check over the unit's words and grammar. Passing (≥ 80%) completes the unit; retries are unlimited.
-- **Unlocking is linear**: a lesson opens when the previous one is done, a unit when the previous unit test is passed. No placement test. A hidden "Hammasini ochish" switch (tap the version number in Profil 5 times) unlocks everything for content review.
+- **Unlocking is linear**: a lesson opens when the previous one is done, a unit when the previous unit test is passed. No placement test. A hidden "Hammasini ochish" switch (tap the version number in Profil 5 times) unlocks everything for content review. It still never shows unapproved content: a "Tayyorlanmoqda" unit stays closed.
 - The structure must accept A2+ units later without schema changes (`cefr` field on units and words).
 
 ## Items and spaced repetition
@@ -24,6 +24,11 @@ An **item** is anything the scheduler tracks: each word, and each hand-written s
 - An item seen several times in one session gets one rating per session: its worst outcome.
 - **Direction follows stability**: a young card is drilled with recognition (EN→UZ choice, listening); once stability passes a threshold (start at 7 days), recall exercises (UZ→EN typing, sentence building) take over.
 - An item with ≥ 3 lapses is marked **qiyin**. Qiyin words appear in the share message and are filterable in Lug'at.
+- Item keys carry a kind prefix: `w:` word, `x:` hand-written exercise, `l:` letter, `s:` sound. Unit 0 letters and sounds are items too, so they come back in reviews.
+- Short-term learning steps are off (`enable_short_term: false`) and interval fuzz is off, so a card's next review is always a whole number of days and tests are deterministic. Retrievability (for "weakest items") uses fractional elapsed days.
+- **What gets rated**: in a lesson, every drilled item gets one rating (its worst outcome). The match round is not rated. Unit tests are never rated (they check, they do not schedule). Free practice is rated exactly like reviews.
+- In reviews and practice, an item's first answer is committed to its card immediately, so leaving midway keeps those ratings. Later answers to the same item in that session do not change the card.
+- **Lexicon status** in Lug'at: *yangi* while reps ≤ 1, *yodlangan* once stability ≥ 21 days, *oʻrganilmoqda* in between.
 
 ## Session
 
@@ -44,6 +49,12 @@ The learner may keep going after the daily goal.
 3. Finish with a match round.
 
 Leaving mid-lesson discards the lesson (with a confirmation); reviews already answered keep their ratings.
+
+- **Grammar attachment**: a lesson names its topic in a `grammar` field (the topic must also be listed in the unit's `grammar`). The grammar card is shown before the word flashcards, and the topic's exercises join the lesson's hand-written `extra` exercises.
+- **Short lessons are padded**: when a lesson's own items give fewer than 12 exercises (e.g. a grammar lesson), recognition drills on words already met in the same unit fill the gap. The match round is padded the same way.
+- Exercises are ordered so the same item never appears twice in a row.
+- **Wrong answers are re-queued once**: in a lesson, just before the match round; in reviews and practice, at the end. Unit tests never re-queue.
+- Unit 0 lessons: letter lessons drill letter name, listening and first letter of an example word; sound lessons drill each minimal pair from both sides.
 
 ## Exercise types
 
@@ -84,4 +95,7 @@ Then compare with every accepted answer (`acceptEn` for words, `accept` for sent
   - Rate 0.9 normal, 0.7 for slow replay.
   - Voices load asynchronously (`voiceschanged`), so wait for them before deciding that none exist.
   - With no English voice, show a Uzbek banner with Samsung steps: install or enable "Speech Services by Google" and select it under Settings → General management → Text-to-speech output. Confirm the exact menu path on the device.
+  - With no English voice, `listen` exercises are left out and replaced by choice exercises; the banner (collapsible inside lessons) offers a re-check.
+  - A letter is spoken as its uppercase form (`"B"`), which engines read as the letter name rather than a word.
+  - Voice choice prefers the exact accent, then any `en-*`; among equals, an on-device voice over a network one.
 - Recorded audio (Lingua Libre) may be used for unit 0 letters and sounds where available; TTS covers everything else.

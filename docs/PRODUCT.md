@@ -30,8 +30,8 @@ Afterwards, offer "Bosh ekranga qo'shish" using `beforeinstallprompt` when the b
 ## Gamification
 
 Light-touch. Motivation for one beginner, not competition.
-- **XP**: +1 per correct answer, +5 per finished lesson, +5 more for a lesson with no mistakes. No leaderboards or leagues.
-- **Streak**: a day counts when the daily goal is met. One **muzlatish** per ISO week is applied automatically to a single missed day; it does not accumulate.
+- **XP**: +1 per correct answer, +5 per finished lesson, +5 more for a lesson with no mistakes. No leaderboards or leagues. A finished unit test earns the same as a lesson; reviews and practice earn only the +1 per correct answer.
+- **Streak**: a day counts when the daily goal is met. One **muzlatish** per ISO week is applied automatically to a single missed day; it does not accumulate. A freeze bridges a missed day only when the day before it was met; the frozen day keeps the streak alive but does not add to the count. Today never breaks the streak before it ends.
 - **Results**: a lesson result screen shows XP earned, accuracy, and the words to watch.
 
 ## Sharing
@@ -45,12 +45,17 @@ Light-touch. Motivation for one beginner, not competition.
 ⚠️ Qiyin soʻzlar: {up to 3 qiyin words}
 ```
 
+- "soʻz oʻrganildi" counts the words met so far (words with a card).
+- Without a name the first line is "📚 Ingliz tili". The qiyin line is left out when there are none.
+
 ## Backup
 
 Progress exists only on the phone, so the app protects it.
 - **Export**: a versioned JSON file (`inglizcha-zaxira-YYYY-MM-DD.json`) shared through the Web Share API (to Telegram "Saved Messages"), or downloaded as a fallback.
 - **Import**: validate the file, show what it contains, and replace progress only after confirmation.
-- **Reminder**: show a gentle reminder when the last backup is 14+ days old.
+- **Reminder**: show a gentle reminder when the last backup is 14+ days old. With no backup yet, the 14 days count from the first finished lesson.
+- **File format**: `{ app: "inglizcha", format: 1, exportedAt, data }`. A file from a newer format is refused with a request to update the app.
+- **Import replaces everything**, settings included (name, goal, theme…), not only progress.
 - **Persistent storage**: call `navigator.storage.persist()` after the first finished lesson.
 - **Migrations**: the IndexedDB schema is versioned with migrations, so updates never lose progress.
 
@@ -70,3 +75,9 @@ Progress exists only on the phone, so the app protects it.
 - **Readability**: tap targets ≥ 48 px and body text ≥ 18 px. The learner may have weak eyesight and is new to apps like this.
 - **Feedback**: right answers turn green and wrong ones red, each with a short message and an optional sound effect. Motion stays subtle and honours `prefers-reduced-motion`.
 - **Fonts**: system font stack, nothing loaded from outside.
+
+## Updates, offline and testing aids
+
+- The service worker precaches every built file, including each `data/` JSON (bundled as a hashed asset, so a content change always ships as a new file). A new deploy is applied automatically on the next launch.
+- **Dev clock**: opening the app with `?devclock=N` shifts its clock N days forward (saved on the device, shown as a red badge); `?devclock=0` clears it. It ships in production builds so the owner can test reviews on a phone; learners never see it unless they type the parameter.
+- `npm run e2e` drives the built app in local Chrome at 360×800 (light and dark) through the whole phase-1 flow; `scripts/e2e/pwa-check.mjs <url>` checks installability, precache and an offline reload.
