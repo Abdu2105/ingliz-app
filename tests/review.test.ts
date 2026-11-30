@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseCsv, toCsv, decodeCsvBytes } from '../scripts/content/csv';
-import { applyReview, decisionsToRows, exportReview, REVIEW_COLUMNS, reviewToTable, tableToReview, type ReviewRow } from '../scripts/content/review';
+import { applyReview, decisionKey, decisionsToRows, exportReview, parseDecisionKey, REVIEW_COLUMNS, reviewToTable, tableToReview, type ReviewRow } from '../scripts/content/review';
 import { validRaw, type Loose } from './fixtures/content';
 
 /** Content with two draft words (one with a second example) and a draft grammar topic. */
@@ -237,5 +237,14 @@ describe('decisions from the phone review page', () => {
     const raw = draftRaw();
     const rows = decisionsToRows(raw, { 'word:ghost': { s: 'ok', c: '' } });
     expect(applyReview(raw, rows).warnings).toHaveLength(1);
+  });
+});
+
+describe('decision keys', () => {
+  it('encode a review row as a db-safe id and back', () => {
+    expect(decisionKey({ kind: 'example', id: 'hello#2' })).toBe('example:hello~2');
+    expect(decisionKey({ kind: 'word', id: 'thank-you' })).toBe('word:thank-you');
+    expect(parseDecisionKey('example:hello~2')).toEqual({ kind: 'example', id: 'hello#2' });
+    expect(parseDecisionKey('sound:voiced-end')).toEqual({ kind: 'sound', id: 'voiced-end' });
   });
 });

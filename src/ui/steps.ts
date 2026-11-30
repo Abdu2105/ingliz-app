@@ -131,12 +131,18 @@ function flashcard(item: ItemKey, env: StepEnv): HTMLElement {
 
 export function grammarCard(app: App, topicId: string, footer?: HTMLElement, label = true): HTMLElement {
   const g = app.course.grammar.get(topicId)!;
+  // The explanation goes through the Explainer seam (CLAUDE.md), so an AI-backed one can take over.
+  const text = h('p', { class: 'grammar-text' });
+  void app.explainer.explainGrammar(topicId).then(
+    (t) => (text.textContent = t ?? g.explanation),
+    () => (text.textContent = g.explanation),
+  );
   return h(
     'div',
     { class: 'pop' },
     label ? h('div', { class: 'prompt', text: uz.lesson.grammar }) : null,
     h('h2', { lang: 'en', text: g.title }),
-    h('p', { class: 'grammar-text', text: g.explanation }),
+    text,
     h(
       'ul',
       { class: 'ex-list' },

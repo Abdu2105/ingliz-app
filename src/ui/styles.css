@@ -6,13 +6,15 @@
   --muted: #5b6577;
   --border: #d9dee8;
   --primary: #2f6fde;
+  /* Link-style text on the page background: darker than --primary so it meets WCAG AA (4.5:1). */
+  --link: #2a63c8;
   --primary-ink: #ffffff;
   --primary-soft: #e3ecfc;
   --ok: #1d8a4e;
   --ok-soft: #dff3e7;
   --bad: #c93c3c;
   --bad-soft: #fbe3e3;
-  --warn: #a86400;
+  --warn: #945800;
   --warn-soft: #fff1d6;
   --flame: #f0761a;
   --gold: #d9a400;
@@ -32,6 +34,7 @@
     --muted: #a3adbd;
     --border: #323c4a;
     --primary: #6b9cff;
+    --link: #6b9cff;
     --primary-ink: #0d1420;
     --primary-soft: #1f2d48;
     --ok: #4cc584;
@@ -53,6 +56,7 @@
   --muted: #a3adbd;
   --border: #323c4a;
   --primary: #6b9cff;
+  --link: #6b9cff;
   --primary-ink: #0d1420;
   --primary-soft: #1f2d48;
   --ok: #4cc584;
@@ -219,7 +223,7 @@ p {
 .btn.link {
   border: none;
   background: none;
-  color: var(--primary);
+  color: var(--link);
   min-height: 48px;
   padding: 8px;
 }
@@ -403,7 +407,7 @@ input.text:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-align: center;
   line-height: 1.1;
@@ -429,8 +433,9 @@ input.text:focus {
   margin-bottom: 8px;
 }
 
-.unit.preparing {
-  opacity: 0.6;
+/* Dim only the title: opacity on the whole unit pushed the "Tayyorlanmoqda" badge below AA contrast. */
+.unit.preparing .unit-head h2 {
+  color: var(--muted);
 }
 
 .badge {

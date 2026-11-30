@@ -157,10 +157,10 @@ export async function runSession(app: App, host: SessionHost, spec: SessionSpec,
     if (rated) {
       const card = app.cards.get(ex.item);
       const updated = card ? commitReviewAnswer(card, log, answer, app.now()) : (log.record(answer), null);
-      if (updated) {
-        await app.putCards([updated]);
-        await app.recordReviewAnswer(a.outcome);
-      }
+      // The card is rated once (first answer); XP and the day's answer count follow every answer,
+      // so a right answer to a re-queued item earns its +1 like the results screen shows.
+      if (updated) await app.putCards([updated]);
+      await app.recordReviewAnswer(a.outcome);
     } else {
       log.record(answer);
     }

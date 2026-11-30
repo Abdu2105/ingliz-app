@@ -250,11 +250,20 @@ export interface Decision {
  * the exported row with status, comment and any edited Uzbek cells. A decision for an
  * item that no longer needs review becomes a row applyReview reports and skips.
  */
+/** A review row's id in the page's database: `<kind>:<id>`, with `#` (not allowed in db ids) as `~`. */
+export function decisionKey(r: { kind: string; id: string }): string {
+  return `${r.kind}:${r.id.replaceAll('#', '~')}`;
+}
+
+export function parseDecisionKey(key: string): { kind: string; id: string } {
+  const [kind = '', ...rest] = key.split(':');
+  return { kind, id: rest.join(':').replaceAll('~', '#') };
+}
+
 export function decisionsToRows(raw: RawContent, decisions: Record<string, Decision>): ReviewRow[] {
   const exported = new Map(exportReview(raw).map((r) => [`${r.kind}:${r.id}`, r]));
   return Object.entries(decisions).map(([key, d]) => {
-    const [kind = '', ...rest] = key.split(':');
-    const id = rest.join(':').replace('~', '#');
+    const { kind, id } = parseDecisionKey(key);
     const base = exported.get(`${kind}:${id}`) ?? row({ kind, id });
     return {
       ...base,

@@ -62,3 +62,26 @@ export function normalizeDataDir(dataDir = DATA_DIR): string[] {
   }
   return changed;
 }
+
+/** Writes back the files that hold the entries applyReview changed (`kind:id` keys). */
+export function writeReviewResult(raw: RawContent, changed: string[], dataDir = DATA_DIR): void {
+  const touched = (kind: string) => changed.some((c) => c.startsWith(`${kind}:`));
+  if (touched('word')) writeJson(join(dataDir, 'words.json'), raw.words);
+  if (touched('letter') || touched('sound')) writeJson(join(dataDir, 'sounds.json'), raw.sounds);
+  for (const [file, topic] of Object.entries(raw.grammar)) {
+    if (changed.includes(`grammar:${(topic as { id: string }).id}`)) writeJson(join(dataDir, 'grammar', file), topic);
+  }
+}
+
+/** "now 120 approved, 3 fix, 310 draft" over words, grammar topics, letters and sounds. */
+export function reviewStatusSummary(raw: RawContent): string {
+  const sounds = raw.sounds as { letters?: { status: string }[]; sounds?: { status: string }[] };
+  const all = [
+    ...(raw.words as { status: string }[]),
+    ...(Object.values(raw.grammar) as { status: string }[]),
+    ...(sounds.letters ?? []),
+    ...(sounds.sounds ?? []),
+  ];
+  const count = (s: string) => all.filter((x) => x.status === s).length;
+  return `now ${count('approved')} approved, ${count('fix')} fix, ${count('draft')} draft`;
+}

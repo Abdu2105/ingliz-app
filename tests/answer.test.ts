@@ -9,6 +9,10 @@ describe('normalizeAnswer', () => {
   it('strips . , ! ? ; : and quotes', () => {
     expect(normalizeAnswer('Hello, Tom! How are you?')).toBe('hello tom how are you');
     expect(normalizeAnswer('"Yes"; no: «maybe» “ok”')).toBe('yes no maybe ok');
+    // Single quotes too: an apostrophe at a word edge is a quote, inside a word it stays.
+    expect(normalizeAnswer("'hello'")).toBe('hello');
+    expect(normalizeAnswer('‘Hello, Tom’')).toBe('hello tom');
+    expect(normalizeAnswer("'I'm Ali.'")).toBe('i am ali');
   });
 
   it('unifies apostrophes', () => {

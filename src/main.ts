@@ -11,6 +11,7 @@ import { toast } from './ui/feedback';
 import { captureInstallPrompt, renderOnboarding } from './ui/onboarding';
 import { Shell } from './ui/shell';
 import { applyTheme } from './ui/theme';
+import { appUpdates, setUpdateApplier } from './app/update';
 
 captureInstallPrompt();
 
@@ -26,6 +27,8 @@ async function boot(): Promise<void> {
   } catch (e) {
     console.error(e);
     root.replaceChildren(h('div', { class: 'screen' }, h('div', { class: 'banner', role: 'alert', text: uz.errors.contentFailed })));
+    // Nothing to interrupt here: let a waiting update (perhaps the fix) reload the app.
+    appUpdates.setBusy(false);
     return;
   }
   applyTheme(app.settings.theme);
@@ -43,11 +46,17 @@ async function boot(): Promise<void> {
   else renderOnboarding(app, root, startShell);
 }
 
-registerSW({
+// A new deploy downloads in the background and is applied when the learner is not busy
+// (see src/app/update.ts); it never reloads the page in the middle of a lesson.
+const updateSW = registerSW({
   immediate: true,
+  onNeedRefresh() {
+    appUpdates.updateReady();
+  },
   onOfflineReady() {
     toast(uz.update.offlineReady);
   },
 });
+setUpdateApplier(() => void updateSW(true));
 
 void boot();

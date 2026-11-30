@@ -81,6 +81,6 @@ Progress exists only on the phone, so the app protects it.
 
 ## Updates, offline and testing aids
 
-- The service worker precaches every built file, including each `data/` JSON (bundled as a hashed asset, so a content change always ships as a new file). A new deploy is applied automatically on the next launch.
+- The service worker precaches every built file, including each `data/` JSON (bundled as a hashed asset, so a content change always ships as a new file). A new deploy downloads in the background and is applied (one reload) as soon as no lesson, review, test, results screen, sub page or onboarding is on screen; it never reloads the app under the learner (`src/app/update.ts`).
 - **Dev clock**: opening the app with `?devclock=N` shifts its clock N days forward (saved on the device, shown as a red badge); `?devclock=0` clears it. It ships in production builds so the owner can test reviews on a phone; learners never see it unless they type the parameter.
 - `npm run e2e` drives the built app in local Chrome at 360×800 (light and dark) through the whole phase-1 flow; `scripts/e2e/pwa-check.mjs <url>` checks installability, precache and an offline reload.

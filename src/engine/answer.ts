@@ -70,6 +70,8 @@ export function normalizeAnswer(text: string): string {
     .replace(PUNCTUATION, ' ')
     .trim()
     .split(/\s+/)
+    // An apostrophe at a word's edge is a single quote ('hello'); inside a word it stays (don't).
+    .map((w) => w.replace(/^'+|'+$/g, ''))
     .filter(Boolean);
   return words.map((w) => CONTRACTIONS[w] ?? w).join(' ');
 }

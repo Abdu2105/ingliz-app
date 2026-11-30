@@ -11,6 +11,7 @@ import { renderWords } from './words';
 import { renderGrammarTab } from './grammarTab';
 import { renderProfile } from './profile';
 import { runSession, type SessionHost, type SessionSpec } from './session';
+import { appUpdates } from '../app/update';
 
 export type Tab = 'home' | 'words' | 'grammar' | 'profile';
 
@@ -78,6 +79,8 @@ export class Shell implements SessionHost {
   }
 
   showTab(tab: Tab): void {
+    // Back on a tab: a downloaded update may now reload the app.
+    appUpdates.setBusy(false);
     if (this.inFull && (history.state as { full?: boolean } | null)?.full) {
       // Drop the history entry the full-screen page added.
       this.ignorePop = true;
@@ -116,6 +119,8 @@ export class Shell implements SessionHost {
   }
 
   showFull(el: HTMLElement): void {
+    // Lessons, reviews, tests, results and sub pages: never reload under the learner.
+    appUpdates.setBusy(true);
     if (!this.inFull) history.pushState({ full: true }, '');
     this.inFull = true;
     this.tabbar.style.display = 'none';

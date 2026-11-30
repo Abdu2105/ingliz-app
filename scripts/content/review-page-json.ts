@@ -1,21 +1,72 @@
 /**
- * review:page-json <out.json> — the rows still to review, grouped by unit, for the phone
- * review page (an artifact whose decisions are applied with review:import-decisions).
+ * review:page-json <out.json> — the rows still to review, grouped by unit, for the phone review
+ * page (a claude.ai artifact; its decisions are applied with review:import-decisions).
+ *
+ * Output: {"sections":[{n, title}], "items":[…]} with one item per line. Item fields are the page's
+ * contract: k (decision key), kind, id, sec (unit order), en, uz, uzRead, ipa (US), exEn, exUz,
+ * note (previous review note).
  */
 import { writeFileSync } from 'node:fs';
 import { readRawContent } from './fsContent';
-import { exportReview } from './review';
+import { decisionKey, exportReview, type ReviewRow } from './review';
+
+interface UnitFile {
+  order: number;
+  title: string;
+  grammar?: string[];
+  lessons: { words?: string[] }[];
+}
+
+const KIND_ORDER = ['letter', 'sound', 'word', 'example', 'grammar'];
+const UNIT0_TITLE = 'Alifbo va tovushlar';
+
+const out = process.argv[2];
+if (!out) {
+  console.error('usage: npm run review:page-json -- <out.json>');
+  process.exit(1);
+}
+
 const raw = readRawContent();
-const rows = exportReview(raw);
-const units = Object.values(raw.units as Record<string, any>).sort((a, b) => a.order - b.order);
-const wordUnit = new Map<string, number>(); const grammarUnit = new Map<string, number>();
-for (const u of units) { for (const l of u.lessons) for (const w of l.words ?? []) wordUnit.set(w, u.order); for (const g of u.grammar ?? []) grammarUnit.set(g, u.order); }
-const sec = (r: any) => r.kind === 'letter' || r.kind === 'sound' ? 0 : r.kind === 'grammar' ? grammarUnit.get(r.id) : wordUnit.get(r.id.split('#')[0]);
-const items = rows.map((r) => ({ k: `${r.kind}:${r.id.replace('#', '~')}`, kind: r.kind, id: r.id, sec: sec(r), en: r.en, uz: r.uz, uzRead: r.uzRead, ipa: r.ipa_us, exEn: r.example_en, exUz: r.example_uz, note: r.comment }));
-const order = ['letter','sound','word','example','grammar'];
-items.sort((a, b) => a.sec! - b.sec! || order.indexOf(a.kind) - order.indexOf(b.kind));
-const ordered: typeof items = []; const ex = items.filter((i) => i.kind === 'example');
-for (const i of items) { if (i.kind === 'example') continue; ordered.push(i); if (i.kind === 'word') ordered.push(...ex.filter((e) => e.id.split('#')[0] === i.id)); }
-const sections = units.map((u) => ({ n: u.order, title: u.order === 0 ? 'Alifbo va tovushlar' : u.title }));
-writeFileSync(process.argv[2]!, '{"sections":' + JSON.stringify(sections) + ',"items":[\n' + ordered.map((i) => JSON.stringify(i)).join(',\n') + '\n]}\n');
-console.log(ordered.length, 'items');
+const units = (Object.values(raw.units) as UnitFile[]).sort((a, b) => a.order - b.order);
+const unitOfWord = new Map<string, number>();
+const unitOfGrammar = new Map<string, number>();
+for (const unit of units) {
+  for (const lesson of unit.lessons) for (const word of lesson.words ?? []) unitOfWord.set(word, unit.order);
+  for (const topic of unit.grammar ?? []) unitOfGrammar.set(topic, unit.order);
+}
+
+/** The unit a review row belongs to: unit 0 for letters and sounds, else the unit teaching it. */
+function unitOf(row: ReviewRow): number {
+  if (row.kind === 'letter' || row.kind === 'sound') return 0;
+  const unit = row.kind === 'grammar' ? unitOfGrammar.get(row.id) : unitOfWord.get(row.id.split('#')[0]!);
+  if (unit === undefined) throw new Error(`${row.kind} ${row.id} is in no unit`);
+  return unit;
+}
+
+const items = exportReview(raw).map((row) => ({
+  k: decisionKey(row),
+  kind: row.kind,
+  id: row.id,
+  sec: unitOf(row),
+  en: row.en,
+  uz: row.uz,
+  uzRead: row.uzRead,
+  ipa: row.ipa_us,
+  exEn: row.example_en,
+  exUz: row.example_uz,
+  note: row.comment,
+}));
+items.sort((a, b) => a.sec - b.sec || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
+
+// A word's extra examples follow the word itself.
+const extraExamples = items.filter((item) => item.kind === 'example');
+const ordered: typeof items = [];
+for (const item of items) {
+  if (item.kind === 'example') continue;
+  ordered.push(item);
+  if (item.kind === 'word') ordered.push(...extraExamples.filter((e) => e.id.split('#')[0] === item.id));
+}
+
+const sections = units.map((unit) => ({ n: unit.order, title: unit.order === 0 ? UNIT0_TITLE : unit.title }));
+writeFileSync(out, `{"sections":${JSON.stringify(sections)},"items":[\n${ordered.map((i) => JSON.stringify(i)).join(',\n')}\n]}\n`);
+console.log(`review:page-json — ${out}: ${ordered.length} items in ${sections.length} sections`);
