@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseCsv, toCsv, decodeCsvBytes } from '../scripts/content/csv';
-import { applyReview, exportReview, REVIEW_COLUMNS, reviewToTable, tableToReview, type ReviewRow } from '../scripts/content/review';
+import { applyReview, decisionsToRows, exportReview, REVIEW_COLUMNS, reviewToTable, tableToReview, type ReviewRow } from '../scripts/content/review';
 import { validRaw, type Loose } from './fixtures/content';
 
 /** Content with two draft words (one with a second example) and a draft grammar topic. */
@@ -213,5 +213,29 @@ describe('review of unit 0 letters and sounds', () => {
       cell(t, 'sound', 'th', 'comment').set('Boshqa juftlik kerak');
     }));
     expect(raw.sounds.sounds[0]).toMatchObject({ status: 'fix', note: 'Boshqa juftlik kerak' });
+  });
+});
+
+describe('decisions from the phone review page', () => {
+  it('become review rows: status, comment and edited cells over the exported row', () => {
+    const raw = draftRaw();
+    const before = clone(raw);
+    const rows = decisionsToRows(raw, {
+      'word:hello': { s: 'ok', c: '', uz: 'salom; assalomu alaykum' },
+      'example:hello~2': { s: 'fix', c: 'Tom emas, Ali', exUz: 'Salom, Ali!' },
+      'grammar:to-be-1': { s: 'ok', c: '' },
+    });
+    const r = applyReview(raw, rows);
+    expect(r.warnings).toEqual([]);
+    expect(raw.words[0]).toMatchObject({ status: 'fix', note: 'misol 2: Tom emas, Ali', uz: ['salom', 'assalomu alaykum'] });
+    expect(raw.words[0].examples[1].uz).toBe('Salom, Ali!');
+    expect(raw.grammar['to-be-1.json'].status).toBe('approved');
+    expect(raw.words[4]).toEqual(before.words[4]);
+  });
+
+  it('reports a decision for an item that no longer needs review', () => {
+    const raw = draftRaw();
+    const rows = decisionsToRows(raw, { 'word:ghost': { s: 'ok', c: '' } });
+    expect(applyReview(raw, rows).warnings).toHaveLength(1);
   });
 });

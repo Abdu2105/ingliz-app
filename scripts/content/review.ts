@@ -236,6 +236,37 @@ function applySoundEdits(s: Json, r: ReviewRow, base: ReviewRow, warnings: strin
   lines.forEach((l, i) => l.split(PAIR_SEP).forEach((uz, k) => norm(uz) && (targets[i]![k].uz = norm(uz))));
 }
 
+/** One decision saved by the phone review page (`decisions/<kind>:<id>` with `#` as `~`). */
+export interface Decision {
+  s: 'ok' | 'fix' | string;
+  c?: string;
+  uz?: string;
+  uzRead?: string;
+  exUz?: string;
+}
+
+/**
+ * Turns the review page's decisions into review rows, as if the owner had filled the CSV:
+ * the exported row with status, comment and any edited Uzbek cells. A decision for an
+ * item that no longer needs review becomes a row applyReview reports and skips.
+ */
+export function decisionsToRows(raw: RawContent, decisions: Record<string, Decision>): ReviewRow[] {
+  const exported = new Map(exportReview(raw).map((r) => [`${r.kind}:${r.id}`, r]));
+  return Object.entries(decisions).map(([key, d]) => {
+    const [kind = '', ...rest] = key.split(':');
+    const id = rest.join(':').replace('~', '#');
+    const base = exported.get(`${kind}:${id}`) ?? row({ kind, id });
+    return {
+      ...base,
+      status: d.s,
+      comment: d.c ?? '',
+      ...(d.uz !== undefined ? { uz: d.uz } : {}),
+      ...(d.uzRead !== undefined ? { uzRead: d.uzRead } : {}),
+      ...(d.exUz !== undefined ? { example_uz: d.exUz } : {}),
+    };
+  });
+}
+
 /** Rows → CSV table with a header line. */
 export function reviewToTable(rows: ReviewRow[]): string[][] {
   return [[...REVIEW_COLUMNS], ...rows.map((r) => REVIEW_COLUMNS.map((c) => r[c]))];
