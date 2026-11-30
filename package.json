@@ -24,7 +24,8 @@
     "content:build": "tsx scripts/content/build.ts",
     "review:export": "tsx scripts/content/review-export.ts",
     "review:import": "tsx scripts/content/review-import.ts",
-    "review:import-decisions": "tsx scripts/content/review-import-decisions.ts"
+    "review:import-decisions": "tsx scripts/content/review-import-decisions.ts",
+    "review:page-json": "tsx scripts/content/review-page-json.ts"
   },
   "dependencies": {
     "idb": "^8.0.4",
