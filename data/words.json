@@ -432,7 +432,8 @@
       "salom"
     ],
     "acceptEn": [
-      "hi"
+      "hi",
+      "hello"
     ],
     "examples": [
       {
@@ -632,7 +633,8 @@
       "rahmat"
     ],
     "acceptEn": [
-      "thanks"
+      "thanks",
+      "thank you"
     ],
     "examples": [
       {
@@ -9082,7 +9084,7 @@
     },
     "uzRead": "feys",
     "uz": [
-      "yuz"
+      "yuz (bet)"
     ],
     "acceptEn": [
       "face"
@@ -12469,7 +12471,7 @@
     },
     "uzRead": "handrəd",
     "uz": [
-      "yuz"
+      "yuz (100)"
     ],
     "acceptEn": [
       "hundred"

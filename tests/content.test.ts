@@ -40,6 +40,11 @@ describe('content:validate', () => {
     expect(errorsOf((r) => r.units['00-alifbo.json'].lessons[1].sounds.push('ng')).join()).toMatch(/unknown sound "ng"/);
   });
 
+  it("fails when a letter's example word does not start with that letter (the first-letter drill relies on it)", () => {
+    expect(errorsOf((r) => (r.sounds.letters[0].example.en = 'cat')).join()).toMatch(/letter a: example "cat" does not start with "a"/);
+    expect(errorsOf((r) => (r.sounds.letters[0].example.en = 'Apple'))).toEqual([]);
+  });
+
   it('fails on a duplicate word id', () => {
     expect(
       errorsOf((r) => r.words.push({ ...r.words[0], en: 'hi' })).join(),

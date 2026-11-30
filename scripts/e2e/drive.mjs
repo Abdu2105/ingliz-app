@@ -87,7 +87,8 @@ const SOLVE = String.raw`
   if (options.length) {
     let answer;
     if (prompt === 'Bu soʻz nimani anglatadi?') answer = words.find((w) => w.en === hero).uz[0];
-    else if (prompt === 'Inglizchasini tanlang') answer = words.find((w) => w.uz.join(', ') === hero).en;
+    // Several words can share an Uzbek meaning (salom: hello, hi): pick the one offered.
+    else if (prompt === 'Inglizchasini tanlang') answer = options.map((o) => o.textContent).find((t) => words.some((w) => w.en === t && w.uz.join(', ') === hero));
     else if (prompt === 'Qaysi harf aytildi?') answer = last().toUpperCase() + ' ' + last().toLowerCase();
     else if (prompt.startsWith('Bu soʻz qaysi harf')) answer = last()[0].toUpperCase() + ' ' + last()[0].toLowerCase();
     else answer = last();
@@ -107,6 +108,13 @@ const canon = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' &&
 const sortBy = (d) => { for (const k of ['cards', 'lessons', 'units', 'days']) d[k].sort((a, b) => canon(a).localeCompare(canon(b))); return canon(d); };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const MAX_STEPS = 200;
+/** Closed after a failed run too, so a failure never leaves node waiting on Chrome. */
+const openBrowsers = new Set();
+
+/** Lesson ids of a unit in path order, read from the content the build ships. */
+const DATA = process.env.DATA_DIR ?? resolve(import.meta.dirname, '..', '..', 'data');
+const lessonIds = (file) => JSON.parse(readFileSync(join(DATA, 'units', file), 'utf8')).lessons.map((l) => l.id);
 
 async function run(theme) {
   const dir = join(OUT, theme);
@@ -115,6 +123,7 @@ async function run(theme) {
   const downloads = join(dir, 'downloads');
   mkdirSync(downloads);
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--lang=uz'] });
+  openBrowsers.add(browser);
   const ctx = await browser.createBrowserContext();
   const page = await ctx.newPage();
   await page.setViewport({ width: 360, height: 800, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
@@ -149,7 +158,8 @@ async function run(theme) {
   /** Answers steps until a results screen appears. `wrongAt` lists step numbers to answer wrong. */
   const playSession = async (label, wrongAt = []) => {
     let answers = 0;
-    for (let i = 0; i < 80; i++) {
+    // Unit tests can be long (unit 0: one question per letter, two per sound), so allow plenty of steps.
+    for (let i = 0; i < MAX_STEPS; i++) {
       await sleep(350);
       if (await page.$('.results')) {
         await shot(`${label}-results`, true);
@@ -174,7 +184,7 @@ async function run(theme) {
         if (wantWrong) await shot(`${label}-wrong-feedback`);
       }
     }
-    throw new Error(`${label}: no results after 80 steps`);
+    throw new Error(`${label}: no results after ${MAX_STEPS} steps`);
   };
 
   // 1. Onboarding.
@@ -195,8 +205,8 @@ async function run(theme) {
   await clickText('Boshladik');
   await shot('home-start', true);
 
-  // 2. Unit 0: three lessons and the unit test.
-  for (const l of ['u00l1', 'u00l2', 'u00l3']) {
+  // 2. Unit 0: every lesson in path order, then the unit test. The first lesson gets a wrong answer.
+  for (const l of lessonIds('00-alifbo.json')) {
     await clickText('Boshlash');
     await playSession(l, l === 'u00l1' ? [2] : []);
     await clickText('Davom etish');
@@ -205,13 +215,12 @@ async function run(theme) {
   await playSession('u00-test');
   await clickText('Davom etish');
 
-  // 3. Unit 1, both lessons (lesson 2 shows every exercise type).
-  await clickText('Boshlash');
-  await playSession('u01l1', [1]);
-  await clickText('Davom etish');
-  await clickText('Boshlash');
-  await playSession('u01l2', [8, 13]);
-  await clickText('Davom etish');
+  // 3. Unit 1, every lesson (the grammar lesson shows every exercise type).
+  for (const l of lessonIds('01-salomlashish.json')) {
+    await clickText('Boshlash');
+    await playSession(l, l === 'u01l1' ? [1] : l === 'u01l2' ? [8, 13] : []);
+    await clickText('Davom etish');
+  }
   await shot('home-after-lessons', true);
 
   // 4. Review session after faking time forward.
@@ -304,5 +313,7 @@ for (const t of themes) {
   } catch (e) {
     console.error(`[${t}]`, e);
     process.exitCode = 1;
+    for (const b of openBrowsers) await b.close().catch(() => {});
+    openBrowsers.clear();
   }
 }

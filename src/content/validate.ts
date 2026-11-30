@@ -116,6 +116,10 @@ export function validateContent(raw: RawContent): ValidationResult {
     ],
   );
   dup('letter id', (sounds?.letters ?? []).map((l) => l.id));
+  // The "which letter does this word start with" drill answers with the letter itself.
+  for (const l of sounds?.letters ?? []) {
+    if (!l.example.en.toLowerCase().startsWith(l.id)) errors.push(`sounds.json letter ${l.id}: example "${l.example.en}" does not start with "${l.id}"`);
+  }
   dup('sound id', (sounds?.sounds ?? []).map((s) => s.id));
 
   // 6. Dangling references.

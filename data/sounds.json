@@ -116,9 +116,9 @@
       "soundIpa": "ɪ, aɪ",
       "note": "Koʻpincha qisqa /ɪ/, oʻzbekcha “i” ga yaqin: big. Soʻz oxiridagi “e” bilan /aɪ/ boʻladi: five.",
       "example": {
-        "en": "fish",
-        "ipa": "fɪʃ",
-        "uz": "baliq"
+        "en": "ink",
+        "ipa": "ɪŋk",
+        "uz": "siyoh"
       },
       "status": "draft"
     },
@@ -194,9 +194,9 @@
       "soundIpa": "ɑː, oʊ",
       "note": "Qisqa boʻgʻinda oʻzbekcha “o” ga yaqin: hot. Soʻz oxiridagi “e” bilan /oʊ/ boʻladi: home.",
       "example": {
-        "en": "box",
-        "ipa": "bɑːks",
-        "uz": "quti"
+        "en": "orange",
+        "ipa": "ˈɔːrɪndʒ",
+        "uz": "apelsin"
       },
       "status": "draft"
     },
@@ -272,9 +272,9 @@
       "soundIpa": "ʌ, juː",
       "note": "Qisqa boʻgʻinda koʻpincha /ʌ/, oʻzbekcha “a” ga yaqin: bus. Baʼzan /juː/: music.",
       "example": {
-        "en": "bus",
-        "ipa": "bʌs",
-        "uz": "avtobus"
+        "en": "umbrella",
+        "ipa": "ʌmˈbrɛlə",
+        "uz": "soyabon"
       },
       "status": "draft"
     },
@@ -311,9 +311,9 @@
       "soundIpa": "ks",
       "note": "Odatda /ks/: box, six.",
       "example": {
-        "en": "six",
-        "ipa": "sɪks",
-        "uz": "olti"
+        "en": "x-ray",
+        "ipa": "ˈɛksreɪ",
+        "uz": "rentgen"
       },
       "status": "draft"
     },
