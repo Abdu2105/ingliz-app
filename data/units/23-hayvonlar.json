@@ -1,0 +1,39 @@
+{
+  "id": "u23",
+  "title": "Hayvonlar",
+  "order": 23,
+  "cefr": "A1",
+  "grammar": [],
+  "lessons": [
+    {
+      "id": "u23l1",
+      "words": [
+        "animal",
+        "cat",
+        "dog",
+        "bird",
+        "horse"
+      ]
+    },
+    {
+      "id": "u23l2",
+      "words": [
+        "cow",
+        "sheep",
+        "mouse",
+        "lion",
+        "tiger"
+      ]
+    },
+    {
+      "id": "u23l3",
+      "words": [
+        "monkey",
+        "rabbit",
+        "pet",
+        "zoo",
+        "farm"
+      ]
+    }
+  ]
+}

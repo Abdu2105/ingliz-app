@@ -1,0 +1,59 @@
+{
+  "id": "was-were",
+  "title": "I was, they were",
+  "status": "draft",
+  "explanation": "“am / is” ning oʻtgan zamoni — “was”, “are” ning oʻtgan zamoni — “were”. I was, he was, she was, it was; you were, we were, they were. Oʻzbekchada “edi” soʻzi qoʻshiladi: Men uyda edim — I was at home. Savol: Were you at school yesterday? Inkor: I wasnʼt, they werenʼt.",
+  "examples": [
+    {
+      "en": "I was at home yesterday.",
+      "uz": "Kecha men uyda edim."
+    },
+    {
+      "en": "They were at the party.",
+      "uz": "Ular ziyofatda edi."
+    },
+    {
+      "en": "Were you tired?",
+      "uz": "Charchagan edingizmi?"
+    },
+    {
+      "en": "It wasn't cold.",
+      "uz": "Sovuq emas edi."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "was-were-e1",
+      "type": "build",
+      "uz": "Kecha men uyda edim.",
+      "en": "I was at home yesterday.",
+      "accept": [
+        "Yesterday I was at home."
+      ],
+      "distractors": [
+        "were"
+      ]
+    },
+    {
+      "id": "was-were-e2",
+      "type": "build",
+      "uz": "Ular maktabda edi.",
+      "en": "They were at school.",
+      "accept": [],
+      "distractors": [
+        "was"
+      ]
+    },
+    {
+      "id": "was-were-e3",
+      "type": "build",
+      "uz": "Siz kecha kasal edingizmi?",
+      "en": "Were you sick yesterday?",
+      "accept": [],
+      "distractors": [
+        "was"
+      ]
+    }
+  ],
+  "note": ""
+}

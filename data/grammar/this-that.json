@@ -1,0 +1,61 @@
+{
+  "id": "this-that",
+  "title": "this, that, these, those",
+  "status": "draft",
+  "explanation": "“This” — bu (yaqindagi narsa), “that” — anavi (uzoqdagi narsa). Koʻplikda: “these” — bular, “those” — anavilar. Koʻplik bilan “are” ishlatiladi: These are my books. Oʻzbek tilidagi “bu / anavi” bilan deyarli bir xil, faqat koʻplik uchun alohida soʻz bor.",
+  "examples": [
+    {
+      "en": "This is my pen.",
+      "uz": "Bu mening ruchkam."
+    },
+    {
+      "en": "That is a bag.",
+      "uz": "Anavi sumka."
+    },
+    {
+      "en": "These are books.",
+      "uz": "Bular kitoblar."
+    },
+    {
+      "en": "Those are red.",
+      "uz": "Anavilar qizil."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "this-that-e1",
+      "type": "build",
+      "uz": "Bu mening kalitim.",
+      "en": "This is my key.",
+      "accept": [],
+      "distractors": [
+        "that",
+        "these"
+      ]
+    },
+    {
+      "id": "this-that-e2",
+      "type": "build",
+      "uz": "Bular kitoblar.",
+      "en": "These are books.",
+      "accept": [],
+      "distractors": [
+        "this",
+        "is"
+      ]
+    },
+    {
+      "id": "this-that-e3",
+      "type": "build",
+      "uz": "Anavi qora sumka.",
+      "en": "That is a black bag.",
+      "accept": [
+        "That's a black bag."
+      ],
+      "distractors": [
+        "this"
+      ]
+    }
+  ],
+  "note": ""
+}

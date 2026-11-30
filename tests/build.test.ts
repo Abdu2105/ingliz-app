@@ -47,7 +47,8 @@ describe('content:build', () => {
     const r = buildContent(plan([{ order: 3, slug: 'hayvonlar', title: 'Hayvonlar', topic: 'Animals', words: ['cat', 'dog', 'color', 'like:verb'] }]), sources(), raw);
     expect(r.newWords).toEqual(['cat', 'dog', 'color', 'like']);
     const cat = raw.words.find((w: Loose) => w.id === 'cat');
-    expect(cat).toMatchObject({ en: 'cat', pos: 'noun', ipa: { us: 'kæt', gb: 'kæt' }, status: 'draft', lists: ['cefrj', 'ngsl'], acceptEn: ['cat'] });
+    // uzRead comes from the US IPA via the approved table.
+    expect(cat).toMatchObject({ en: 'cat', pos: 'noun', ipa: { us: 'kæt', gb: 'kæt' }, uzRead: 'kæt', status: 'draft', lists: ['cefrj', 'ngsl'], acceptEn: ['cat'] });
     // The sentence with an Uzbek translation wins; a sentence full of unknown words is never picked.
     expect(cat.examples).toEqual([
       { en: 'I like my cat.', uz: 'Men mushugimni yaxshi koʻraman.', source: { tatoeba: 1 } },

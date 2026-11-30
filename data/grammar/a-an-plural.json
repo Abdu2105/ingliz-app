@@ -1,0 +1,61 @@
+{
+  "id": "a-an-plural",
+  "title": "a / an, plural -s",
+  "status": "draft",
+  "explanation": "Ingliz tilida bitta narsa oldidan “a” qoʻyiladi: a book (bitta kitob). Soʻz unli tovush bilan boshlansa, “an” boʻladi: an apple. Oʻzbek tilida bunday soʻz yoʻq. Koʻplik uchun soʻz oxiriga “-s” qoʻshiladi (oʻzbekcha “-lar” kabi): book → books. Lekin son bilan ham “-s” qoʻshiladi: two books (oʻzbekchada “ikkita kitob”, “-lar”siz).",
+  "examples": [
+    {
+      "en": "a pen",
+      "uz": "ruchka (bitta)"
+    },
+    {
+      "en": "an apple",
+      "uz": "olma (bitta)"
+    },
+    {
+      "en": "two books",
+      "uz": "ikkita kitob"
+    },
+    {
+      "en": "I have a bag.",
+      "uz": "Mening sumkam bor."
+    },
+    {
+      "en": "These are pens.",
+      "uz": "Bular ruchkalar."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a-an-plural-e1",
+      "type": "build",
+      "uz": "Bu olma.",
+      "en": "This is an apple.",
+      "accept": [],
+      "distractors": [
+        "a"
+      ]
+    },
+    {
+      "id": "a-an-plural-e2",
+      "type": "build",
+      "uz": "Bu ruchka.",
+      "en": "This is a pen.",
+      "accept": [],
+      "distractors": [
+        "an"
+      ]
+    },
+    {
+      "id": "a-an-plural-e3",
+      "type": "build",
+      "uz": "Mening uchta kitobim bor.",
+      "en": "I have three books.",
+      "accept": [],
+      "distractors": [
+        "book"
+      ]
+    }
+  ],
+  "note": ""
+}

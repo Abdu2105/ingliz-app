@@ -1,0 +1,52 @@
+{
+  "id": "u07",
+  "title": "Ovqat",
+  "order": 7,
+  "cefr": "A1",
+  "grammar": [
+    "want-would-like"
+  ],
+  "lessons": [
+    {
+      "id": "u07l1",
+      "words": [
+        "food",
+        "bread",
+        "rice",
+        "meat",
+        "chicken"
+      ]
+    },
+    {
+      "id": "u07l2",
+      "words": [
+        "fish",
+        "egg",
+        "apple",
+        "banana",
+        "potato"
+      ]
+    },
+    {
+      "id": "u07l3",
+      "words": [
+        "tomato",
+        "fruit",
+        "vegetable",
+        "soup",
+        "breakfast"
+      ]
+    },
+    {
+      "id": "u07l4",
+      "words": [
+        "lunch",
+        "dinner",
+        "eat",
+        "want",
+        "hungry"
+      ],
+      "grammar": "want-would-like"
+    }
+  ]
+}

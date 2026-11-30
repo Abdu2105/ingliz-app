@@ -1,0 +1,61 @@
+{
+  "id": "can",
+  "title": "I can, I can't",
+  "status": "draft",
+  "explanation": "Qoʻlidan keladigan ish uchun “can” ishlatiladi: I can swim (men suza olaman). Oʻzbekchada “-a olmoq” deymiz. “can” hamma bilan bir xil, “-s” qoʻshilmaydi: he can, she can. Undan keyingi feʼl ham oʻzgarmaydi: She can speak English. Inkor: canʼt (qila olmayman). Savol: Can you read?",
+  "examples": [
+    {
+      "en": "I can read English.",
+      "uz": "Men inglizcha oʻqiy olaman."
+    },
+    {
+      "en": "She can speak three languages.",
+      "uz": "U uchta tilda gapira oladi."
+    },
+    {
+      "en": "I can't swim.",
+      "uz": "Men suza olmayman."
+    },
+    {
+      "en": "Can you help me?",
+      "uz": "Menga yordam bera olasizmi?"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "can-e1",
+      "type": "build",
+      "uz": "Men inglizcha gapira olaman.",
+      "en": "I can speak English.",
+      "accept": [],
+      "distractors": [
+        "speaks"
+      ]
+    },
+    {
+      "id": "can-e2",
+      "type": "build",
+      "uz": "U suza olmaydi.",
+      "en": "He can't swim.",
+      "accept": [
+        "He cannot swim.",
+        "She can't swim.",
+        "She cannot swim."
+      ],
+      "distractors": [
+        "cans"
+      ]
+    },
+    {
+      "id": "can-e3",
+      "type": "build",
+      "uz": "Menga ingliz tilini oʻrgata olasizmi?",
+      "en": "Can you teach me English?",
+      "accept": [],
+      "distractors": [
+        "do"
+      ]
+    }
+  ],
+  "note": ""
+}

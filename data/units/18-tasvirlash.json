@@ -1,0 +1,47 @@
+{
+  "id": "u18",
+  "title": "Odamlarni tasvirlash",
+  "order": 18,
+  "cefr": "A1",
+  "grammar": [],
+  "lessons": [
+    {
+      "id": "u18l1",
+      "words": [
+        "big",
+        "small",
+        "tall",
+        "short",
+        "long"
+      ]
+    },
+    {
+      "id": "u18l2",
+      "words": [
+        "young",
+        "old",
+        "beautiful",
+        "nice",
+        "good"
+      ]
+    },
+    {
+      "id": "u18l3",
+      "words": [
+        "bad",
+        "happy",
+        "sad",
+        "angry"
+      ]
+    },
+    {
+      "id": "u18l4",
+      "words": [
+        "very",
+        "fast",
+        "slow",
+        "strong"
+      ]
+    }
+  ]
+}

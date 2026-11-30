@@ -1,0 +1,62 @@
+{
+  "id": "present-continuous",
+  "title": "I am wearing",
+  "status": "draft",
+  "explanation": "Ayni hozir boʻlayotgan ish uchun “am / is / are” va feʼl + “-ing” ishlatiladi: I am wearing a coat (men palto kiyib turibman). Oʻzbekchada buning uchun “-yap” qoʻshimchasi bor: kiy-yap-man. Savol: Are you wearing a hat? Inkor: She isnʼt wearing a dress. “every day” bilan esa oddiy zamon ishlatiladi, hozirgi davomli emas.",
+  "examples": [
+    {
+      "en": "I am wearing a coat.",
+      "uz": "Men palto kiyib turibman."
+    },
+    {
+      "en": "She is wearing a red dress.",
+      "uz": "U qizil koʻylak kiyib olgan."
+    },
+    {
+      "en": "They are eating now.",
+      "uz": "Ular hozir ovqatlanyapti."
+    },
+    {
+      "en": "Are you watching TV?",
+      "uz": "Televizor koʻryapsizmi?"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "present-continuous-e1",
+      "type": "build",
+      "uz": "Men kurtka kiyib turibman.",
+      "en": "I am wearing a jacket.",
+      "accept": [
+        "I'm wearing a jacket."
+      ],
+      "distractors": [
+        "wear"
+      ]
+    },
+    {
+      "id": "present-continuous-e2",
+      "type": "build",
+      "uz": "U qizil koʻylak kiyib olgan.",
+      "en": "She is wearing a red dress.",
+      "accept": [
+        "She's wearing a red dress."
+      ],
+      "distractors": [
+        "wears"
+      ]
+    },
+    {
+      "id": "present-continuous-e3",
+      "type": "build",
+      "uz": "Siz televizor koʻryapsizmi?",
+      "en": "Are you watching TV?",
+      "accept": [],
+      "distractors": [
+        "watch",
+        "do"
+      ]
+    }
+  ],
+  "note": ""
+}

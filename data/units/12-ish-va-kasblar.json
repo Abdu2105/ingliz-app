@@ -1,0 +1,42 @@
+{
+  "id": "u12",
+  "title": "Ish va kasblar",
+  "order": 12,
+  "cefr": "A1",
+  "grammar": [
+    "present-simple-3"
+  ],
+  "lessons": [
+    {
+      "id": "u12l1",
+      "words": [
+        "job",
+        "teacher",
+        "doctor",
+        "nurse",
+        "driver"
+      ]
+    },
+    {
+      "id": "u12l2",
+      "words": [
+        "farmer",
+        "engineer",
+        "cook",
+        "worker",
+        "officer"
+      ]
+    },
+    {
+      "id": "u12l3",
+      "words": [
+        "office",
+        "hospital",
+        "factory",
+        "help",
+        "make"
+      ],
+      "grammar": "present-simple-3"
+    }
+  ]
+}

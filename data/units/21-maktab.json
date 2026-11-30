@@ -1,0 +1,44 @@
+{
+  "id": "u21",
+  "title": "Maktab va oʻqish",
+  "order": 21,
+  "cefr": "A1",
+  "grammar": [
+    "can"
+  ],
+  "lessons": [
+    {
+      "id": "u21l1",
+      "words": [
+        "can",
+        "school",
+        "class",
+        "classroom",
+        "lesson",
+        "homework"
+      ]
+    },
+    {
+      "id": "u21l2",
+      "words": [
+        "test",
+        "student",
+        "question",
+        "answer",
+        "word",
+        "english"
+      ]
+    },
+    {
+      "id": "u21l3",
+      "words": [
+        "language",
+        "learn",
+        "teach",
+        "speak",
+        "know"
+      ],
+      "grammar": "can"
+    }
+  ]
+}

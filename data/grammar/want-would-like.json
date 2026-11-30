@@ -1,0 +1,59 @@
+{
+  "id": "want-would-like",
+  "title": "I want, I'd like",
+  "status": "draft",
+  "explanation": "“I want” — men xohlayman. Bu toʻgʻridan-toʻgʻri aytish. Doʻkon yoki kafeda muloyimroq gapirish uchun “I would like” (qisqasi: Iʼd like) ishlatiladi — oʻzbekchadagi “... bersangiz” kabi. I want tea. → Iʼd like tea, please. Savol: Would you like tea? (Choy ichasizmi?)",
+  "examples": [
+    {
+      "en": "I want bread.",
+      "uz": "Men non xohlayman."
+    },
+    {
+      "en": "I'd like an apple, please.",
+      "uz": "Menga olma bersangiz."
+    },
+    {
+      "en": "Would you like tea?",
+      "uz": "Choy ichasizmi?"
+    },
+    {
+      "en": "I want to eat.",
+      "uz": "Men ovqat yemoqchiman."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "want-would-like-e1",
+      "type": "build",
+      "uz": "Men suv xohlayman.",
+      "en": "I want water.",
+      "accept": [],
+      "distractors": [
+        "like"
+      ]
+    },
+    {
+      "id": "want-would-like-e2",
+      "type": "build",
+      "uz": "Menga choy bersangiz, iltimos.",
+      "en": "I'd like tea, please.",
+      "accept": [
+        "I would like tea, please."
+      ],
+      "distractors": [
+        "want"
+      ]
+    },
+    {
+      "id": "want-would-like-e3",
+      "type": "build",
+      "uz": "Qahva ichasizmi?",
+      "en": "Would you like coffee?",
+      "accept": [],
+      "distractors": [
+        "want"
+      ]
+    }
+  ],
+  "note": ""
+}

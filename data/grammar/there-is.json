@@ -1,0 +1,59 @@
+{
+  "id": "there-is",
+  "title": "there is, there are",
+  "status": "draft",
+  "explanation": "Biror joyda nimadir borligini aytish uchun “there is” (bitta) va “there are” (koʻp) ishlatiladi. Oʻzbekchada “bor” soʻzi gap oxirida keladi: Xonada stul bor. Ingliz tilida esa boshida: There is a chair in the room. Koʻplikda: There are two beds. Savol: Is there a TV?",
+  "examples": [
+    {
+      "en": "There is a chair in the room.",
+      "uz": "Xonada stul bor."
+    },
+    {
+      "en": "There are two beds.",
+      "uz": "Ikkita karavot bor."
+    },
+    {
+      "en": "Is there a TV?",
+      "uz": "Televizor bormi?"
+    },
+    {
+      "en": "There is a garden behind the house.",
+      "uz": "Uyning orqasida bogʻ bor."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "there-is-e1",
+      "type": "build",
+      "uz": "Xonada stol bor.",
+      "en": "There is a table in the room.",
+      "accept": [
+        "There's a table in the room."
+      ],
+      "distractors": [
+        "are"
+      ]
+    },
+    {
+      "id": "there-is-e2",
+      "type": "build",
+      "uz": "Uyda uchta xona bor.",
+      "en": "There are three rooms in the house.",
+      "accept": [],
+      "distractors": [
+        "is"
+      ]
+    },
+    {
+      "id": "there-is-e3",
+      "type": "build",
+      "uz": "Oshxonada televizor bormi?",
+      "en": "Is there a TV in the kitchen?",
+      "accept": [],
+      "distractors": [
+        "are"
+      ]
+    }
+  ],
+  "note": ""
+}

@@ -1,0 +1,50 @@
+{
+  "id": "u13",
+  "title": "Boʻsh vaqt va sport",
+  "order": 13,
+  "cefr": "A1",
+  "grammar": [
+    "like-ing"
+  ],
+  "lessons": [
+    {
+      "id": "u13l1",
+      "words": [
+        "like",
+        "love",
+        "play",
+        "sport",
+        "football"
+      ]
+    },
+    {
+      "id": "u13l2",
+      "words": [
+        "music",
+        "song",
+        "sing",
+        "dance",
+        "swim"
+      ]
+    },
+    {
+      "id": "u13l3",
+      "words": [
+        "run",
+        "game",
+        "movie",
+        "watch"
+      ]
+    },
+    {
+      "id": "u13l4",
+      "words": [
+        "listen",
+        "hobby",
+        "fun",
+        "ball"
+      ],
+      "grammar": "like-ing"
+    }
+  ]
+}

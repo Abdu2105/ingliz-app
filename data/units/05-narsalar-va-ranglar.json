@@ -1,0 +1,54 @@
+{
+  "id": "u05",
+  "title": "Narsalar va ranglar",
+  "order": 5,
+  "cefr": "A1",
+  "grammar": [
+    "a-an-plural",
+    "this-that"
+  ],
+  "lessons": [
+    {
+      "id": "u05l1",
+      "words": [
+        "this",
+        "that",
+        "these",
+        "those",
+        "thing"
+      ]
+    },
+    {
+      "id": "u05l2",
+      "words": [
+        "bag",
+        "book",
+        "pen",
+        "pencil",
+        "notebook"
+      ]
+    },
+    {
+      "id": "u05l3",
+      "words": [
+        "key",
+        "box",
+        "color",
+        "red",
+        "blue"
+      ],
+      "grammar": "this-that"
+    },
+    {
+      "id": "u05l4",
+      "words": [
+        "green",
+        "yellow",
+        "black",
+        "white",
+        "brown"
+      ],
+      "grammar": "a-an-plural"
+    }
+  ]
+}

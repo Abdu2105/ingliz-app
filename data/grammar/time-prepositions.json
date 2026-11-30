@@ -1,0 +1,64 @@
+{
+  "id": "time-prepositions",
+  "title": "at, on, in (time)",
+  "status": "draft",
+  "explanation": "Oʻzbek tilida vaqt uchun bitta “-da” qoʻshimchasi bor: soat beshda, dushanbada, yanvarda. Ingliz tilida esa uchta soʻz: “at” — soat bilan (at five), “on” — kun bilan (on Monday), “in” — oy, yil, fasl bilan (in January, in summer). Bu soʻzlar vaqtdan oldin keladi.",
+  "examples": [
+    {
+      "en": "at seven",
+      "uz": "soat yettida"
+    },
+    {
+      "en": "on Monday",
+      "uz": "dushanba kuni"
+    },
+    {
+      "en": "in June",
+      "uz": "iyunda"
+    },
+    {
+      "en": "I get up at seven.",
+      "uz": "Men soat yettida turaman."
+    },
+    {
+      "en": "We have English on Friday.",
+      "uz": "Jumada bizda ingliz tili darsi bor."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "time-prepositions-e1",
+      "type": "build",
+      "uz": "Men soat oltida turaman.",
+      "en": "I get up at six.",
+      "accept": [],
+      "distractors": [
+        "on",
+        "in"
+      ]
+    },
+    {
+      "id": "time-prepositions-e2",
+      "type": "build",
+      "uz": "Biz dushanba kuni ishlaymiz.",
+      "en": "We work on Monday.",
+      "accept": [],
+      "distractors": [
+        "at",
+        "in"
+      ]
+    },
+    {
+      "id": "time-prepositions-e3",
+      "type": "build",
+      "uz": "Mening tugʻilgan kunim yanvarda.",
+      "en": "My birthday is in January.",
+      "accept": [],
+      "distractors": [
+        "on",
+        "at"
+      ]
+    }
+  ],
+  "note": ""
+}

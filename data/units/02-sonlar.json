@@ -1,8 +1,50 @@
 {
   "id": "u02",
-  "title": "Sonlar",
+  "title": "Sonlar 1–20",
   "order": 2,
   "cefr": "A1",
   "grammar": [],
-  "lessons": [{ "id": "u02l1", "title": "1, 2, 3", "words": ["one", "two", "three"] }]
+  "lessons": [
+    {
+      "id": "u02l1",
+      "title": "1, 2, 3",
+      "words": [
+        "one",
+        "two",
+        "three"
+      ]
+    },
+    {
+      "id": "u02l2",
+      "words": [
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine"
+      ]
+    },
+    {
+      "id": "u02l3",
+      "words": [
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen",
+        "fourteen",
+        "fifteen"
+      ]
+    },
+    {
+      "id": "u02l4",
+      "words": [
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen",
+        "twenty"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,52 @@
+{
+  "id": "u03",
+  "title": "Men va boshqalar",
+  "order": 3,
+  "cefr": "A1",
+  "grammar": [
+    "to-be-2",
+    "be-questions"
+  ],
+  "lessons": [
+    {
+      "id": "u03l1",
+      "words": [
+        "he",
+        "she",
+        "it",
+        "we",
+        "they"
+      ]
+    },
+    {
+      "id": "u03l2",
+      "words": [
+        "man",
+        "woman",
+        "boy",
+        "girl",
+        "child"
+      ]
+    },
+    {
+      "id": "u03l3",
+      "words": [
+        "friend",
+        "person",
+        "people",
+        "from"
+      ],
+      "grammar": "be-questions"
+    },
+    {
+      "id": "u03l4",
+      "words": [
+        "where",
+        "who",
+        "what",
+        "how"
+      ],
+      "grammar": "to-be-2"
+    }
+  ]
+}

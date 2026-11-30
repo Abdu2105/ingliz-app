@@ -1,0 +1,30 @@
+{
+  "id": "u25",
+  "title": "Sayohat",
+  "order": 25,
+  "cefr": "A1",
+  "grammar": [],
+  "lessons": [
+    {
+      "id": "u25l1",
+      "words": [
+        "holiday",
+        "trip",
+        "travel",
+        "hotel",
+        "beach",
+        "sea"
+      ]
+    },
+    {
+      "id": "u25l2",
+      "words": [
+        "mountain",
+        "ticket",
+        "visit",
+        "country",
+        "world"
+      ]
+    }
+  ]
+}

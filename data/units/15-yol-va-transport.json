@@ -1,0 +1,44 @@
+{
+  "id": "u15",
+  "title": "Yoʻl va transport",
+  "order": 15,
+  "cefr": "A1",
+  "grammar": [
+    "imperatives"
+  ],
+  "lessons": [
+    {
+      "id": "u15l1",
+      "words": [
+        "car",
+        "bus",
+        "train",
+        "taxi",
+        "bike",
+        "plane"
+      ]
+    },
+    {
+      "id": "u15l2",
+      "words": [
+        "airport",
+        "map",
+        "way",
+        "left",
+        "right",
+        "straight"
+      ]
+    },
+    {
+      "id": "u15l3",
+      "words": [
+        "walk",
+        "drive",
+        "ride",
+        "stop",
+        "turn"
+      ],
+      "grammar": "imperatives"
+    }
+  ]
+}

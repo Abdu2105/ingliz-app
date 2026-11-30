@@ -1,0 +1,31 @@
+{
+  "id": "u08",
+  "title": "Ichimliklar va kafe",
+  "order": 8,
+  "cefr": "A1",
+  "grammar": [],
+  "lessons": [
+    {
+      "id": "u08l1",
+      "words": [
+        "drink",
+        "water",
+        "tea",
+        "coffee",
+        "milk",
+        "juice"
+      ]
+    },
+    {
+      "id": "u08l2",
+      "words": [
+        "cup",
+        "glass",
+        "bottle",
+        "cafe",
+        "cake",
+        "sugar"
+      ]
+    }
+  ]
+}

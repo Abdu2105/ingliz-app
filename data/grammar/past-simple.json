@@ -1,0 +1,68 @@
+{
+  "id": "past-simple",
+  "title": "I went. Did you go?",
+  "status": "draft",
+  "explanation": "Oʻtgan zamonda koʻp feʼllarga “-ed” qoʻshiladi: work → worked, play → played. Baʼzi feʼllar esa oʻz shakliga ega, ularni yodlash kerak: go → went, see → saw, take → took, give → gave, say → said. Oʻzbekchadagi “-di” ga oʻxshaydi: bordim, koʻrdi. Savol va inkorda “did” ishlatiladi va feʼl oddiy shaklga qaytadi: Did you go? I didnʼt see him.",
+  "examples": [
+    {
+      "en": "I went to school yesterday.",
+      "uz": "Kecha men maktabga bordim."
+    },
+    {
+      "en": "She saw a film.",
+      "uz": "U film koʻrdi."
+    },
+    {
+      "en": "We played football.",
+      "uz": "Biz futbol oʻynadik."
+    },
+    {
+      "en": "Did you find your book?",
+      "uz": "Kitobingizni topdingizmi?"
+    },
+    {
+      "en": "I didn't forget.",
+      "uz": "Men unutmadim."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "past-simple-e1",
+      "type": "build",
+      "uz": "Kecha men maktabga bordim.",
+      "en": "I went to school yesterday.",
+      "accept": [
+        "Yesterday I went to school."
+      ],
+      "distractors": [
+        "go"
+      ]
+    },
+    {
+      "id": "past-simple-e2",
+      "type": "build",
+      "uz": "Kitobingizni topdingizmi?",
+      "en": "Did you find your book?",
+      "accept": [],
+      "distractors": [
+        "found",
+        "do"
+      ]
+    },
+    {
+      "id": "past-simple-e3",
+      "type": "build",
+      "uz": "Men uni koʻrmadim.",
+      "en": "I didn't see him.",
+      "accept": [
+        "I did not see him.",
+        "I didn't see her.",
+        "I did not see her."
+      ],
+      "distractors": [
+        "saw"
+      ]
+    }
+  ],
+  "note": ""
+}

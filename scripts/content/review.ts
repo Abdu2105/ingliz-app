@@ -14,6 +14,8 @@ const EDITABLE: Record<ReviewRow['kind'] & string, ReviewColumn[]> = {
   word: ['uz', 'uzRead', 'example_uz'],
   example: ['example_uz'],
   grammar: ['uz', 'example_uz'],
+  letter: ['uz', 'uzRead', 'example_uz'],
+  sound: ['uz', 'example_uz'],
 };
 const ALWAYS_EDITABLE: ReviewColumn[] = ['status', 'comment'];
 
@@ -62,6 +64,37 @@ function grammarRow(g: Json): ReviewRow {
   });
 }
 
+/** Unit 0 letter: name and note in Uzbek, example word. Review comments go to `reviewNote` (`note` is learner-facing). */
+function letterRow(l: Json): ReviewRow {
+  return row({
+    kind: 'letter',
+    id: l.id,
+    en: `${String(l.id).toUpperCase()} ${l.id}`,
+    uz: l.note,
+    uzRead: l.nameUz,
+    ipa_us: l.nameIpa,
+    example_en: l.example?.en,
+    example_uz: l.example?.uz,
+    comment: l.reviewNote ?? '',
+  });
+}
+
+const PAIR_SEP = ' / ';
+
+/** Unit 0 sound: title on the first line of `uz`, then the explanation; examples, then minimal pairs, one per line. */
+function soundRow(s: Json): ReviewRow {
+  const lines = [...(s.examples ?? []).map((e: Json) => [e]), ...(s.pairs ?? [])] as Json[][];
+  return row({
+    kind: 'sound',
+    id: s.id,
+    en: s.ipa,
+    uz: `${s.title}\n${s.explanation}`,
+    example_en: lines.map((l) => l.map((x) => x.en).join(PAIR_SEP)).join('\n'),
+    example_uz: lines.map((l) => l.map((x) => x.uz).join(PAIR_SEP)).join('\n'),
+    comment: s.note ?? '',
+  });
+}
+
 export function exportReview(raw: RawContent): ReviewRow[] {
   const rows: ReviewRow[] = [];
   for (const w of raw.words as Json[]) if (NEEDS_REVIEW.has(w.status)) rows.push(...wordRows(w));
@@ -69,6 +102,9 @@ export function exportReview(raw: RawContent): ReviewRow[] {
     const g = raw.grammar[f] as Json;
     if (NEEDS_REVIEW.has(g.status)) rows.push(grammarRow(g));
   }
+  const sounds = raw.sounds as Json;
+  for (const l of sounds.letters ?? []) if (NEEDS_REVIEW.has(l.status)) rows.push(letterRow(l));
+  for (const s of sounds.sounds ?? []) if (NEEDS_REVIEW.has(s.status)) rows.push(soundRow(s));
   return rows;
 }
 
@@ -88,11 +124,15 @@ export function applyReview(raw: RawContent, rows: ReviewRow[]): ImportResult {
   const warnings: string[] = [];
   const words = new Map((raw.words as Json[]).map((w) => [w.id as string, w]));
   const grammar = new Map(Object.values(raw.grammar).map((g: Json) => [g.id as string, g]));
+  const letters = new Map<string, Json>(((raw.sounds as Json).letters ?? []).map((l: Json) => [l.id as string, l]));
+  const sounds = new Map<string, Json>(((raw.sounds as Json).sounds ?? []).map((s: Json) => [s.id as string, s]));
 
   // What each row looked like on export, to tell the owner's edits from untouched cells.
   const exported = new Map<string, ReviewRow>();
   for (const w of words.values()) for (const r of wordRows(w)) exported.set(`${r.kind}:${r.id}`, r);
   for (const g of grammar.values()) exported.set(`grammar:${g.id}`, grammarRow(g));
+  for (const l of letters.values()) exported.set(`letter:${l.id}`, letterRow(l));
+  for (const s of sounds.values()) exported.set(`sound:${s.id}`, soundRow(s));
 
   const pending = new Map<string, Pending>();
   rows.forEach((input, i) => {
@@ -106,7 +146,7 @@ export function applyReview(raw: RawContent, rows: ReviewRow[]): ImportResult {
     const editable = new Set([...EDITABLE[kind]!, ...ALWAYS_EDITABLE, 'kind', 'id']);
     const locked = REVIEW_COLUMNS.filter((c) => !editable.has(c) && r[c].trim() !== base[c].trim());
     if (locked.length) return void warnings.push(`${where}: ${locked.join(', ')} ustuni oʻzgartirilmaydi — qator oʻtkazib yuborildi`);
-    const entity = kind === 'grammar' ? `grammar:${base.id}` : `word:${base.id.split('#')[0]}`;
+    const entity = kind === 'word' || kind === 'example' ? `word:${base.id.split('#')[0]}` : `${kind}:${base.id}`;
     const exampleNo = kind === 'example' ? Number(base.id.split('#')[1]) : kind === 'word' ? 1 : 0;
     const p = pending.get(entity) ?? { rows: [] };
     p.rows.push({ row: { ...r, status }, exportedAs: base, exampleNo });
@@ -115,24 +155,29 @@ export function applyReview(raw: RawContent, rows: ReviewRow[]): ImportResult {
 
   const changed: string[] = [];
   for (const [entity, p] of pending) {
-    const [kind, id] = entity.split(':') as ['word' | 'grammar', string];
-    const target = kind === 'word' ? words.get(id) : grammar.get(id);
+    const [kind, id] = entity.split(':') as ['word' | 'grammar' | 'letter' | 'sound', string];
+    const target = { word: words, grammar, letter: letters, sound: sounds }[kind].get(id) as Json;
     const before = JSON.stringify(target);
+    const first = p.rows[0]!;
     if (kind === 'word') applyWordEdits(target, p, warnings);
-    else applyGrammarEdits(target, p.rows[0]!.row, p.rows[0]!.exportedAs, warnings);
+    else if (kind === 'grammar') applyGrammarEdits(target, first.row, first.exportedAs, warnings);
+    else if (kind === 'letter') applyLetterEdits(target, first.row, first.exportedAs);
+    else applySoundEdits(target, first.row, first.exportedAs, warnings);
+    // A letter's `note` is the learner-facing explanation, so its review comment lives in `reviewNote`.
+    const noteField = kind === 'letter' ? 'reviewNote' : 'note';
 
     const fixes = p.rows.filter((x) => x.row.status === 'fix');
     const mainOk = p.rows.some((x) => x.exampleNo <= 1 && x.row.status === 'ok');
     if (fixes.length) {
       target.status = 'fix';
-      target.note = fixes
+      target[noteField] = fixes
         .map((x) => (x.exampleNo > 1 ? `misol ${x.exampleNo}: ` : '') + x.row.comment.trim())
         .filter((s) => s.trim() !== '')
         .join(' | ');
-      if (!target.note) warnings.push(`${entity}: fix izohsiz — nimani tuzatish kerakligini comment ustuniga yozing`);
+      if (!target[noteField]) warnings.push(`${entity}: fix izohsiz — nimani tuzatish kerakligini comment ustuniga yozing`);
     } else if (mainOk) {
       target.status = 'approved';
-      target.note = '';
+      target[noteField] = '';
     }
     if (JSON.stringify(target) !== before) changed.push(entity);
   }
@@ -166,6 +211,29 @@ function applyGrammarEdits(g: Json, r: ReviewRow, base: ReviewRow, warnings: str
   targets.forEach((t, i) => {
     if (lines[i]) t.uz = lines[i];
   });
+}
+
+function applyLetterEdits(l: Json, r: ReviewRow, base: ReviewRow): void {
+  if (r.uz.trim() !== base.uz.trim() && norm(r.uz)) l.note = norm(r.uz);
+  if (r.uzRead.trim() !== base.uzRead.trim() && norm(r.uzRead)) l.nameUz = norm(r.uzRead);
+  if (r.example_uz.trim() !== base.example_uz.trim() && norm(r.example_uz)) l.example.uz = norm(r.example_uz);
+}
+
+function applySoundEdits(s: Json, r: ReviewRow, base: ReviewRow, warnings: string[]): void {
+  if (r.uz.trim() !== base.uz.trim()) {
+    const [title = '', ...rest] = r.uz.split('\n');
+    if (norm(title)) s.title = norm(title);
+    if (norm(rest.join(' '))) s.explanation = norm(rest.join(' '));
+  }
+  if (r.example_uz.trim() === base.example_uz.trim()) return;
+  const lines = r.example_uz.split('\n');
+  const targets = [...(s.examples ?? []).map((e: Json) => [e]), ...(s.pairs ?? [])] as Json[][];
+  const shapeOk = lines.length === targets.length && lines.every((l, i) => l.split(PAIR_SEP).length === targets[i]!.length);
+  if (!shapeOk) {
+    warnings.push(`sound:${s.id}: misol/juftlik qatorlari oʻzgargan — tahrirlar qabul qilinmadi`);
+    return;
+  }
+  lines.forEach((l, i) => l.split(PAIR_SEP).forEach((uz, k) => norm(uz) && (targets[i]![k].uz = norm(uz))));
 }
 
 /** Rows → CSV table with a header line. */

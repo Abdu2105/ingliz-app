@@ -1,0 +1,50 @@
+{
+  "id": "u14",
+  "title": "Shahar",
+  "order": 14,
+  "cefr": "A1",
+  "grammar": [
+    "place-prepositions"
+  ],
+  "lessons": [
+    {
+      "id": "u14l1",
+      "words": [
+        "city",
+        "town",
+        "street",
+        "park",
+        "shop"
+      ]
+    },
+    {
+      "id": "u14l2",
+      "words": [
+        "bank",
+        "station",
+        "building",
+        "bridge",
+        "river"
+      ]
+    },
+    {
+      "id": "u14l3",
+      "words": [
+        "library",
+        "cinema",
+        "in",
+        "on"
+      ]
+    },
+    {
+      "id": "u14l4",
+      "words": [
+        "under",
+        "near",
+        "behind",
+        "between"
+      ],
+      "grammar": "place-prepositions"
+    }
+  ]
+}

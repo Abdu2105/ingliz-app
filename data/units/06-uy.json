@@ -1,0 +1,44 @@
+{
+  "id": "u06",
+  "title": "Uy",
+  "order": 6,
+  "cefr": "A1",
+  "grammar": [
+    "there-is"
+  ],
+  "lessons": [
+    {
+      "id": "u06l1",
+      "words": [
+        "house",
+        "home",
+        "room",
+        "kitchen",
+        "bedroom",
+        "bathroom"
+      ]
+    },
+    {
+      "id": "u06l2",
+      "words": [
+        "door",
+        "window",
+        "bed",
+        "chair",
+        "table",
+        "sofa"
+      ]
+    },
+    {
+      "id": "u06l3",
+      "words": [
+        "tv",
+        "garden",
+        "floor",
+        "wall",
+        "there"
+      ],
+      "grammar": "there-is"
+    }
+  ]
+}

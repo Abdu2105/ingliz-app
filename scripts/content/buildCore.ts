@@ -6,6 +6,7 @@
 import type { RawContent } from '../../src/content/schema';
 import { normalizeUzApostrophes } from '../../src/content/uzText';
 import { parsePlanWord, type Plan } from './plan';
+import { uzReadFromIpa } from './uzRead';
 import { normalizeIpa, type CefrjEntry, type Ipa, type SentencePair } from './sourceData';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -28,6 +29,8 @@ export interface BuildReport {
   ambiguous: string[];
   /** Plan words with no IPA for an accent (filled in by hand while drafting). */
   noIpa: string[];
+  /** Words whose uzRead could not be derived from the US IPA (written by hand). */
+  noUzRead: string[];
   /** Words with no Tatoeba example candidate (examples are written by hand). */
   noExample: string[];
   /** Unit files written, renamed or created. */
@@ -154,7 +157,7 @@ function ipaFor(sources: BuildSources, head: string): Ipa {
 }
 
 export function buildContent(plan: Plan, sources: BuildSources, raw: RawContent): BuildReport {
-  const report: BuildReport = { newWords: [], notA1: [], ambiguous: [], noIpa: [], noExample: [], units: [], newGrammar: [] };
+  const report: BuildReport = { newWords: [], notA1: [], ambiguous: [], noIpa: [], noUzRead: [], noExample: [], units: [], newGrammar: [] };
   const words = raw.words as Json[];
   const byEn = new Map(words.map((w) => [`${w.en.toLowerCase()}|${w.pos}`, w]));
   const byEnAnyPos = new Map(words.map((w) => [w.en.toLowerCase(), w]));
@@ -196,6 +199,13 @@ export function buildContent(plan: Plan, sources: BuildSources, raw: RawContent)
     if (!w.ipa.us && ipa.us) w.ipa.us = ipa.us;
     if (!w.ipa.gb && ipa.gb) w.ipa.gb = ipa.gb;
     if (!w.ipa.us || !w.ipa.gb) report.noIpa.push(w.id);
+    if (!w.uzRead && w.ipa.us) {
+      try {
+        w.uzRead = uzReadFromIpa(w.ipa.us);
+      } catch {
+        report.noUzRead.push(w.id);
+      }
+    }
     const lists = new Set<string>(w.lists ?? []);
     if (entry) lists.add('cefrj');
     if (sources.ngsl.has(en.toLowerCase())) lists.add('ngsl');

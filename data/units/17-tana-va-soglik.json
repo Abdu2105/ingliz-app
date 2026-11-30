@@ -1,0 +1,50 @@
+{
+  "id": "u17",
+  "title": "Tana va sogʻliq",
+  "order": 17,
+  "cefr": "A1",
+  "grammar": [
+    "have-has"
+  ],
+  "lessons": [
+    {
+      "id": "u17l1",
+      "words": [
+        "have",
+        "body",
+        "head",
+        "face",
+        "eye"
+      ]
+    },
+    {
+      "id": "u17l2",
+      "words": [
+        "ear",
+        "nose",
+        "mouth",
+        "tooth",
+        "hair"
+      ]
+    },
+    {
+      "id": "u17l3",
+      "words": [
+        "hand",
+        "arm",
+        "leg",
+        "sick"
+      ]
+    },
+    {
+      "id": "u17l4",
+      "words": [
+        "medicine",
+        "headache",
+        "hurt",
+        "tired"
+      ],
+      "grammar": "have-has"
+    }
+  ]
+}

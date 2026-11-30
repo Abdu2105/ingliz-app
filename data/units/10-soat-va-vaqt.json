@@ -1,0 +1,41 @@
+{
+  "id": "u10",
+  "title": "Soat va vaqt",
+  "order": 10,
+  "cefr": "A1",
+  "grammar": [
+    "time-prepositions"
+  ],
+  "lessons": [
+    {
+      "id": "u10l1",
+      "words": [
+        "time",
+        "hour",
+        "minute",
+        "oclock",
+        "half"
+      ]
+    },
+    {
+      "id": "u10l2",
+      "words": [
+        "quarter",
+        "morning",
+        "evening",
+        "night",
+        "now"
+      ]
+    },
+    {
+      "id": "u10l3",
+      "words": [
+        "early",
+        "late",
+        "when",
+        "at"
+      ],
+      "grammar": "time-prepositions"
+    }
+  ]
+}

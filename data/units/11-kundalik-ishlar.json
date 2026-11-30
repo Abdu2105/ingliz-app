@@ -1,0 +1,43 @@
+{
+  "id": "u11",
+  "title": "Kundalik ishlar",
+  "order": 11,
+  "cefr": "A1",
+  "grammar": [
+    "present-simple-1"
+  ],
+  "lessons": [
+    {
+      "id": "u11l1",
+      "words": [
+        "get",
+        "go",
+        "come",
+        "work",
+        "study",
+        "sleep"
+      ]
+    },
+    {
+      "id": "u11l2",
+      "words": [
+        "wash",
+        "read",
+        "write",
+        "live",
+        "start"
+      ]
+    },
+    {
+      "id": "u11l3",
+      "words": [
+        "finish",
+        "always",
+        "usually",
+        "often",
+        "never"
+      ],
+      "grammar": "present-simple-1"
+    }
+  ]
+}

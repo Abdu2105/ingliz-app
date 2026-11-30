@@ -1,0 +1,69 @@
+{
+  "id": "to-be-2",
+  "title": "He is, she is, they are",
+  "status": "draft",
+  "explanation": "“I am” va “you are” ni bilasiz. “He” (u — erkak), “she” (u — ayol) va “it” (u — narsa yoki hayvon) bilan “is” ishlatiladi: He is Tom. “We” (biz) va “they” (ular) bilan esa “are”: We are friends. Oʻzbek tilida “u” bitta, ingliz tilida esa uchta: he, she, it. Qisqa shakllari: heʼs, sheʼs, itʼs, weʼre, theyʼre.",
+  "examples": [
+    {
+      "en": "He is Tom.",
+      "uz": "U Tom."
+    },
+    {
+      "en": "She is a teacher.",
+      "uz": "U oʻqituvchi."
+    },
+    {
+      "en": "It is a dog.",
+      "uz": "Bu it."
+    },
+    {
+      "en": "We are friends.",
+      "uz": "Biz doʻstmiz."
+    },
+    {
+      "en": "They are boys.",
+      "uz": "Ular oʻgʻil bolalar."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "to-be-2-e1",
+      "type": "build",
+      "uz": "U Tom.",
+      "en": "He is Tom.",
+      "accept": [
+        "He's Tom."
+      ],
+      "distractors": [
+        "she",
+        "are"
+      ]
+    },
+    {
+      "id": "to-be-2-e2",
+      "type": "build",
+      "uz": "Biz doʻstmiz.",
+      "en": "We are friends.",
+      "accept": [
+        "We're friends."
+      ],
+      "distractors": [
+        "is"
+      ]
+    },
+    {
+      "id": "to-be-2-e3",
+      "type": "build",
+      "uz": "Ular qizlar.",
+      "en": "They are girls.",
+      "accept": [
+        "They're girls."
+      ],
+      "distractors": [
+        "is",
+        "we"
+      ]
+    }
+  ],
+  "note": ""
+}

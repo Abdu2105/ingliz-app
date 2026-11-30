@@ -168,3 +168,50 @@ describe('review import (round trip)', () => {
     expect(raw).toEqual(before);
   });
 });
+
+describe('review of unit 0 letters and sounds', () => {
+  function unit0Draft(): Loose {
+    const raw: Loose = validRaw();
+    raw.sounds.letters[1].status = 'draft';
+    raw.sounds.sounds[0].status = 'draft';
+    return raw;
+  }
+
+  it('exports letter and sound rows after the words', () => {
+    const rows = exportReview(unit0Draft());
+    expect(rows.map((r) => `${r.kind}:${r.id}`)).toEqual(['letter:b', 'sound:th']);
+    expect(rows[0]).toMatchObject({ en: 'B b', uz: 'Oʻzbekcha "b" bilan bir xil.', uzRead: 'bi', ipa_us: 'biː', example_en: 'bag', example_uz: 'sumka' });
+    expect(rows[1]).toMatchObject({ en: '/θ/', uz: 'Tilni tishlar orasiga qoʻying\nOʻzbek tilida bu tovush yoʻq.' });
+    expect(rows[1]!.example_en.split('\n')).toEqual(['think', 'think / sink']);
+    expect(rows[1]!.example_uz.split('\n')).toEqual(['oʻylamoq', 'oʻylamoq / chanoq']);
+  });
+
+  it('ok approves, and edits to the Uzbek cells are applied', () => {
+    const raw = unit0Draft();
+    const before = clone(raw);
+    const r = applyReview(
+      raw,
+      roundTrip(raw, (t) => {
+        cell(t, 'letter', 'b', 'status').set('ok');
+        cell(t, 'letter', 'b', 'uzRead').set('bii');
+        cell(t, 'sound', 'th', 'status').set('ok');
+        cell(t, 'sound', 'th', 'example_uz').set("o'ylamoq\no'ylamoq / lavabo");
+      }),
+    );
+    expect(r.warnings).toEqual([]);
+    expect(r.changed.sort()).toEqual(['letter:b', 'sound:th']);
+    expect(raw.sounds.letters[1]).toEqual({ ...before.sounds.letters[1], status: 'approved', nameUz: 'bii', reviewNote: '' });
+    expect(raw.sounds.sounds[0].status).toBe('approved');
+    expect(raw.sounds.sounds[0].pairs[0][1].uz).toBe('lavabo');
+    expect(raw.sounds.letters[0]).toEqual(before.sounds.letters[0]);
+  });
+
+  it('fix keeps the comment in the note', () => {
+    const raw = unit0Draft();
+    applyReview(raw, roundTrip(raw, (t) => {
+      cell(t, 'sound', 'th', 'status').set('fix');
+      cell(t, 'sound', 'th', 'comment').set('Boshqa juftlik kerak');
+    }));
+    expect(raw.sounds.sounds[0]).toMatchObject({ status: 'fix', note: 'Boshqa juftlik kerak' });
+  });
+});

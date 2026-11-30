@@ -1,0 +1,59 @@
+{
+  "id": "present-simple-1",
+  "title": "I work. Do you work?",
+  "status": "draft",
+  "explanation": "Har kuni, odatda qiladigan ishlar uchun feʼlning oddiy shakli ishlatiladi: I work (men ishlayman), we eat (biz yeymiz). Oʻzbekchada feʼl oxiri oʻzgaradi (ishlayman, ishlaymiz), inglizchada I, you, we, they bilan oʻzgarmaydi. Savol uchun gap boshiga “do” qoʻyiladi: Do you work? Inkor: I donʼt work. Feʼl gapda egadan keyin keladi: I eat bread (oʻzbekchada feʼl oxirida: non yeyman).",
+  "examples": [
+    {
+      "en": "I work every day.",
+      "uz": "Men har kuni ishlayman."
+    },
+    {
+      "en": "We live in Tashkent.",
+      "uz": "Biz Toshkentda yashaymiz."
+    },
+    {
+      "en": "Do you study English?",
+      "uz": "Siz ingliz tilini oʻrganasizmi?"
+    },
+    {
+      "en": "I don't sleep in the day.",
+      "uz": "Men kunduzi uxlamayman."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "present-simple-1-e1",
+      "type": "build",
+      "uz": "Men har kuni ishlayman.",
+      "en": "I work every day.",
+      "accept": [],
+      "distractors": [
+        "works"
+      ]
+    },
+    {
+      "id": "present-simple-1-e2",
+      "type": "build",
+      "uz": "Siz Toshkentda yashaysizmi?",
+      "en": "Do you live in Tashkent?",
+      "accept": [],
+      "distractors": [
+        "does"
+      ]
+    },
+    {
+      "id": "present-simple-1-e3",
+      "type": "build",
+      "uz": "Biz kechqurun televizor koʻrmaymiz.",
+      "en": "We don't watch TV in the evening.",
+      "accept": [
+        "We do not watch TV in the evening."
+      ],
+      "distractors": [
+        "doesn't"
+      ]
+    }
+  ],
+  "note": ""
+}

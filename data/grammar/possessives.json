@@ -1,0 +1,62 @@
+{
+  "id": "possessives",
+  "title": "my, your, his, her",
+  "status": "draft",
+  "explanation": "Oʻzbek tilida egalik qoʻshimcha bilan bildiriladi: kitob-im, kitob-ingiz. Ingliz tilida esa soʻz oldiga alohida soʻz qoʻyiladi: my book (mening kitobim), your book (sizning kitobingiz). his — uning (erkak), her — uning (ayol), our — bizning, their — ularning. Soʻzning oʻzi oʻzgarmaydi: my mother, his mother, our mother.",
+  "examples": [
+    {
+      "en": "This is my book.",
+      "uz": "Bu mening kitobim."
+    },
+    {
+      "en": "Is this your bag?",
+      "uz": "Bu sizning sumkangizmi?"
+    },
+    {
+      "en": "His name is Tom.",
+      "uz": "Uning ismi Tom."
+    },
+    {
+      "en": "Her mother is a doctor.",
+      "uz": "Uning onasi shifokor."
+    },
+    {
+      "en": "Our house is big.",
+      "uz": "Bizning uyimiz katta."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "possessives-e1",
+      "type": "build",
+      "uz": "Bu mening onam.",
+      "en": "This is my mother.",
+      "accept": [],
+      "distractors": [
+        "your"
+      ]
+    },
+    {
+      "id": "possessives-e2",
+      "type": "build",
+      "uz": "Uning ismi Ali.",
+      "en": "His name is Ali.",
+      "accept": [],
+      "distractors": [
+        "her",
+        "my"
+      ]
+    },
+    {
+      "id": "possessives-e3",
+      "type": "build",
+      "uz": "Ularning uyi katta.",
+      "en": "Their house is big.",
+      "accept": [],
+      "distractors": [
+        "our"
+      ]
+    }
+  ],
+  "note": ""
+}

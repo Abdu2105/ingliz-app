@@ -1,0 +1,37 @@
+{
+  "id": "u09",
+  "title": "Hafta kunlari",
+  "order": 9,
+  "cefr": "A1",
+  "grammar": [],
+  "lessons": [
+    {
+      "id": "u09l1",
+      "words": [
+        "day",
+        "week",
+        "weekend",
+        "today",
+        "tomorrow"
+      ]
+    },
+    {
+      "id": "u09l2",
+      "words": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday"
+      ]
+    },
+    {
+      "id": "u09l3",
+      "words": [
+        "friday",
+        "saturday",
+        "sunday",
+        "every"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "like-ing",
+  "title": "I like swimming",
+  "status": "draft",
+  "explanation": "Biror ishni yaxshi koʻrishni aytish uchun “like” dan keyin feʼlga “-ing” qoʻshiladi: I like swimming (men suzishni yaxshi koʻraman). Oʻzbekchada feʼlga “-ish” qoʻshiladi: suz-ish. “love” (juda yaxshi koʻraman) va “donʼt like” (yoqtirmayman) ham shunday ishlatiladi: I love dancing. I donʼt like running.",
+  "examples": [
+    {
+      "en": "I like swimming.",
+      "uz": "Men suzishni yaxshi koʻraman."
+    },
+    {
+      "en": "She loves singing.",
+      "uz": "U qoʻshiq aytishni juda yaxshi koʻradi."
+    },
+    {
+      "en": "I don't like running.",
+      "uz": "Men yugurishni yoqtirmayman."
+    },
+    {
+      "en": "Do you like dancing?",
+      "uz": "Raqsga tushishni yaxshi koʻrasizmi?"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "like-ing-e1",
+      "type": "build",
+      "uz": "Men suzishni yaxshi koʻraman.",
+      "en": "I like swimming.",
+      "accept": [],
+      "distractors": [
+        "swim"
+      ]
+    },
+    {
+      "id": "like-ing-e2",
+      "type": "build",
+      "uz": "U qoʻshiq aytishni juda yaxshi koʻradi.",
+      "en": "She loves singing.",
+      "accept": [
+        "He loves singing."
+      ],
+      "distractors": [
+        "sing",
+        "love"
+      ]
+    },
+    {
+      "id": "like-ing-e3",
+      "type": "build",
+      "uz": "Men yugurishni yoqtirmayman.",
+      "en": "I don't like running.",
+      "accept": [
+        "I do not like running."
+      ],
+      "distractors": [
+        "run"
+      ]
+    }
+  ],
+  "note": ""
+}

@@ -1,0 +1,40 @@
+{
+  "id": "u16",
+  "title": "Kiyim",
+  "order": 16,
+  "cefr": "A1",
+  "grammar": [
+    "present-continuous"
+  ],
+  "lessons": [
+    {
+      "id": "u16l1",
+      "words": [
+        "clothes",
+        "shirt",
+        "t-shirt",
+        "dress",
+        "skirt"
+      ]
+    },
+    {
+      "id": "u16l2",
+      "words": [
+        "trousers",
+        "jeans",
+        "jacket",
+        "coat"
+      ]
+    },
+    {
+      "id": "u16l3",
+      "words": [
+        "shoe",
+        "hat",
+        "wear",
+        "new"
+      ],
+      "grammar": "present-continuous"
+    }
+  ]
+}

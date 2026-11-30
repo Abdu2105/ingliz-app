@@ -1,0 +1,59 @@
+{
+  "id": "how-much-many",
+  "title": "How much? How many?",
+  "status": "draft",
+  "explanation": "Narxni soʻrash uchun “How much is it?” (Bu qancha turadi?) deyiladi. Sanaladigan narsalar soni uchun “How many” ishlatiladi: How many books? (Nechta kitob?). Sanalmaydigan narsalar (pul, suv, shakar) uchun “How much”: How much money? Oʻzbekchada ikkalasi ham “qancha / nechta”.",
+  "examples": [
+    {
+      "en": "How much is this shirt?",
+      "uz": "Bu koʻylak qancha turadi?"
+    },
+    {
+      "en": "How many apples do you want?",
+      "uz": "Nechta olma xohlaysiz?"
+    },
+    {
+      "en": "How much money do you have?",
+      "uz": "Qancha pulingiz bor?"
+    },
+    {
+      "en": "It is fifty dollars.",
+      "uz": "Bu ellik dollar."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "how-much-many-e1",
+      "type": "build",
+      "uz": "Bu qancha turadi?",
+      "en": "How much is this?",
+      "accept": [
+        "How much is it?"
+      ],
+      "distractors": [
+        "many"
+      ]
+    },
+    {
+      "id": "how-much-many-e2",
+      "type": "build",
+      "uz": "Nechta kitobingiz bor?",
+      "en": "How many books do you have?",
+      "accept": [],
+      "distractors": [
+        "much"
+      ]
+    },
+    {
+      "id": "how-much-many-e3",
+      "type": "build",
+      "uz": "Bu koʻylak qimmat.",
+      "en": "This shirt is expensive.",
+      "accept": [],
+      "distractors": [
+        "cheap"
+      ]
+    }
+  ],
+  "note": ""
+}

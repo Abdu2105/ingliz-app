@@ -1,27 +1,52 @@
 import { describe, expect, it } from 'vitest';
 import { readRawContent } from '../scripts/content/fsContent';
 import { loadCourse } from '../src/content/loader';
+import type { RawContent } from '../src/content/schema';
 import { composeLesson, composeUnitTest, type Step } from '../src/engine/lesson';
 import { seededRng } from '../src/engine/rng';
 import type { ItemKey } from '../src/engine/items';
 
-const course = loadCourse(readRawContent());
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const raw = readRawContent();
+const course = loadCourse(raw);
+
+/** The same content with every draft/fix entry treated as approved: the course as it will ship once reviewed. */
+function allApproved(r: RawContent): RawContent {
+  const c = structuredClone(r) as any;
+  for (const w of c.words) w.status = 'approved';
+  for (const g of Object.values(c.grammar) as any[]) g.status = 'approved';
+  for (const l of c.sounds.letters) l.status = 'approved';
+  for (const s of c.sounds.sounds) s.status = 'approved';
+  return c;
+}
+const full = loadCourse(allApproved(raw));
+
 const exercises = (steps: Step[]) => steps.flatMap((s) => (s.kind === 'exercise' ? [s.exercise] : []));
 
 describe('shipped content (data/)', () => {
-  it('unit 0 and unit 1 are playable; unit 2 is still being prepared', () => {
-    expect(course.units.map((u) => [u.id, u.playable])).toEqual([
-      ['u00', true],
-      ['u01', true],
-      ['u02', false],
-    ]);
+  it('a unit is playable exactly when everything it teaches is approved', () => {
+    const words = new Map((raw.words as any[]).map((w) => [w.id, w.status]));
+    const grammar = new Map(Object.values(raw.grammar).map((g: any) => [g.id, g.status]));
+    for (const u of Object.values(raw.units) as any[]) {
+      const ready =
+        u.lessons.every((l: any) => (l.words ?? []).every((id: string) => words.get(id) === 'approved')) &&
+        (u.grammar ?? []).every((id: string) => grammar.get(id) === 'approved');
+      if (u.order === 0) continue; // unit 0 gates on letters and sounds
+      expect(course.units.find((x) => x.id === u.id)?.playable, u.id).toBe(ready);
+    }
+    expect(course.units.find((u) => u.id === 'u00')?.playable).toBe(true);
   });
 
-  it('every playable lesson composes 12–16 exercises', () => {
+  it('the plan is fully built: units 0–27 in order', () => {
+    expect(full.units.map((u) => u.order)).toEqual(Array.from({ length: 28 }, (_, i) => i));
+    expect(full.units.every((u) => u.playable)).toBe(true);
+  });
+
+  it('once approved, every lesson composes 12–16 exercises', () => {
     const introduced = new Set<ItemKey>();
-    for (const lesson of course.lessons.values()) {
-      for (let seed = 1; seed <= 5; seed++) {
-        const n = exercises(composeLesson(lesson.id, { course, introduced, rng: seededRng(seed), audio: true })).length;
+    for (const lesson of full.lessons.values()) {
+      for (let seed = 1; seed <= 3; seed++) {
+        const n = exercises(composeLesson(lesson.id, { course: full, introduced, rng: seededRng(seed), audio: true })).length;
         expect(n, `${lesson.id} seed ${seed}`).toBeGreaterThanOrEqual(12);
         expect(n, `${lesson.id} seed ${seed}`).toBeLessThanOrEqual(16);
       }
@@ -30,9 +55,9 @@ describe('shipped content (data/)', () => {
   });
 
   it('the grammar lesson of unit 1 uses every word exercise type', () => {
-    const introduced = new Set<ItemKey>(course.lessons.get('u01l1')!.items);
+    const introduced = new Set<ItemKey>(full.lessons.get('u01l1')!.items);
     for (let seed = 1; seed <= 5; seed++) {
-      const steps = composeLesson('u01l2', { course, introduced, rng: seededRng(seed), audio: true });
+      const steps = composeLesson('u01l2', { course: full, introduced, rng: seededRng(seed), audio: true });
       expect(steps[0]).toEqual({ kind: 'grammar', topicId: 'to-be-1' });
       expect(steps.some((s) => s.kind === 'flashcard')).toBe(true);
       expect(steps[steps.length - 1]!.kind).toBe('match');
@@ -41,14 +66,14 @@ describe('shipped content (data/)', () => {
     }
   });
 
-  it('the grammar topic has 3 build exercises', () => {
-    expect(course.grammar.get('to-be-1')!.exercises.filter((e) => e.type === 'build')).toHaveLength(3);
+  it('every grammar topic has 3 build exercises', () => {
+    for (const g of full.grammar.values()) expect(g.exercises.filter((e) => e.type === 'build'), g.id).toHaveLength(3);
   });
 
-  it('unit tests compose for both playable units', () => {
-    const introduced = new Set<ItemKey>([...course.lessons.values()].flatMap((l) => l.items));
-    for (const u of ['u00', 'u01']) {
-      expect(composeUnitTest(u, { course, introduced, rng: seededRng(1), audio: true }).length).toBeGreaterThanOrEqual(10);
+  it('once approved, every unit test composes', () => {
+    const introduced = new Set<ItemKey>([...full.lessons.values()].flatMap((l) => l.items));
+    for (const u of full.units) {
+      expect(composeUnitTest(u.id, { course: full, introduced, rng: seededRng(1), audio: true }).length, u.id).toBeGreaterThanOrEqual(10);
     }
   });
 });

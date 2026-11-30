@@ -1,0 +1,61 @@
+{
+  "id": "imperatives",
+  "title": "Go! Don't go!",
+  "status": "draft",
+  "explanation": "Buyruq yoki iltimos uchun feʼlning oʻzi gap boshida keladi: Go! (Boring!), Turn left. (Chapga buriling.) “You” aytilmaydi. Inkor uchun “Donʼt” qoʻyiladi: Donʼt stop! (Toʻxtamang!) Muloyim boʻlish uchun “please” qoʻshiladi: Please sit down. Inglizcha buyruq shakli “siz” uchun ham, “sen” uchun ham bir xil.",
+  "examples": [
+    {
+      "en": "Go straight.",
+      "uz": "Toʻgʻriga yuring."
+    },
+    {
+      "en": "Turn right, please.",
+      "uz": "Iltimos, oʻngga buriling."
+    },
+    {
+      "en": "Don't stop here.",
+      "uz": "Bu yerda toʻxtamang."
+    },
+    {
+      "en": "Please open the window.",
+      "uz": "Iltimos, derazani oching."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "imperatives-e1",
+      "type": "build",
+      "uz": "Chapga buriling.",
+      "en": "Turn left.",
+      "accept": [],
+      "distractors": [
+        "you"
+      ]
+    },
+    {
+      "id": "imperatives-e2",
+      "type": "build",
+      "uz": "Bu yerda toʻxtamang.",
+      "en": "Don't stop here.",
+      "accept": [
+        "Do not stop here."
+      ],
+      "distractors": [
+        "you"
+      ]
+    },
+    {
+      "id": "imperatives-e3",
+      "type": "build",
+      "uz": "Iltimos, toʻgʻriga yuring.",
+      "en": "Please go straight.",
+      "accept": [
+        "Go straight, please."
+      ],
+      "distractors": [
+        "goes"
+      ]
+    }
+  ],
+  "note": ""
+}

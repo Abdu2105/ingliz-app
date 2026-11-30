@@ -20,6 +20,7 @@ if (missing.length) {
 const raw = readRawContent();
 const { changed, warnings } = applyReview(raw, rows);
 if (changed.some((c) => c.startsWith('word:'))) writeJson(join(DATA_DIR, 'words.json'), raw.words);
+if (changed.some((c) => c.startsWith('letter:') || c.startsWith('sound:'))) writeJson(join(DATA_DIR, 'sounds.json'), raw.sounds);
 for (const [f, g] of Object.entries(raw.grammar)) {
   if (changed.includes(`grammar:${(g as { id: string }).id}`)) writeJson(join(DATA_DIR, 'grammar', f), g);
 }

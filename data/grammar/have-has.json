@@ -1,0 +1,61 @@
+{
+  "id": "have-has",
+  "title": "I have, she has",
+  "status": "draft",
+  "explanation": "Oʻzbek tilida “Mening ... bor” deymiz. Ingliz tilida “have” (ega boʻlmoq) feʼli ishlatiladi: I have a cat (Mening mushugim bor). He, she, it bilan “has” boʻladi: She has blue eyes. Savol: Do you have a pen? / Does he have a car? Inkor: I donʼt have a car.",
+  "examples": [
+    {
+      "en": "I have two hands.",
+      "uz": "Mening ikkita qoʻlim bor."
+    },
+    {
+      "en": "She has long hair.",
+      "uz": "Uning sochi uzun."
+    },
+    {
+      "en": "Do you have a headache?",
+      "uz": "Boshingiz ogʻriyaptimi?"
+    },
+    {
+      "en": "He doesn't have a car.",
+      "uz": "Uning mashinasi yoʻq."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "have-has-e1",
+      "type": "build",
+      "uz": "Mening boshim ogʻriyapti.",
+      "en": "I have a headache.",
+      "accept": [],
+      "distractors": [
+        "has"
+      ]
+    },
+    {
+      "id": "have-has-e2",
+      "type": "build",
+      "uz": "Uning koʻzlari koʻk.",
+      "en": "She has blue eyes.",
+      "accept": [
+        "He has blue eyes."
+      ],
+      "distractors": [
+        "have"
+      ]
+    },
+    {
+      "id": "have-has-e3",
+      "type": "build",
+      "uz": "Sizda dori bormi?",
+      "en": "Do you have medicine?",
+      "accept": [
+        "Do you have any medicine?"
+      ],
+      "distractors": [
+        "has"
+      ]
+    }
+  ],
+  "note": ""
+}

@@ -1,0 +1,47 @@
+{
+  "id": "u20",
+  "title": "Oylar va sanalar",
+  "order": 20,
+  "cefr": "A1",
+  "grammar": [],
+  "lessons": [
+    {
+      "id": "u20l1",
+      "words": [
+        "month",
+        "year",
+        "january",
+        "february",
+        "march"
+      ]
+    },
+    {
+      "id": "u20l2",
+      "words": [
+        "april",
+        "may",
+        "june",
+        "july",
+        "august"
+      ]
+    },
+    {
+      "id": "u20l3",
+      "words": [
+        "september",
+        "october",
+        "november",
+        "december"
+      ]
+    },
+    {
+      "id": "u20l4",
+      "words": [
+        "birthday",
+        "date",
+        "first",
+        "second"
+      ]
+    }
+  ]
+}

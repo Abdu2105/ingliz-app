@@ -1,0 +1,63 @@
+{
+  "id": "present-simple-3",
+  "title": "She works. Does she work?",
+  "status": "draft",
+  "explanation": "“He”, “she”, “it” bilan oddiy hozirgi zamonda feʼl oxiriga “-s” qoʻshiladi: I work → he works, she lives. Baʼzi feʼllarga “-es”: go → goes, watch → watches. Savol va inkorda “does” ishlatiladi va feʼldan “-s” tushib qoladi: Does she work? She doesnʼt work. Bu oʻzbekchadagi “-adi” qoʻshimchasiga oʻxshaydi: u ishlaydi.",
+  "examples": [
+    {
+      "en": "He works in a hospital.",
+      "uz": "U kasalxonada ishlaydi."
+    },
+    {
+      "en": "She goes to school.",
+      "uz": "U maktabga boradi."
+    },
+    {
+      "en": "Does your father work?",
+      "uz": "Dadangiz ishlaydimi?"
+    },
+    {
+      "en": "She doesn't like coffee.",
+      "uz": "U qahvani yoqtirmaydi."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "present-simple-3-e1",
+      "type": "build",
+      "uz": "U zavodda ishlaydi.",
+      "en": "He works in a factory.",
+      "accept": [
+        "She works in a factory."
+      ],
+      "distractors": [
+        "work"
+      ]
+    },
+    {
+      "id": "present-simple-3-e2",
+      "type": "build",
+      "uz": "Onangiz ishlaydimi?",
+      "en": "Does your mother work?",
+      "accept": [],
+      "distractors": [
+        "do",
+        "works"
+      ]
+    },
+    {
+      "id": "present-simple-3-e3",
+      "type": "build",
+      "uz": "U haydovchi emas, u shifokor.",
+      "en": "He isn't a driver, he is a doctor.",
+      "accept": [
+        "He is not a driver, he is a doctor.",
+        "He isn't a driver, he's a doctor."
+      ],
+      "distractors": [
+        "works"
+      ]
+    }
+  ],
+  "note": ""
+}

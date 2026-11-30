@@ -158,6 +158,8 @@ export const Letter = z
     example: SoundWord,
     status: Status,
     audio: z.string().optional(),
+    /** The owner's review comment (`note` is the learner-facing explanation). */
+    reviewNote: z.string().default(''),
   })
   .strict();
 export type Letter = z.infer<typeof Letter>;

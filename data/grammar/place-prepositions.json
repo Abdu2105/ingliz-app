@@ -1,0 +1,58 @@
+{
+  "id": "place-prepositions",
+  "title": "in, on, under, near",
+  "status": "draft",
+  "explanation": "Oʻzbek tilida joyni soʻz oxiridagi qoʻshimcha yoki keyin keladigan soʻz bildiradi: stol ustida, quti ichida. Ingliz tilida bu soʻzlar oldin keladi: on the table, in the box. “in” — ichida, “on” — ustida, “under” — tagida, “near” — yaqinida, “behind” — orqasida, “between” — orasida.",
+  "examples": [
+    {
+      "en": "The book is on the table.",
+      "uz": "Kitob stol ustida."
+    },
+    {
+      "en": "The cat is in the box.",
+      "uz": "Mushuk quti ichida."
+    },
+    {
+      "en": "The bag is under the chair.",
+      "uz": "Sumka stul tagida."
+    },
+    {
+      "en": "The bank is near the park.",
+      "uz": "Bank park yaqinida."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "place-prepositions-e1",
+      "type": "build",
+      "uz": "Kitob stol ustida.",
+      "en": "The book is on the table.",
+      "accept": [],
+      "distractors": [
+        "in",
+        "under"
+      ]
+    },
+    {
+      "id": "place-prepositions-e2",
+      "type": "build",
+      "uz": "Mushuk karavot tagida.",
+      "en": "The cat is under the bed.",
+      "accept": [],
+      "distractors": [
+        "on"
+      ]
+    },
+    {
+      "id": "place-prepositions-e3",
+      "type": "build",
+      "uz": "Kutubxona bank yaqinida.",
+      "en": "The library is near the bank.",
+      "accept": [],
+      "distractors": [
+        "behind"
+      ]
+    }
+  ],
+  "note": ""
+}

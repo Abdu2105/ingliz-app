@@ -1,0 +1,52 @@
+{
+  "id": "u22",
+  "title": "Doʻkonda",
+  "order": 22,
+  "cefr": "A1",
+  "grammar": [
+    "how-much-many"
+  ],
+  "lessons": [
+    {
+      "id": "u22l1",
+      "words": [
+        "money",
+        "price",
+        "buy",
+        "sell",
+        "pay"
+      ]
+    },
+    {
+      "id": "u22l2",
+      "words": [
+        "expensive",
+        "cheap",
+        "shopping",
+        "supermarket",
+        "dollar"
+      ]
+    },
+    {
+      "id": "u22l3",
+      "words": [
+        "much",
+        "many",
+        "thirty",
+        "forty",
+        "fifty"
+      ]
+    },
+    {
+      "id": "u22l4",
+      "words": [
+        "sixty",
+        "seventy",
+        "eighty",
+        "ninety",
+        "hundred"
+      ],
+      "grammar": "how-much-many"
+    }
+  ]
+}

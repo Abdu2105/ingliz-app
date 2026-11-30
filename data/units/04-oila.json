@@ -1,0 +1,54 @@
+{
+  "id": "u04",
+  "title": "Oila",
+  "order": 4,
+  "cefr": "A1",
+  "grammar": [
+    "possessives"
+  ],
+  "lessons": [
+    {
+      "id": "u04l1",
+      "words": [
+        "family",
+        "mother",
+        "father",
+        "brother",
+        "sister",
+        "parent"
+      ]
+    },
+    {
+      "id": "u04l2",
+      "words": [
+        "son",
+        "daughter",
+        "baby",
+        "grandmother",
+        "grandfather",
+        "husband"
+      ]
+    },
+    {
+      "id": "u04l3",
+      "words": [
+        "wife",
+        "uncle",
+        "aunt",
+        "cousin",
+        "my"
+      ]
+    },
+    {
+      "id": "u04l4",
+      "words": [
+        "your",
+        "his",
+        "her",
+        "our",
+        "their"
+      ],
+      "grammar": "possessives"
+    }
+  ]
+}

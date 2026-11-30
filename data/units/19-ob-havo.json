@@ -1,0 +1,40 @@
+{
+  "id": "u19",
+  "title": "Ob-havo va fasllar",
+  "order": 19,
+  "cefr": "A1",
+  "grammar": [],
+  "lessons": [
+    {
+      "id": "u19l1",
+      "words": [
+        "weather",
+        "sun",
+        "rain",
+        "snow",
+        "wind",
+        "cloud"
+      ]
+    },
+    {
+      "id": "u19l2",
+      "words": [
+        "hot",
+        "cold",
+        "warm",
+        "sunny",
+        "rainy"
+      ]
+    },
+    {
+      "id": "u19l3",
+      "words": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter",
+        "season"
+      ]
+    }
+  ]
+}

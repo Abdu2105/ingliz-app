@@ -1,0 +1,34 @@
+{
+  "id": "u27",
+  "title": "Oʻtgan zamon",
+  "order": 27,
+  "cefr": "A1",
+  "grammar": [
+    "past-simple"
+  ],
+  "lessons": [
+    {
+      "id": "u27l1",
+      "words": [
+        "see",
+        "meet",
+        "take",
+        "give",
+        "bring",
+        "find"
+      ]
+    },
+    {
+      "id": "u27l2",
+      "words": [
+        "say",
+        "tell",
+        "ask",
+        "think",
+        "leave",
+        "forget"
+      ],
+      "grammar": "past-simple"
+    }
+  ]
+}

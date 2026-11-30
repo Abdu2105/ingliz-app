@@ -1,0 +1,32 @@
+{
+  "id": "u26",
+  "title": "Kecha",
+  "order": 26,
+  "cefr": "A1",
+  "grammar": [
+    "was-were"
+  ],
+  "lessons": [
+    {
+      "id": "u26l1",
+      "words": [
+        "yesterday",
+        "ago",
+        "last",
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "u26l2",
+      "words": [
+        "then",
+        "party",
+        "celebrate",
+        "gift",
+        "happen"
+      ],
+      "grammar": "was-were"
+    }
+  ]
+}

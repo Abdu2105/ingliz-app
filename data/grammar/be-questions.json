@@ -1,0 +1,65 @@
+{
+  "id": "be-questions",
+  "title": "Are you…? I'm not…",
+  "status": "draft",
+  "explanation": "Savol berish uchun “am / is / are” gap boshiga oʻtadi: You are Tom. → Are you Tom? Oʻzbek tilida esa soʻz oʻrni oʻzgarmaydi, oxiriga “-mi” qoʻshiladi: Siz Tommisiz? Inkor uchun “not” qoʻshiladi: I am not Tom. Qisqa shakllari: Iʼm not, he isnʼt, they arenʼt. Qisqa javob: Yes, I am. / No, Iʼm not.",
+  "examples": [
+    {
+      "en": "Are you Tom?",
+      "uz": "Siz Tommisiz?"
+    },
+    {
+      "en": "Is she your sister?",
+      "uz": "U sizning singlingizmi?"
+    },
+    {
+      "en": "I'm not a teacher.",
+      "uz": "Men oʻqituvchi emasman."
+    },
+    {
+      "en": "He isn't from Tashkent.",
+      "uz": "U Toshkentdan emas."
+    },
+    {
+      "en": "Yes, I am.",
+      "uz": "Ha, men."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be-questions-e1",
+      "type": "build",
+      "uz": "Siz Tommisiz?",
+      "en": "Are you Tom?",
+      "accept": [],
+      "distractors": [
+        "is"
+      ]
+    },
+    {
+      "id": "be-questions-e2",
+      "type": "build",
+      "uz": "U sizning doʻstingizmi?",
+      "en": "Is he your friend?",
+      "accept": [
+        "Is she your friend?"
+      ],
+      "distractors": [
+        "are"
+      ]
+    },
+    {
+      "id": "be-questions-e3",
+      "type": "build",
+      "uz": "Men oʻqituvchi emasman.",
+      "en": "I am not a teacher.",
+      "accept": [
+        "I'm not a teacher."
+      ],
+      "distractors": [
+        "is"
+      ]
+    }
+  ],
+  "note": ""
+}

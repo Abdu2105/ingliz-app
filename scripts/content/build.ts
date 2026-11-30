@@ -26,7 +26,8 @@ const report = buildContent(plan, sources, raw);
 writeJson(join(DATA_DIR, 'words.json'), raw.words);
 const unitDir = join(DATA_DIR, 'units');
 for (const f of readdirSync(unitDir)) if (f.endsWith('.json') && !(f in raw.units)) unlinkSync(join(unitDir, f));
-for (const [f, u] of Object.entries(raw.units)) writeJson(join(unitDir, f), u);
+// Only the plan's units are written; hand-made files such as unit 0 keep their formatting.
+for (const f of report.units) writeJson(join(unitDir, f), raw.units[f]);
 for (const [f, g] of Object.entries(raw.grammar)) if (!existsSync(join(DATA_DIR, 'grammar', f))) writeJson(join(DATA_DIR, 'grammar', f), g);
 
 const list = (label: string, xs: string[]) => console.log(`  ${label}: ${xs.length}${xs.length ? ` — ${xs.slice(0, 40).join(', ')}${xs.length > 40 ? ', …' : ''}` : ''}`);
@@ -34,6 +35,7 @@ list('new words', report.newWords);
 list('not A1 in CEFR-J', report.notA1);
 list('several parts of speech — add :pos in the plan', report.ambiguous);
 list('missing IPA', report.noIpa);
+list('uzRead to write by hand', report.noUzRead);
 list('no Tatoeba example', report.noExample);
 list('unit files', report.units);
 list('new grammar stubs', report.newGrammar);

@@ -29,7 +29,7 @@
     { "order": 14, "slug": "shahar", "title": "Shahar", "topic": "Places in town", "grammar": ["place-prepositions"],
       "words": ["city", "town", "street", "park", "shop:noun", "bank", "station", "building", "bridge", "river", "library", "cinema", "in:preposition", "on:preposition", "under", "near", "behind:preposition", "between"] },
     { "order": 15, "slug": "yol-va-transport", "title": "Yoʻl va transport", "topic": "Transport and directions", "grammar": ["imperatives"],
-      "words": ["car", "bus", "train", "taxi", "bike", "plane", "airport", "map", "way", "left", "right:adverb", "straight", "walk:verb", "drive", "ride:verb", "stop:verb", "turn:verb"] },
+      "words": ["car", "bus", "train", "taxi", "bike", "plane", "airport", "map", "way", "left", "right:adverb", "straight", "walk:verb", "drive:verb", "ride:verb", "stop:verb", "turn:verb"] },
     { "order": 16, "slug": "kiyim", "title": "Kiyim", "topic": "Clothes", "grammar": ["present-continuous"],
       "words": ["clothes", "shirt", "T-shirt", "dress", "skirt", "trousers", "jeans", "jacket", "coat", "shoe", "hat", "wear", "new"] },
     { "order": 17, "slug": "tana-va-soglik", "title": "Tana va sogʻliq", "topic": "Body and health", "grammar": ["have-has"],
