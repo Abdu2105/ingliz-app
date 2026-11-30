@@ -6,7 +6,7 @@
 import type { RawContent } from '../../src/content/schema';
 import { normalizeUzApostrophes } from '../../src/content/uzText';
 import { parsePlanWord, type Plan } from './plan';
-import type { CefrjEntry, Ipa, SentencePair } from './sourceData';
+import { normalizeIpa, type CefrjEntry, type Ipa, type SentencePair } from './sourceData';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Json = any;
@@ -142,14 +142,15 @@ function pickCefrj(sources: BuildSources, head: string, pos?: string): CefrjEntr
   return matching.find((e) => e.cefr === 'A1') ?? matching[0];
 }
 
+/** US from CMUdict (consistent General American), else Wiktionary; GB from Wiktionary. Both normalised. */
 function ipaFor(sources: BuildSources, head: string): Ipa {
   const k = sources.kaikki(head);
   const cmu = head
     .toLowerCase()
     .split(/\s+/)
     .map((p) => sources.cmudict.get(p));
-  const us = k.us ?? (cmu.every(Boolean) ? cmu.join(' ') : undefined);
-  return { us, gb: k.gb };
+  const us = cmu.every(Boolean) ? cmu.join(' ') : k.us;
+  return { us: us && normalizeIpa(us), gb: k.gb && normalizeIpa(k.gb) };
 }
 
 export function buildContent(plan: Plan, sources: BuildSources, raw: RawContent): BuildReport {

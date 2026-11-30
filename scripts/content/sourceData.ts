@@ -106,26 +106,65 @@ export function loadCmudict(): Map<string, string> {
   return map;
 }
 
-const cleanIpa = (s: string) => s.replace(/^[/[]|[/\]]$/g, '').replace(/\./g, '').trim();
+/** The first /phonemic/ transcription in a kaikki ipa field, without syllable dots or non-syllabic marks. */
+function phonemic(ipa: string): string | undefined {
+  const m = /^\/([^/]+)\//.exec(ipa.trim());
+  if (!m || /^-|-$/.test(m[1]!)) return undefined;
+  return m[1]!.replace(/[.̯]/g, '').trim();
+}
 
-/** US and GB IPA from a cached kaikki.org entry (first phonemic transcription per accent). */
-export function kaikkiIpa(headword: string): Ipa {
-  const path = kaikkiFile(headword);
-  if (!existsSync(path)) return {};
-  const out: Ipa = {};
-  for (const line of readFileSync(path, 'utf8').split('\n')) {
+/**
+ * US and GB IPA from kaikki.org JSONL. An untagged transcription holds for both accents.
+ * US: untagged → General-American → US. GB: Received-Pronunciation → UK → untagged.
+ * (A bare "US" tag often marks a regional variant, so it comes last.)
+ */
+export function ipaFromKaikki(jsonl: string): Ipa {
+  const found: Partial<Record<'plain' | 'ga' | 'us' | 'rp' | 'uk', string>> = {};
+  for (const line of jsonl.split('\n')) {
     if (!line.trim()) continue;
     const entry = JSON.parse(line) as { lang_code?: string; sounds?: { ipa?: string; tags?: string[] }[] };
     if (entry.lang_code && entry.lang_code !== 'en') continue;
     for (const s of entry.sounds ?? []) {
-      if (!s.ipa || !s.ipa.startsWith('/') || /^\/-|-\/$/.test(s.ipa)) continue;
+      const ipa = s.ipa && phonemic(s.ipa);
+      if (!ipa) continue;
       const tags = s.tags ?? [];
-      if (!out.us && (tags.includes('General-American') || tags.includes('US'))) out.us = cleanIpa(s.ipa);
-      if (!out.gb && (tags.includes('Received-Pronunciation') || tags.includes('UK'))) out.gb = cleanIpa(s.ipa);
+      if (!tags.length) found.plain ??= ipa;
+      if (tags.includes('General-American')) found.ga ??= ipa;
+      else if (tags.includes('US')) found.us ??= ipa;
+      if (tags.includes('Received-Pronunciation')) found.rp ??= ipa;
+      else if (tags.includes('UK')) found.uk ??= ipa;
     }
-    if (out.us && out.gb) break;
   }
+  const out: Ipa = {};
+  const us = found.plain ?? found.ga ?? found.us;
+  const gb = found.rp ?? found.uk ?? found.plain;
+  if (us) out.us = us;
+  if (gb) out.gb = gb;
   return out;
+}
+
+const VOWEL_GROUP = /[aeiouæɑɒɔəɛɜɪʊʌɐ]+/g;
+
+/**
+ * One dictionary style (as in Cambridge): r for ɹ, ər/ɜːr for ɚ/ɝ, no tie bars, optional
+ * sounds kept, and no stress mark on a one-syllable word.
+ */
+export function normalizeIpa(ipa: string): string {
+  const s = ipa
+    .replace(/͡/g, '')
+    .replace(/[()]/g, '')
+    .replace(/ɹ/g, 'r')
+    .replace(/ɚ/g, 'ər')
+    .replace(/ɝ/g, 'ɜːr')
+    .trim();
+  if (!s.includes(' ') && (s.match(VOWEL_GROUP) ?? []).length <= 1) return s.replace(/[ˈˌ]/g, '');
+  return s;
+}
+
+/** IPA from the cached kaikki.org entry of a headword. */
+export function kaikkiIpa(headword: string): Ipa {
+  const path = kaikkiFile(headword);
+  return existsSync(path) ? ipaFromKaikki(readFileSync(path, 'utf8')) : {};
 }
 
 function tsv(file: string): string[][] {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildContent, forms, lessonSizes, type BuildSources } from '../scripts/content/buildCore';
 import { Plan } from '../scripts/content/plan';
-import { arpabetToIpa, type CefrjEntry } from '../scripts/content/sourceData';
+import { arpabetToIpa, ipaFromKaikki, normalizeIpa, type CefrjEntry } from '../scripts/content/sourceData';
 import { validRaw, type Loose } from './fixtures/content';
 
 const entry = (variants: string[], pos: string, cefr = 'A1'): CefrjEntry => ({ variants, pos, cefr, topics: [] });
@@ -56,7 +56,8 @@ describe('content:build', () => {
     // A sentence is used for one word only; "Dogs" matches dog by inflection.
     expect(raw.words.find((w: Loose) => w.id === 'dog').examples).toEqual([{ en: 'Dogs like milk.', uz: '', source: { tatoeba: 3 } }]);
     expect(raw.words.find((w: Loose) => w.id === 'like').examples).toEqual([]);
-    expect(raw.words.find((w: Loose) => w.id === 'color')).toMatchObject({ acceptEn: ['color', 'colour'], ipa: { us: 'ˈkʌlɚ', gb: '' } });
+    // US IPA comes from CMUdict when it has the word, normalised to the house style.
+    expect(raw.words.find((w: Loose) => w.id === 'color')).toMatchObject({ acceptEn: ['color', 'colour'], ipa: { us: 'ˈkʌlər', gb: '' } });
     expect(r.noIpa).toEqual(['dog', 'color', 'like']);
     expect(r.noExample).toEqual(['color', 'like']);
   });
@@ -140,6 +141,31 @@ describe('build helpers', () => {
   it('knows regular inflections', () => {
     expect(forms('study')).toEqual(expect.arrayContaining(['studies', 'studied', 'studying']));
     expect(forms('make')).toContain('making');
+  });
+
+  it('reads US/GB IPA from kaikki entries: untagged counts for both, regional US tags lose', () => {
+    const entry = (sounds: [string, string[]][]) => JSON.stringify({ lang_code: 'en', sounds: sounds.map(([ipa, tags]) => ({ ipa, tags })) });
+    expect(ipaFromKaikki(entry([['/ˈfaɪ̯v/', []], ['/ˈfaːv/', ['Southern-US']]]))).toEqual({ us: 'ˈfaɪv', gb: 'ˈfaɪv' });
+    expect(ipaFromKaikki(entry([['/ɹaɪt/', []], ['[ɹaɪt]', ['Received-Pronunciation']], ['/ɹəɪt/', ['US']]]))).toEqual({ us: 'ɹaɪt', gb: 'ɹaɪt' });
+    expect(ipaFromKaikki(entry([['/pleɪ̯/ [pɫ̥eɪ̯ ~ pʰɫeɪ̯]', ['General-American']]]))).toEqual({ us: 'pleɪ' });
+    expect(ipaFromKaikki(entry([['/miːt/', []], ['/mit/', ['General-American']]]))).toEqual({ us: 'miːt', gb: 'miːt' });
+    expect(ipaFromKaikki(entry([['/hɛˈloʊ/', ['General-American']], ['/hə-/', ['General-American']], ['/həˈləʊ/', ['Received-Pronunciation', 'UK']]]))).toEqual({
+      us: 'hɛˈloʊ',
+      gb: 'həˈləʊ',
+    });
+    const twoEntries = [entry([['/ˈwɔː.tə/', ['Received-Pronunciation', 'UK']]]), entry([['/ˈwɔtɚ/', ['General-American']]])].join('\n');
+    expect(ipaFromKaikki(twoEntries)).toEqual({ us: 'ˈwɔtɚ', gb: 'ˈwɔːtə' });
+  });
+
+  it('normalises IPA to one dictionary style', () => {
+    expect(normalizeIpa('ˈɡɹæn(d)ˌmʌðɚ')).toBe('ˈɡrændˌmʌðər');
+    expect(normalizeIpa('ˈθɝzdeɪ')).toBe('ˈθɜːrzdeɪ');
+    expect(normalizeIpa('ˈkɪt͡ʃ(ɪ)n')).toBe('ˈkɪtʃɪn');
+    // One syllable: no stress mark.
+    expect(normalizeIpa('ˈhiː')).toBe('hiː');
+    expect(normalizeIpa('ˈfaɪv')).toBe('faɪv');
+    expect(normalizeIpa('ˌtiːˈviː')).toBe('ˌtiːˈviː');
+    expect(normalizeIpa('ɡʊd ˈnaɪt')).toBe('ɡʊd ˈnaɪt');
   });
 
   it('converts ARPAbet to IPA with stress', () => {
