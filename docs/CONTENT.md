@@ -73,11 +73,25 @@ Conventions the validator enforces:
 
 **Translations, uzRead and Uzbek explanations** are written by Claude Code during the working session, directly into the data files as `draft`. No script calls an LLM API.
 
+**Course plan.** `scripts/content/plan.json` (schema in `scripts/content/plan.ts`) is the plan the owner approved at checkpoint A: units in order (`order`, `slug`, Uzbek `title`, English `topic`, `grammar` ids, `words`) and the grammar topics. A plan word is a headword, or `headword:pos` (CEFR-J pos such as `verb`) when CEFR-J lists it under several parts of speech. A word may appear in only one unit. Unit 0 is not in the plan.
+
+**content:fetch** keeps everything in `sources/` and skips files already there (`--force` re-downloads). CEFR-J comes as an `.xlsx` inside a zip and Tatoeba as `.bz2`; both are unpacked by the script itself. kaikki.org entries are fetched one per headword (plan + `words.json`), with a pause between requests.
+
+**content:build** (pure core in `scripts/content/buildCore.ts`, tested):
+- **Words**: new plan words become `draft` entries with `pos` from CEFR-J, IPA (kaikki.org per accent, CMUdict as the US fallback), `lists` (`cefrj`, `ngsl`) and every CEFR-J spelling in `acceptEn` (`color/colour`). Uzbek fields are left empty for the drafting pass. Approved words are never touched; draft/fix words only get fields that are still empty.
+- **Examples**: up to 2 Tatoeba candidates per word, each sentence used once in the course. A candidate is 3–10 words long, has no digits, and has at most one word outside the course vocabulary (a few function words and Tatoeba's stock names always count as known). Sentences with an Uzbek Latin translation come first; the translation is kept with normalised apostrophes unless it is written in old or Turkish-style Latin (`ş ç ğ ı`), in which case only the English is kept and the Uzbek is drafted by hand. Cyrillic Uzbek is never used.
+- **Units**: one file per plan unit (`NN-slug.json`; a file whose slug changed is renamed). Existing lessons are kept; new words are appended as lessons of at most 6 (about 5) words, in plan order. Each grammar topic is attached to the last lesson without one, or gets a grammar-only lesson.
+- **Grammar**: a `draft` stub per new topic (explanation and examples are drafted by hand).
+- **Report**: new words, words CEFR-J does not list as A1, headwords with several A1 parts of speech, missing IPA, words with no Tatoeba candidate.
+
 **review.csv**
 - Columns: `kind` (word | example | grammar), `id`, `en`, `uz`, `uzRead`, `ipa_us`, `example_en`, `example_uz`, `status`, `comment`.
 - The owner fills `status` with `ok` or `fix` and writes a reason in `comment`.
 - Write the file as UTF-8 **with BOM** and CRLF, so Excel on Windows shows Uzbek characters correctly. Import must also accept files re-saved by Excel or Google Sheets.
 - On import, `ok` → `approved`; `fix` → status `fix` with the comment kept in `note` for the next drafting pass.
+- **Rows**: a `word` row carries the word and its first example; each further example is an `example` row with id `word#N`; a `grammar` row has the title in `en`, the explanation in `uz`, and the examples and exercises one per line in `example_en`/`example_uz` (exercises marked `▸`). A `fix` item's previous note is pre-filled in `comment`.
+- **Edits in the sheet**: the owner may also correct `uz` (meanings separated by `;`), `uzRead` and `example_uz` directly (for grammar: `uz` and the `example_uz` lines). Edits are applied with normalised apostrophes. Changes to any other column are reported and that row is skipped. A `fix` on an example row sends its word back to `fix` with the note `misol N: …`.
+- **Reading back**: UTF-8 with or without BOM; comma, semicolon (Excel in Uzbek/Russian locales) or tab; CRLF or LF; columns matched by header name. A file saved in a legacy code page (Excel's plain "CSV") is refused with a request to save as "CSV UTF-8". An untouched sheet changes nothing.
 
 ## Uzbek writing rules
 
