@@ -6,44 +6,68 @@
       "nameUz": "ey",
       "soundIpa": "æ",
       "note": "Koʻpincha /æ/: ogʻizni keng ochib, “a” bilan “e” orasidagi tovush aytiladi.",
-      "example": { "en": "apple", "ipa": "ˈæpəl", "uz": "olma" },
+      "example": {
+        "en": "apple",
+        "ipa": "ˈæpəl",
+        "uz": "olma"
+      },
       "status": "approved"
     },
     {
       "id": "b",
       "nameIpa": "biː",
-      "nameUz": "bi",
+      "nameUz": "bii",
       "soundIpa": "b",
       "note": "Oʻzbekcha “b” bilan bir xil.",
-      "example": { "en": "book", "ipa": "bʊk", "uz": "kitob" },
-      "status": "approved"
+      "example": {
+        "en": "book",
+        "ipa": "bʊk",
+        "uz": "kitob"
+      },
+      "status": "draft",
+      "reviewNote": "Nomi uzRead jadvaliga moslandi"
     },
     {
       "id": "c",
       "nameIpa": "siː",
-      "nameUz": "si",
+      "nameUz": "sii",
       "soundIpa": "k, s",
       "note": "Koʻpincha “k” kabi oʻqiladi (cat). e, i, y harflaridan oldin “s” boʻladi (city).",
-      "example": { "en": "cat", "ipa": "kæt", "uz": "mushuk" },
-      "status": "approved"
+      "example": {
+        "en": "cat",
+        "ipa": "kæt",
+        "uz": "mushuk"
+      },
+      "status": "draft",
+      "reviewNote": "Nomi uzRead jadvaliga moslandi"
     },
     {
       "id": "d",
       "nameIpa": "diː",
-      "nameUz": "di",
+      "nameUz": "dii",
       "soundIpa": "d",
       "note": "Oʻzbekcha “d” ga oʻxshaydi. Soʻz oxirida ham jarangli qoladi: bed “bet” emas.",
-      "example": { "en": "duck", "ipa": "dʌk", "uz": "oʻrdak" },
-      "status": "approved"
+      "example": {
+        "en": "duck",
+        "ipa": "dʌk",
+        "uz": "oʻrdak"
+      },
+      "status": "draft",
+      "reviewNote": "Nomi uzRead jadvaliga moslandi"
     },
     {
       "id": "e",
       "nameIpa": "iː",
-      "nameUz": "i",
+      "nameUz": "ii",
       "soundIpa": "e, iː",
       "note": "Qisqa “e” (egg) yoki uzun “i” (me). Soʻz oxiridagi “e” odatda oʻqilmaydi (name).",
-      "example": { "en": "egg", "ipa": "eɡ", "uz": "tuxum" },
-      "status": "approved"
+      "example": {
+        "en": "egg",
+        "ipa": "eɡ",
+        "uz": "tuxum"
+      },
+      "status": "draft",
+      "reviewNote": "Nomi uzRead jadvaliga moslandi"
     },
     {
       "id": "f",
@@ -51,17 +75,26 @@
       "nameUz": "ef",
       "soundIpa": "f",
       "note": "Oʻzbekcha “f” bilan bir xil.",
-      "example": { "en": "fish", "ipa": "fɪʃ", "uz": "baliq" },
+      "example": {
+        "en": "fish",
+        "ipa": "fɪʃ",
+        "uz": "baliq"
+      },
       "status": "approved"
     },
     {
       "id": "g",
       "nameIpa": "dʒiː",
-      "nameUz": "ji",
+      "nameUz": "jii",
       "soundIpa": "ɡ, dʒ",
       "note": "Koʻpincha “g” kabi oʻqiladi (go). e, i, y harflaridan oldin baʼzan “j” boʻladi (giraffe).",
-      "example": { "en": "gift", "ipa": "ɡɪft", "uz": "sovgʻa" },
-      "status": "approved"
+      "example": {
+        "en": "gift",
+        "ipa": "ɡɪft",
+        "uz": "sovgʻa"
+      },
+      "status": "draft",
+      "reviewNote": "Nomi uzRead jadvaliga moslandi"
     },
     {
       "id": "h",
@@ -69,8 +102,246 @@
       "nameUz": "eych",
       "soundIpa": "h",
       "note": "Yumshoq “h”: oʻzbekcha “x” dan ancha yengil, faqat nafas chiqariladi.",
-      "example": { "en": "hand", "ipa": "hænd", "uz": "qoʻl" },
+      "example": {
+        "en": "hand",
+        "ipa": "hænd",
+        "uz": "qoʻl"
+      },
       "status": "approved"
+    },
+    {
+      "id": "i",
+      "nameIpa": "aɪ",
+      "nameUz": "ay",
+      "soundIpa": "ɪ, aɪ",
+      "note": "Koʻpincha qisqa /ɪ/, oʻzbekcha “i” ga yaqin: big. Soʻz oxiridagi “e” bilan /aɪ/ boʻladi: five.",
+      "example": {
+        "en": "fish",
+        "ipa": "fɪʃ",
+        "uz": "baliq"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "j",
+      "nameIpa": "dʒeɪ",
+      "nameUz": "jey",
+      "soundIpa": "dʒ",
+      "note": "Oʻzbekcha “j” (joʻja soʻzidagidek) bilan bir xil.",
+      "example": {
+        "en": "juice",
+        "ipa": "dʒuːs",
+        "uz": "sharbat"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "k",
+      "nameIpa": "keɪ",
+      "nameUz": "key",
+      "soundIpa": "k",
+      "note": "Oʻzbekcha “k” bilan bir xil. “kn” bilan boshlansa, “k” oʻqilmaydi: know.",
+      "example": {
+        "en": "key",
+        "ipa": "kiː",
+        "uz": "kalit"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "l",
+      "nameIpa": "ɛl",
+      "nameUz": "el",
+      "soundIpa": "l",
+      "note": "Oʻzbekcha “l” ga yaqin.",
+      "example": {
+        "en": "lion",
+        "ipa": "ˈlaɪən",
+        "uz": "sher"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "m",
+      "nameIpa": "ɛm",
+      "nameUz": "em",
+      "soundIpa": "m",
+      "note": "Oʻzbekcha “m” bilan bir xil.",
+      "example": {
+        "en": "milk",
+        "ipa": "mɪlk",
+        "uz": "sut"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "n",
+      "nameIpa": "ɛn",
+      "nameUz": "en",
+      "soundIpa": "n",
+      "note": "Oʻzbekcha “n” bilan bir xil.",
+      "example": {
+        "en": "nose",
+        "ipa": "noʊz",
+        "uz": "burun"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "o",
+      "nameIpa": "oʊ",
+      "nameUz": "ou",
+      "soundIpa": "ɑː, oʊ",
+      "note": "Qisqa boʻgʻinda oʻzbekcha “o” ga yaqin: hot. Soʻz oxiridagi “e” bilan /oʊ/ boʻladi: home.",
+      "example": {
+        "en": "box",
+        "ipa": "bɑːks",
+        "uz": "quti"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "p",
+      "nameIpa": "piː",
+      "nameUz": "pii",
+      "soundIpa": "p",
+      "note": "Oʻzbekcha “p” ga oʻxshaydi, lekin kuchliroq havo bilan aytiladi.",
+      "example": {
+        "en": "pen",
+        "ipa": "pɛn",
+        "uz": "ruchka"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "q",
+      "nameIpa": "kjuː",
+      "nameUz": "kyuu",
+      "soundIpa": "kw",
+      "note": "Deyarli doim “u” bilan keladi: “qu” — /kw/. Oʻzbekcha “q” emas!",
+      "example": {
+        "en": "queen",
+        "ipa": "kwiːn",
+        "uz": "malika"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "r",
+      "nameIpa": "ɑːr",
+      "nameUz": "or",
+      "soundIpa": "r",
+      "note": "Til uchi hech narsaga tegmaydi va oʻzbekcha “r” kabi titramaydi. Amerikacha talaffuzda soʻz oxirida ham aytiladi: car.",
+      "example": {
+        "en": "red",
+        "ipa": "rɛd",
+        "uz": "qizil"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "s",
+      "nameIpa": "ɛs",
+      "nameUz": "es",
+      "soundIpa": "s, z",
+      "note": "Koʻpincha oʻzbekcha “s” kabi. Baʼzan /z/: is, his.",
+      "example": {
+        "en": "sun",
+        "ipa": "sʌn",
+        "uz": "quyosh"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "t",
+      "nameIpa": "tiː",
+      "nameUz": "tii",
+      "soundIpa": "t",
+      "note": "Oʻzbekcha “t” ga oʻxshaydi, kuchliroq havo bilan. “th” — boshqa tovushlar (θ, ð).",
+      "example": {
+        "en": "tea",
+        "ipa": "tiː",
+        "uz": "choy"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "u",
+      "nameIpa": "juː",
+      "nameUz": "yuu",
+      "soundIpa": "ʌ, juː",
+      "note": "Qisqa boʻgʻinda koʻpincha /ʌ/, oʻzbekcha “a” ga yaqin: bus. Baʼzan /juː/: music.",
+      "example": {
+        "en": "bus",
+        "ipa": "bʌs",
+        "uz": "avtobus"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "v",
+      "nameIpa": "viː",
+      "nameUz": "vii",
+      "soundIpa": "v",
+      "note": "Oʻzbekcha “v” bilan bir xil: pastki lab tishlarga tegadi.",
+      "example": {
+        "en": "very",
+        "ipa": "ˈvɛri",
+        "uz": "juda"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "w",
+      "nameIpa": "ˈdʌbəljuː",
+      "nameUz": "dabəlyuu",
+      "soundIpa": "w",
+      "note": "Lablar dumaloq, tishlarga tegmaydi — oʻzbekcha “v” emas! “wr” bilan boshlansa, “w” oʻqilmaydi: write.",
+      "example": {
+        "en": "water",
+        "ipa": "ˈwɔːtər",
+        "uz": "suv"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "x",
+      "nameIpa": "ɛks",
+      "nameUz": "eks",
+      "soundIpa": "ks",
+      "note": "Odatda /ks/: box, six.",
+      "example": {
+        "en": "six",
+        "ipa": "sɪks",
+        "uz": "olti"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "y",
+      "nameIpa": "waɪ",
+      "nameUz": "way",
+      "soundIpa": "j, aɪ, i",
+      "note": "Soʻz boshida oʻzbekcha “y” kabi: yes. Soʻz oxirida unli boʻladi: my (/aɪ/), happy (/i/).",
+      "example": {
+        "en": "yellow",
+        "ipa": "ˈjɛloʊ",
+        "uz": "sariq"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "z",
+      "nameIpa": "ziː",
+      "nameUz": "zii",
+      "soundIpa": "z",
+      "note": "Oʻzbekcha “z” bilan bir xil. Britaniyada bu harfning nomi “zed”.",
+      "example": {
+        "en": "zoo",
+        "ipa": "zuː",
+        "uz": "hayvonot bogʻi"
+      },
+      "status": "draft"
     }
   ],
   "sounds": [
@@ -80,22 +351,58 @@
       "title": "θ — til tishlar orasida",
       "explanation": "Oʻzbek tilida bu tovush yoʻq. Til uchini yuqori va pastki tishlar orasiga qoʻying va havoni sekin puflang. “s” yoki “t” deb aytmang: three va tree — har xil soʻzlar.",
       "examples": [
-        { "en": "three", "ipa": "θriː", "uz": "uch" },
-        { "en": "think", "ipa": "θɪŋk", "uz": "oʻylamoq" },
-        { "en": "mouth", "ipa": "maʊθ", "uz": "ogʻiz" }
+        {
+          "en": "three",
+          "ipa": "θriː",
+          "uz": "uch"
+        },
+        {
+          "en": "think",
+          "ipa": "θɪŋk",
+          "uz": "oʻylamoq"
+        },
+        {
+          "en": "mouth",
+          "ipa": "maʊθ",
+          "uz": "ogʻiz"
+        }
       ],
       "pairs": [
         [
-          { "en": "three", "ipa": "θriː", "uz": "uch" },
-          { "en": "tree", "ipa": "triː", "uz": "daraxt" }
+          {
+            "en": "three",
+            "ipa": "θriː",
+            "uz": "uch"
+          },
+          {
+            "en": "tree",
+            "ipa": "triː",
+            "uz": "daraxt"
+          }
         ],
         [
-          { "en": "thick", "ipa": "θɪk", "uz": "qalin" },
-          { "en": "sick", "ipa": "sɪk", "uz": "kasal" }
+          {
+            "en": "thick",
+            "ipa": "θɪk",
+            "uz": "qalin"
+          },
+          {
+            "en": "sick",
+            "ipa": "sɪk",
+            "uz": "kasal"
+          }
         ],
         [
-          { "en": "mouth", "ipa": "maʊθ", "uz": "ogʻiz" },
-          { "en": "mouse", "ipa": "maʊs", "uz": "sichqon" }
+          {
+            "en": "mouth",
+            "ipa": "maʊθ",
+            "uz": "ogʻiz"
+          },
+          {
+            "en": "mouse",
+            "ipa": "maʊs",
+            "uz": "sichqon"
+          }
         ]
       ],
       "status": "approved",
@@ -107,22 +414,58 @@
       "title": "w va v farqi",
       "explanation": "Oʻzbekcha “v” da pastki lab tishlarga tegadi. Inglizcha /w/ da lablar tishga tegmaydi: lablarni “u” deganday dumaloq qilib oldinga choʻzing, keyin tez oching. wine va vine — har xil soʻzlar.",
       "examples": [
-        { "en": "water", "ipa": "ˈwɔːtər", "uz": "suv" },
-        { "en": "window", "ipa": "ˈwɪndoʊ", "uz": "deraza" },
-        { "en": "very", "ipa": "ˈveri", "uz": "juda" }
+        {
+          "en": "water",
+          "ipa": "ˈwɔːtər",
+          "uz": "suv"
+        },
+        {
+          "en": "window",
+          "ipa": "ˈwɪndoʊ",
+          "uz": "deraza"
+        },
+        {
+          "en": "very",
+          "ipa": "ˈveri",
+          "uz": "juda"
+        }
       ],
       "pairs": [
         [
-          { "en": "wine", "ipa": "waɪn", "uz": "sharob" },
-          { "en": "vine", "ipa": "vaɪn", "uz": "tok (uzum novdasi)" }
+          {
+            "en": "wine",
+            "ipa": "waɪn",
+            "uz": "sharob"
+          },
+          {
+            "en": "vine",
+            "ipa": "vaɪn",
+            "uz": "tok (uzum novdasi)"
+          }
         ],
         [
-          { "en": "west", "ipa": "west", "uz": "gʻarb" },
-          { "en": "vest", "ipa": "vest", "uz": "nimcha" }
+          {
+            "en": "west",
+            "ipa": "west",
+            "uz": "gʻarb"
+          },
+          {
+            "en": "vest",
+            "ipa": "vest",
+            "uz": "nimcha"
+          }
         ],
         [
-          { "en": "wet", "ipa": "wet", "uz": "hoʻl" },
-          { "en": "vet", "ipa": "vet", "uz": "veterinar" }
+          {
+            "en": "wet",
+            "ipa": "wet",
+            "uz": "hoʻl"
+          },
+          {
+            "en": "vet",
+            "ipa": "vet",
+            "uz": "veterinar"
+          }
         ]
       ],
       "status": "approved",
@@ -134,24 +477,611 @@
       "title": "Qisqa va uzun i",
       "explanation": "/iː/ uzun va tarang: lablarni jilmaygandek choʻzing (sheep). /ɪ/ qisqa va boʻshroq, oʻzbekcha “i” ga yaqin (ship). Uzunlik maʼnoni oʻzgartiradi: ship — kema, sheep — qoʻy.",
       "examples": [
-        { "en": "see", "ipa": "siː", "uz": "koʻrmoq" },
-        { "en": "big", "ipa": "bɪɡ", "uz": "katta" }
+        {
+          "en": "see",
+          "ipa": "siː",
+          "uz": "koʻrmoq"
+        },
+        {
+          "en": "big",
+          "ipa": "bɪɡ",
+          "uz": "katta"
+        }
       ],
       "pairs": [
         [
-          { "en": "ship", "ipa": "ʃɪp", "uz": "kema" },
-          { "en": "sheep", "ipa": "ʃiːp", "uz": "qoʻy" }
+          {
+            "en": "ship",
+            "ipa": "ʃɪp",
+            "uz": "kema"
+          },
+          {
+            "en": "sheep",
+            "ipa": "ʃiːp",
+            "uz": "qoʻy"
+          }
         ],
         [
-          { "en": "sit", "ipa": "sɪt", "uz": "oʻtirmoq" },
-          { "en": "seat", "ipa": "siːt", "uz": "oʻrindiq" }
+          {
+            "en": "sit",
+            "ipa": "sɪt",
+            "uz": "oʻtirmoq"
+          },
+          {
+            "en": "seat",
+            "ipa": "siːt",
+            "uz": "oʻrindiq"
+          }
         ],
         [
-          { "en": "live", "ipa": "lɪv", "uz": "yashamoq" },
-          { "en": "leave", "ipa": "liːv", "uz": "ketmoq" }
+          {
+            "en": "live",
+            "ipa": "lɪv",
+            "uz": "yashamoq"
+          },
+          {
+            "en": "leave",
+            "ipa": "liːv",
+            "uz": "ketmoq"
+          }
         ]
       ],
       "status": "approved",
+      "note": ""
+    },
+    {
+      "id": "dh",
+      "ipa": "/ð/",
+      "title": "ð — jarangli th",
+      "explanation": "θ kabi til uchi tishlar orasida turadi, lekin tovush ovoz bilan aytiladi (tomoq titraydi). “z” yoki “d” deb aytmang: they va day — har xil soʻzlar.",
+      "examples": [
+        {
+          "en": "this",
+          "ipa": "ðɪs",
+          "uz": "bu"
+        },
+        {
+          "en": "mother",
+          "ipa": "ˈmʌðər",
+          "uz": "ona"
+        },
+        {
+          "en": "they",
+          "ipa": "ðeɪ",
+          "uz": "ular"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "they",
+            "ipa": "ðeɪ",
+            "uz": "ular"
+          },
+          {
+            "en": "day",
+            "ipa": "deɪ",
+            "uz": "kun"
+          }
+        ],
+        [
+          {
+            "en": "then",
+            "ipa": "ðɛn",
+            "uz": "keyin"
+          },
+          {
+            "en": "den",
+            "ipa": "dɛn",
+            "uz": "in (hayvon uyasi)"
+          }
+        ],
+        [
+          {
+            "en": "breathe",
+            "ipa": "briːð",
+            "uz": "nafas olmoq"
+          },
+          {
+            "en": "breeze",
+            "ipa": "briːz",
+            "uz": "shabada"
+          }
+        ]
+      ],
+      "status": "draft",
+      "note": ""
+    },
+    {
+      "id": "ae-e",
+      "ipa": "/æ/ – /e/",
+      "title": "æ va e farqi",
+      "explanation": "/æ/ uchun ogʻizni keng oching, pastki jagʻ pastga tushadi: cat. /e/ oʻzbekcha “e” ga yaqin: bed. bad va bed — har xil soʻzlar.",
+      "examples": [
+        {
+          "en": "cat",
+          "ipa": "kæt",
+          "uz": "mushuk"
+        },
+        {
+          "en": "bag",
+          "ipa": "bæɡ",
+          "uz": "sumka"
+        },
+        {
+          "en": "bed",
+          "ipa": "bɛd",
+          "uz": "karavot"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "bad",
+            "ipa": "bæd",
+            "uz": "yomon"
+          },
+          {
+            "en": "bed",
+            "ipa": "bɛd",
+            "uz": "karavot"
+          }
+        ],
+        [
+          {
+            "en": "man",
+            "ipa": "mæn",
+            "uz": "erkak"
+          },
+          {
+            "en": "men",
+            "ipa": "mɛn",
+            "uz": "erkaklar"
+          }
+        ],
+        [
+          {
+            "en": "pan",
+            "ipa": "pæn",
+            "uz": "tova"
+          },
+          {
+            "en": "pen",
+            "ipa": "pɛn",
+            "uz": "ruchka"
+          }
+        ]
+      ],
+      "status": "draft",
+      "note": ""
+    },
+    {
+      "id": "u-uu",
+      "ipa": "/ʊ/ – /uː/",
+      "title": "Qisqa va uzun u",
+      "explanation": "/uː/ uzun: lablar dumaloq va oldinga choʻzilgan (food). /ʊ/ qisqa va boʻsh (book). full va fool — har xil soʻzlar.",
+      "examples": [
+        {
+          "en": "two",
+          "ipa": "tuː",
+          "uz": "ikki"
+        },
+        {
+          "en": "school",
+          "ipa": "skuːl",
+          "uz": "maktab"
+        },
+        {
+          "en": "good",
+          "ipa": "ɡʊd",
+          "uz": "yaxshi"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "full",
+            "ipa": "fʊl",
+            "uz": "toʻla"
+          },
+          {
+            "en": "fool",
+            "ipa": "fuːl",
+            "uz": "ahmoq"
+          }
+        ],
+        [
+          {
+            "en": "pull",
+            "ipa": "pʊl",
+            "uz": "tortmoq"
+          },
+          {
+            "en": "pool",
+            "ipa": "puːl",
+            "uz": "hovuz"
+          }
+        ]
+      ],
+      "status": "draft",
+      "note": ""
+    },
+    {
+      "id": "uh",
+      "ipa": "/ʌ/ – /ə/",
+      "title": "Qisqa a tovushlari",
+      "explanation": "/ʌ/ — urgʻuli qisqa tovush, oʻzbekcha “a” ga yaqin, lekin ogʻiz kamroq ochiladi: bus, sun. /ə/ — eng koʻp uchraydigan tovush: urgʻusiz boʻgʻinlarda juda qisqa va boʻsh aytiladi: about, sofa. /æ/ bilan adashtirmang: cup va cap — har xil soʻzlar.",
+      "examples": [
+        {
+          "en": "sun",
+          "ipa": "sʌn",
+          "uz": "quyosh"
+        },
+        {
+          "en": "mother",
+          "ipa": "ˈmʌðər",
+          "uz": "ona"
+        },
+        {
+          "en": "about",
+          "ipa": "əˈbaʊt",
+          "uz": "haqida"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "cup",
+            "ipa": "kʌp",
+            "uz": "piyola"
+          },
+          {
+            "en": "cap",
+            "ipa": "kæp",
+            "uz": "kepka"
+          }
+        ],
+        [
+          {
+            "en": "hut",
+            "ipa": "hʌt",
+            "uz": "kulba"
+          },
+          {
+            "en": "hat",
+            "ipa": "hæt",
+            "uz": "shlyapa"
+          }
+        ],
+        [
+          {
+            "en": "fun",
+            "ipa": "fʌn",
+            "uz": "zavq"
+          },
+          {
+            "en": "fan",
+            "ipa": "fæn",
+            "uz": "yelpigʻich"
+          }
+        ]
+      ],
+      "status": "draft",
+      "note": ""
+    },
+    {
+      "id": "er",
+      "ipa": "/ɜːr/",
+      "title": "ər tovushi",
+      "explanation": "Oʻzbek tilida bunday tovush yoʻq. Lablarni choʻzmang, til oʻrtada turadi va tovush “r” bilan birga aytiladi: bird, girl, work. “o” yoki “e” deb aytmang: work va walk — har xil soʻzlar.",
+      "examples": [
+        {
+          "en": "girl",
+          "ipa": "ɡɜːrl",
+          "uz": "qiz"
+        },
+        {
+          "en": "nurse",
+          "ipa": "nɜːrs",
+          "uz": "hamshira"
+        },
+        {
+          "en": "work",
+          "ipa": "wɜːrk",
+          "uz": "ishlamoq"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "work",
+            "ipa": "wɜːrk",
+            "uz": "ishlamoq"
+          },
+          {
+            "en": "walk",
+            "ipa": "wɔːk",
+            "uz": "piyoda yurmoq"
+          }
+        ],
+        [
+          {
+            "en": "hurt",
+            "ipa": "hɜːrt",
+            "uz": "ogʻrimoq"
+          },
+          {
+            "en": "heart",
+            "ipa": "hɑːrt",
+            "uz": "yurak"
+          }
+        ],
+        [
+          {
+            "en": "first",
+            "ipa": "fɜːrst",
+            "uz": "birinchi"
+          },
+          {
+            "en": "fast",
+            "ipa": "fæst",
+            "uz": "tez"
+          }
+        ]
+      ],
+      "status": "draft",
+      "note": ""
+    },
+    {
+      "id": "ng",
+      "ipa": "/ŋ/",
+      "title": "ng — burun tovushi",
+      "explanation": "Tilning orqa qismi tanglayga tegadi va havo burundan chiqadi — oʻzbekcha “tong”, “keng” soʻzlaridagi “ng” bilan bir xil. Soʻz oxirida “g” alohida aytilmaydi. sing va sin — har xil soʻzlar.",
+      "examples": [
+        {
+          "en": "sing",
+          "ipa": "sɪŋ",
+          "uz": "qoʻshiq aytmoq"
+        },
+        {
+          "en": "morning",
+          "ipa": "ˈmɔːrnɪŋ",
+          "uz": "ertalab"
+        },
+        {
+          "en": "English",
+          "ipa": "ˈɪŋɡlɪʃ",
+          "uz": "ingliz tili"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "sing",
+            "ipa": "sɪŋ",
+            "uz": "qoʻshiq aytmoq"
+          },
+          {
+            "en": "sin",
+            "ipa": "sɪn",
+            "uz": "gunoh"
+          }
+        ],
+        [
+          {
+            "en": "thing",
+            "ipa": "θɪŋ",
+            "uz": "narsa"
+          },
+          {
+            "en": "thin",
+            "ipa": "θɪn",
+            "uz": "ingichka"
+          }
+        ],
+        [
+          {
+            "en": "rang",
+            "ipa": "ræŋ",
+            "uz": "jiringladi"
+          },
+          {
+            "en": "ran",
+            "ipa": "ræn",
+            "uz": "yugurdi"
+          }
+        ]
+      ],
+      "status": "draft",
+      "note": ""
+    },
+    {
+      "id": "h",
+      "ipa": "/h/",
+      "title": "h — yumshoq havo",
+      "explanation": "Inglizcha /h/ oʻzbekcha “x” dan ancha yumshoq: tomoqdan shunchaki havo chiqadi, xuddi oynaga “ha” deb puflagandek. “x” deb aytmang. hat va at — har xil soʻzlar.",
+      "examples": [
+        {
+          "en": "hello",
+          "ipa": "həˈloʊ",
+          "uz": "salom"
+        },
+        {
+          "en": "house",
+          "ipa": "haʊs",
+          "uz": "uy"
+        },
+        {
+          "en": "hand",
+          "ipa": "hænd",
+          "uz": "qoʻl"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "hat",
+            "ipa": "hæt",
+            "uz": "shlyapa"
+          },
+          {
+            "en": "at",
+            "ipa": "æt",
+            "uz": "-da"
+          }
+        ],
+        [
+          {
+            "en": "heat",
+            "ipa": "hiːt",
+            "uz": "issiqlik"
+          },
+          {
+            "en": "eat",
+            "ipa": "iːt",
+            "uz": "yemoq"
+          }
+        ],
+        [
+          {
+            "en": "hair",
+            "ipa": "hɛr",
+            "uz": "soch"
+          },
+          {
+            "en": "air",
+            "ipa": "ɛr",
+            "uz": "havo"
+          }
+        ]
+      ],
+      "status": "draft",
+      "note": ""
+    },
+    {
+      "id": "voiced-end",
+      "ipa": "/d/ – /t/, /g/ – /k/",
+      "title": "Soʻz oxiridagi jarangli undoshlar",
+      "explanation": "Oʻzbek tilida soʻz oxiridagi “d” koʻpincha “t” boʻlib eshitiladi (ozod → ozot). Ingliz tilida bunday emas: bed va bet, bag va back — har xil soʻzlar. Oxirgi “d, g, z” ni jarangli ayting va oldidagi unlini biroz choʻzing.",
+      "examples": [
+        {
+          "en": "bed",
+          "ipa": "bɛd",
+          "uz": "karavot"
+        },
+        {
+          "en": "dog",
+          "ipa": "dɔːɡ",
+          "uz": "it"
+        },
+        {
+          "en": "eyes",
+          "ipa": "aɪz",
+          "uz": "koʻzlar"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "bed",
+            "ipa": "bɛd",
+            "uz": "karavot"
+          },
+          {
+            "en": "bet",
+            "ipa": "bɛt",
+            "uz": "garov"
+          }
+        ],
+        [
+          {
+            "en": "bag",
+            "ipa": "bæɡ",
+            "uz": "sumka"
+          },
+          {
+            "en": "back",
+            "ipa": "bæk",
+            "uz": "orqa"
+          }
+        ],
+        [
+          {
+            "en": "eyes",
+            "ipa": "aɪz",
+            "uz": "koʻzlar"
+          },
+          {
+            "en": "ice",
+            "ipa": "aɪs",
+            "uz": "muz"
+          }
+        ]
+      ],
+      "status": "draft",
+      "note": ""
+    },
+    {
+      "id": "o-ou",
+      "ipa": "/ɑː/ – /oʊ/",
+      "title": "o va ou farqi",
+      "explanation": "Qisqa “o” (hot, stop) — ogʻiz ochiq, oʻzbekcha “o” ga yaqin. /oʊ/ — ikki tovush: “o” dan “u” ga sirpanadi (home, no). Soʻz oxiridagi “e” odatda /oʊ/ ni bildiradi: not — note.",
+      "examples": [
+        {
+          "en": "hot",
+          "ipa": "hɑːt",
+          "uz": "issiq"
+        },
+        {
+          "en": "no",
+          "ipa": "noʊ",
+          "uz": "yoʻq"
+        },
+        {
+          "en": "home",
+          "ipa": "hoʊm",
+          "uz": "uy"
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "en": "not",
+            "ipa": "nɑːt",
+            "uz": "emas"
+          },
+          {
+            "en": "note",
+            "ipa": "noʊt",
+            "uz": "eslatma"
+          }
+        ],
+        [
+          {
+            "en": "hop",
+            "ipa": "hɑːp",
+            "uz": "sakramoq"
+          },
+          {
+            "en": "hope",
+            "ipa": "hoʊp",
+            "uz": "umid"
+          }
+        ],
+        [
+          {
+            "en": "rod",
+            "ipa": "rɑːd",
+            "uz": "tayoq"
+          },
+          {
+            "en": "road",
+            "ipa": "roʊd",
+            "uz": "yoʻl"
+          }
+        ]
+      ],
+      "status": "draft",
       "note": ""
     }
   ]

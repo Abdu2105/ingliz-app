@@ -5,8 +5,103 @@
   "cefr": "A1",
   "grammar": [],
   "lessons": [
-    { "id": "u00l1", "title": "A, B, C, D harflari", "letters": ["a", "b", "c", "d"] },
-    { "id": "u00l2", "title": "E, F, G, H harflari", "letters": ["e", "f", "g", "h"] },
-    { "id": "u00l3", "title": "Qiyin tovushlar", "sounds": ["th", "w-v", "i-ii"] }
+    {
+      "id": "u00l1",
+      "title": "A, B, C, D harflari",
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "u00l2",
+      "title": "E, F, G, H harflari",
+      "letters": [
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "id": "u00l4",
+      "title": "I, J, K, L harflari",
+      "letters": [
+        "i",
+        "j",
+        "k",
+        "l"
+      ]
+    },
+    {
+      "id": "u00l5",
+      "title": "M, N, O, P harflari",
+      "letters": [
+        "m",
+        "n",
+        "o",
+        "p"
+      ]
+    },
+    {
+      "id": "u00l6",
+      "title": "Q, R, S, T, U harflari",
+      "letters": [
+        "q",
+        "r",
+        "s",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "u00l7",
+      "title": "V, W, X, Y, Z harflari",
+      "letters": [
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "u00l3",
+      "title": "Qiyin tovushlar",
+      "sounds": [
+        "th",
+        "w-v",
+        "i-ii"
+      ]
+    },
+    {
+      "id": "u00l9",
+      "title": "Qiyin tovushlar 2",
+      "sounds": [
+        "dh",
+        "ae-e",
+        "u-uu"
+      ]
+    },
+    {
+      "id": "u00l10",
+      "title": "Qiyin tovushlar 3",
+      "sounds": [
+        "uh",
+        "er",
+        "ng"
+      ]
+    },
+    {
+      "id": "u00l11",
+      "title": "Qiyin tovushlar 4",
+      "sounds": [
+        "h",
+        "voiced-end",
+        "o-ou"
+      ]
+    }
   ]
 }

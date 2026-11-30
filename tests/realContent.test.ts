@@ -25,16 +25,21 @@ const exercises = (steps: Step[]) => steps.flatMap((s) => (s.kind === 'exercise'
 
 describe('shipped content (data/)', () => {
   it('a unit is playable exactly when everything it teaches is approved', () => {
-    const words = new Map((raw.words as any[]).map((w) => [w.id, w.status]));
-    const grammar = new Map(Object.values(raw.grammar).map((g: any) => [g.id, g.status]));
+    const approved = (list: any[]) => new Set(list.filter((x) => x.status === 'approved').map((x) => x.id));
+    const words = approved(raw.words as any[]);
+    const grammar = approved(Object.values(raw.grammar));
+    const letters = approved((raw.sounds as any).letters);
+    const sounds = approved((raw.sounds as any).sounds);
     for (const u of Object.values(raw.units) as any[]) {
       const ready =
-        u.lessons.every((l: any) => (l.words ?? []).every((id: string) => words.get(id) === 'approved')) &&
-        (u.grammar ?? []).every((id: string) => grammar.get(id) === 'approved');
-      if (u.order === 0) continue; // unit 0 gates on letters and sounds
+        u.lessons.every(
+          (l: any) =>
+            (l.words ?? []).every((id: string) => words.has(id)) &&
+            (l.letters ?? []).every((id: string) => letters.has(id)) &&
+            (l.sounds ?? []).every((id: string) => sounds.has(id)),
+        ) && (u.grammar ?? []).every((id: string) => grammar.has(id));
       expect(course.units.find((x) => x.id === u.id)?.playable, u.id).toBe(ready);
     }
-    expect(course.units.find((u) => u.id === 'u00')?.playable).toBe(true);
   });
 
   it('the plan is fully built: units 0–27 in order', () => {
