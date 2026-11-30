@@ -104,8 +104,55 @@ Conventions the validator enforces:
   2. Russian loan where an Uzbek word is normal, or the reverse;
   3. sen/siz mismatch in example sentences;
   4. Cyrillic letters slipping in.
-- **uzRead** follows one mapping table from English sounds to Uzbek Latin approximations, kept in this file under "uzRead mapping" once the owner approves it. Mark sounds Uzbek lacks (/θ/, /ð/, /w/, /æ/) consistently and never silently merge them.
-  - *Provisional (phase 1, until the owner approves the table)*: /θ/ and /æ/ are written with their IPA letter (`θænk yu`, `θrii`), /w/ as `w` (`wan`), and long vowels are doubled (`pliiz`, `tuu`).
+- **uzRead** follows the "uzRead mapping" table below. Mark sounds Uzbek lacks (/θ/, /ð/, /w/, /æ/) consistently and never silently merge them.
+
+### uzRead mapping
+
+Approved by the owner on 2026-11-30 (checkpoint B). uzRead is derived from the **US** IPA (the default accent) by `scripts/content/uzRead.ts`, which implements this table, and then checked by hand.
+
+**Vowels**
+
+| sound | uzRead | examples |
+|---|---|---|
+| /iː/ | ii | tea → tii · see → sii · green → griin |
+| /ɪ/, unstressed /i/ | i | big → big · sit → sit · fish → fish |
+| /e/ (/ɛ/) | e | bed → bed · ten → ten · yes → yes |
+| /æ/ | æ | cat → kæt · black → blæk · bag → bæg |
+| /ʌ/ | a | bus → bas · sun → san · mother → maðər |
+| /ɑː/ (US) | o | hot → hot · stop → stop · car → kor |
+| /ɔː/ | o | all → ol · tall → tol · water → wotər |
+| /ʊ/ | u | book → buk · good → gud · foot → fut |
+| /uː/ | uu | two → tuu · school → skuul · blue → bluu |
+| /ə/ | ə | about → əbaut · sofa → soufə · teacher → tiichər |
+| /ɜːr/ | ər | girl → gərl · nurse → nərs · learn → lərn |
+| /eɪ/ | ey | name → neym · day → dey · cake → keyk |
+| /aɪ/ | ay | I → ay · five → fayv · my → may |
+| /ɔɪ/ | oy | boy → boy · toy → toy · oil → oyl |
+| /aʊ/ | au | house → haus · now → nau · cow → kau |
+| /oʊ/ | ou | no → nou · home → houm · hello → həlou |
+
+**Consonants**
+
+| sound | uzRead | examples |
+|---|---|---|
+| p b t d k g f v s z m n l | as in Uzbek | pen → pen · milk → milk · dog → dog |
+| /h/ | h (never x) | he → hii · house → haus · hand → hænd |
+| /r/ | r | red → red · room → ruum · three → θrii |
+| /j/ | y | yes → yes · you → yuu · yellow → yelou |
+| /w/ | w | we → wii · one → wan · water → wotər |
+| /v/ | v | very → veri · have → hæv · seven → sevən |
+| /θ/ | θ | three → θrii · think → θink · mouth → mauθ |
+| /ð/ | ð | this → ðis · mother → maðər · the → ðə |
+| /ʃ/ | sh | she → shii · fish → fish · shop → shop |
+| /tʃ/ | ch | chair → cher · lunch → lanch · teacher → tiichər |
+| /dʒ/, /ʒ/ | j | job → job · jeans → jiinz · usually → yuujuəli |
+| /ŋ/ | ng (n before k/g) | sing → sing · think → θink · English → inglish |
+
+**Rules**
+- θ, ð, w, æ, ə and ər are always written with their own letters; they are never replaced by a near Uzbek letter.
+- Silent letters are not written (know → nou, write → rayt).
+- Stress is not marked (the IPA shows it). Multi-word entries keep their spaces (thank you → θænk yuu).
+- Function words follow their US dictionary transcription: the → ðə, to → tuu.
 
 ## Sources and licences
 
