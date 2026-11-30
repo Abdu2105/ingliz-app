@@ -4,6 +4,12 @@ import { AppDataSchema, type AppData, type Meta } from './schema';
 
 export const BACKUP_FORMAT = 1;
 export const BACKUP_REMINDER_DAYS = 14;
+/**
+ * The JSON is saved as a .txt file: Chrome on Android lets the Web Share API share only
+ * allow-listed file types, and .json/application/json is not on the list, so a .json file
+ * could only be downloaded, never sent to Telegram.
+ */
+export const BACKUP_MIME = 'text/plain';
 
 export interface BackupFile {
   app: 'inglizcha';
@@ -42,7 +48,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 export function backupFileName(now: number): string {
   const d = new Date(now);
-  return `inglizcha-zaxira-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+  return `inglizcha-zaxira-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.txt`;
 }
 
 /**

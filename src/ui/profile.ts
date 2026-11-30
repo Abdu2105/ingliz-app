@@ -1,7 +1,7 @@
 /** Profil: statistics, sharing, backup, settings, credits and the version (hidden unlock). */
 import type { App } from '../app/state';
 import { buildShareText } from '../engine/share';
-import { backupFileName, createBackup, daysSince, parseBackup } from '../storage/backup';
+import { BACKUP_MIME, backupFileName, createBackup, daysSince, parseBackup } from '../storage/backup';
 import { uz } from '../i18n/uz';
 import { h } from './dom';
 import { confirmDialog, toast } from './feedback';
@@ -19,6 +19,8 @@ export function shareTextFor(app: App): string {
     name: app.settings.name,
     streak: app.streak().current,
     todayMinutes: Math.floor(app.today().activeMs / 60_000),
+    lessons: app.lessons.size,
+    ...app.lettersAndSoundsMet(),
     words: app.wordsMet().length,
     qiyin: app.qiyinWords(),
   });
@@ -45,7 +47,7 @@ async function share(app: App): Promise<void> {
 async function exportBackup(app: App): Promise<void> {
   const name = backupFileName(app.now());
   const json = JSON.stringify(createBackup(app.exportData(), app.now()), null, 1);
-  const file = new File([json], name, { type: 'application/json' });
+  const file = new File([json], name, { type: BACKUP_MIME });
   try {
     if (navigator.canShare?.({ files: [file] })) {
       await navigator.share({ files: [file], title: name });
@@ -68,7 +70,7 @@ async function exportBackup(app: App): Promise<void> {
 }
 
 function importBackup(app: App, shell: Shell): void {
-  const input = h('input', { type: 'file', accept: 'application/json,.json', style: { display: 'none' } });
+  const input = h('input', { type: 'file', accept: '.txt,.json,text/plain,application/json', style: { display: 'none' } });
   input.addEventListener('change', async () => {
     const file = input.files?.[0];
     input.remove();

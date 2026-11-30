@@ -160,7 +160,7 @@ export const uz = {
     importConfirm: 'Almashtirish',
     imported: 'Natija tiklandi',
     importErrors: {
-      json: 'Bu fayl oʻqilmadi. Zaxira fayl (.json) tanlang.',
+      json: 'Bu fayl oʻqilmadi. Zaxira faylni (inglizcha-zaxira-….txt) tanlang.',
       notBackup: 'Bu Inglizcha zaxira fayli emas.',
       newer: 'Bu fayl ilovaning yangiroq versiyasida yaratilgan. Avval ilovani yangilang.',
       invalid: 'Fayl buzilgan, uni tiklab boʻlmaydi.',
@@ -239,8 +239,15 @@ export const uz = {
 
   share: {
     header: (name: string) => (name ? `📚 ${name} — ingliz tili` : '📚 Ingliz tili'),
-    streak: (days: number, minutes: number) => `🔥 ${days} kun ketma-ket · bugun ${minutes} daq`,
-    words: (n: number) => `✅ ${n} soʻz oʻrganildi`,
+    /** Bugun is left out when no minutes were counted today. */
+    streak: (days: number, minutes: number) => `🔥 ${days} kun ketma-ket` + (minutes > 0 ? ` · bugun ${minutes} daq` : ''),
+    today: (minutes: number) => `⏱ Bugun ${minutes} daq`,
+    /** `learned` comes from letters/sounds/words below; zero parts are already left out. */
+    progress: (lessons: number, learned: string[]) =>
+      '✅ ' + [lessons > 0 ? `${lessons} ta dars` : null, learned.length ? `${learned.join(', ')} oʻrganildi` : null].filter(Boolean).join(' · '),
+    letters: (n: number) => `${n} harf`,
+    sounds: (n: number) => `${n} tovush`,
+    words: (n: number) => `${n} soʻz`,
     qiyin: (words: string[]) => `⚠️ Qiyin soʻzlar: ${words.join(', ')}`,
   },
 

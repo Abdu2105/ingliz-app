@@ -32,7 +32,8 @@ const FAKE_SPEECH = (withVoice) => `
       if (d.files) for (const f of d.files) window.__files.push({ name: f.name, text: await f.text() });
       else window.__shared.push(d.text);
     };
-    navigator.canShare = (d) => !!(d && d.files);
+    // Like Chrome on Android: only allow-listed file types (e.g. .txt, not .json) can be shared.
+    navigator.canShare = (d) => !!(d && d.files && d.files.every((f) => /\.(txt|text|csv|pdf|png|jpe?g)$/i.test(f.name) && !/json/.test(f.type)));
   })();
 `;
 
@@ -258,7 +259,7 @@ async function run(theme) {
   await clickText('Zaxira faylini yaratish');
   await sleep(500);
   const shared1 = await page.evaluate(() => window.__files[0]);
-  if (!shared1 || !/^inglizcha-zaxira-\d{4}-\d{2}-\d{2}\.json$/.test(shared1.name)) throw new Error('no backup shared');
+  if (!shared1 || !/^inglizcha-zaxira-\d{4}-\d{2}-\d{2}\.txt$/.test(shared1.name)) throw new Error('no backup shared');
   const file = shared1.name;
   writeFileSync(join(downloads, file), shared1.text);
   await shot('backup-shared', true);

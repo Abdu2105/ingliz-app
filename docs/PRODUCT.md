@@ -41,17 +41,20 @@ Light-touch. Motivation for one beginner, not competition.
 ```
 📚 {ism} — ingliz tili
 🔥 {streak} kun ketma-ket · bugun {daqiqa} daq
-✅ {soni} soʻz oʻrganildi
+✅ {darslar} ta dars · {harflar} harf, {tovushlar} tovush, {soʻzlar} soʻz oʻrganildi
 ⚠️ Qiyin soʻzlar: {up to 3 qiyin words}
 ```
 
-- "soʻz oʻrganildi" counts the words met so far (words with a card).
+- **No zeros.** A zero count is left out, and a line left with nothing is dropped, so the message after the very first lesson does not read "0, 0, 0". With no streak yet the second line is "⏱ Bugun {daqiqa} daq"; with no minutes today it loses the "bugun" part (or disappears).
+  Example after the first letters lesson: `📚 Abdurahim — ingliz tili` / `⏱ Bugun 2 daq` / `✅ 1 ta dars · 4 harf oʻrganildi`.
+- "dars" counts lessons finished (unit tests not included). Letters, sounds and words count the items met so far (items with a card).
+- Minutes are whole minutes, rounded down.
 - Without a name the first line is "📚 Ingliz tili". The qiyin line is left out when there are none.
 
 ## Backup
 
 Progress exists only on the phone, so the app protects it.
-- **Export**: a versioned JSON file (`inglizcha-zaxira-YYYY-MM-DD.json`) shared through the Web Share API (to Telegram "Saved Messages"), or downloaded as a fallback.
+- **Export**: versioned JSON saved as `inglizcha-zaxira-YYYY-MM-DD.txt` (`text/plain`), shared through the Web Share API (to Telegram "Saved Messages"), or downloaded as a fallback. It is `.txt` because Chrome on Android shares only allow-listed file types and `.json` is not one of them. Import accepts `.txt` and `.json`.
 - **Import**: validate the file, show what it contains, and replace progress only after confirmation.
 - **Reminder**: show a gentle reminder when the last backup is 14+ days old. With no backup yet, the 14 days count from the first finished lesson.
 - **File format**: `{ app: "inglizcha", format: 1, exportedAt, data }`. A file from a newer format is refused with a request to update the app.

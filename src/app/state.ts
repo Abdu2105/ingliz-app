@@ -113,6 +113,18 @@ export class App {
       .filter((w) => this.course.words.has(w.id));
   }
 
+  /** Letters and sounds met (with a card) that are still in the course. */
+  lettersAndSoundsMet(): { letters: number; sounds: number } {
+    let letters = 0;
+    let sounds = 0;
+    for (const key of this.cards.keys()) {
+      const { kind, id } = parseItemKey(key);
+      if (kind === 'letter' && this.course.letters.has(id)) letters++;
+      else if (kind === 'sound' && this.course.sounds.has(id)) sounds++;
+    }
+    return { letters, sounds };
+  }
+
   qiyinWords(): string[] {
     return this.wordsMet()
       .filter((w) => isQiyin(w.card))

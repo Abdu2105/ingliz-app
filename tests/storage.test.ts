@@ -5,6 +5,7 @@ import { Repo } from '../src/storage/repo';
 import {
   BACKUP_FORMAT,
   backupFileName,
+  BACKUP_MIME,
   backupReminderDue,
   createBackup,
   parseBackup,
@@ -85,12 +86,14 @@ describe('IndexedDB storage', () => {
 });
 
 describe('backup export/import', () => {
-  it('exports a versioned JSON file named inglizcha-zaxira-YYYY-MM-DD.json', () => {
+  // Chrome on Android shares only allow-listed file types; .json is not one, .txt is.
+  it('exports versioned JSON in a text file named inglizcha-zaxira-YYYY-MM-DD.txt', () => {
     const b = createBackup(sampleData(), T0);
     expect(b.app).toBe('inglizcha');
     expect(b.format).toBe(BACKUP_FORMAT);
     expect(b.exportedAt).toBe(new Date(T0).toISOString());
-    expect(backupFileName(new Date(2026, 2, 5, 9).getTime())).toBe('inglizcha-zaxira-2026-03-05.json');
+    expect(backupFileName(new Date(2026, 2, 5, 9).getTime())).toBe('inglizcha-zaxira-2026-03-05.txt');
+    expect(BACKUP_MIME).toBe('text/plain');
   });
 
   it('round-trips exactly', () => {
