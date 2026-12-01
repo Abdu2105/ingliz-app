@@ -98,4 +98,4 @@ Then compare with every accepted answer (`acceptEn` for words, `accept` for sent
   - With no English voice, `listen` exercises are left out and replaced by choice exercises; the banner (collapsible inside lessons) offers a re-check.
   - A letter is spoken as its uppercase form (`"B"`), which engines read as the letter name rather than a word.
   - Voice choice prefers the exact accent, then any `en-*`; among equals, an on-device voice over a network one.
-- Recorded audio (Lingua Libre) may be used for unit 0 letters and sounds where available; TTS covers everything else.
+- Recorded audio (Lingua Libre) may be added for unit 0 letters and sounds later (with per-file credits in `credits.json`, and the source listed only once files ship); today TTS covers everything.

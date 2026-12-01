@@ -846,6 +846,16 @@ input.text:focus {
   font-size: 1.05rem;
 }
 
+.credits-more > summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.credits-more > summary h2 {
+  display: inline;
+  margin: 0;
+}
+
 .ex-list {
   list-style: none;
   padding: 0;

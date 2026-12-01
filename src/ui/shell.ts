@@ -180,7 +180,7 @@ export class Shell implements SessionHost {
     } else if (plan.practice.length) {
       this.start({ kind: 'practice', items: plan.practice });
     } else {
-      toast(uz.home.nothing);
+      toast(this.app.course.units.some((u) => !u.playable) ? uz.home.nothing : uz.home.allDone);
     }
   }
 }

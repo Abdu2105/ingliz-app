@@ -48,6 +48,7 @@ export const uz = {
     startTest: 'Boʻlim testi',
     startPractice: 'Mashq: qiyinroq soʻzlar',
     nothing: 'Hozircha yangi dars yoʻq. Keyingi boʻlimlar tayyorlanmoqda.',
+    allDone: 'Bugun hammasi bajarildi! Takrorlash vaqti kelganda shu yerda chiqadi.',
     unitTitle: (order: number, title: string) => (order === 0 ? title : `${order}. ${title}`),
     preparing: 'Tayyorlanmoqda',
     lesson: (n: number) => `${n}-dars`,
@@ -198,7 +199,7 @@ export const uz = {
     contributors: 'Ishtirokchilar',
     licence: 'Litsenziya',
     licenceText: 'Dastur kodi MIT litsenziyasida. Kurs mazmuni (soʻzlar, gaplar, tushuntirishlar) CC BY-SA 4.0 litsenziyasida.',
-    tatoeba: 'Tatoeba gaplari',
+    tatoebaCount: (n: number) => `Tatoeba gaplari (${n} ta)`,
     files: 'Ovoz fayllari',
   },
 

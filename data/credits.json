@@ -40,14 +40,6 @@
       "use": "IPA (zaxira manba)"
     },
     {
-      "id": "lingualibre",
-      "name": "Lingua Libre (Wikimedia Commons)",
-      "url": "https://lingualibre.org",
-      "licence": "CC BY-SA",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "use": "0-boʻlim yozib olingan ovozlari"
-    },
-    {
       "id": "openoregon",
       "name": "A Digital Workbook for Beginning ESOL (Open Oregon)",
       "url": "https://openoregon.pressbooks.pub",

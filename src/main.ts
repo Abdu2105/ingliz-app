@@ -17,6 +17,15 @@ captureInstallPrompt();
 
 const root = document.getElementById('app')!;
 
+// "Works offline now" arrives on the very first visit, usually during onboarding, where a toast
+// would cover the welcome text; it waits for the home screen instead.
+let shellShown = false;
+let offlineReadyPending = false;
+function announceOfflineReady(): void {
+  if (shellShown) toast(uz.update.offlineReady);
+  else offlineReadyPending = true;
+}
+
 async function boot(): Promise<void> {
   root.replaceChildren(h('div', { class: 'screen', text: uz.common.loading }));
   let app: App;
@@ -41,6 +50,9 @@ async function boot(): Promise<void> {
   const startShell = () => {
     root.replaceChildren();
     new Shell(app, root).showTab('home');
+    shellShown = true;
+    if (offlineReadyPending) toast(uz.update.offlineReady);
+    offlineReadyPending = false;
   };
   if (app.settings.onboarded) startShell();
   else renderOnboarding(app, root, startShell);
@@ -54,7 +66,7 @@ const updateSW = registerSW({
     appUpdates.updateReady();
   },
   onOfflineReady() {
-    toast(uz.update.offlineReady);
+    announceOfflineReady();
   },
   onRegisteredSW(_url, registration) {
     setUpdateRegistration(registration);

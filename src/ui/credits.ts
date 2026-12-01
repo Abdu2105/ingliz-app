@@ -25,9 +25,9 @@ export function renderCredits(app: App, el: HTMLElement): void {
     h('ul', { class: 'ex-list' }, credits.contributors.map((c) => h('li', null, h('b', { text: c.name }), h('span', { class: 'muted', text: c.role })))),
     tatoeba.length
       ? h(
-          'div',
-          null,
-          h('h2', { text: uz.credits.tatoeba }),
+          'details',
+          { class: 'credits-more' },
+          h('summary', null, h('h2', { text: uz.credits.tatoebaCount(tatoeba.length) })),
           h(
             'ul',
             { class: 'ex-list' },

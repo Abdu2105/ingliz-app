@@ -142,7 +142,9 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
         : uz.home.startLesson
       : plan.practice.length
         ? uz.home.startPractice
-        : uz.home.nothing;
+        : app.course.units.some((u) => !u.playable)
+          ? uz.home.nothing
+          : uz.home.allDone;
   el.append(
     h(
       'div',
