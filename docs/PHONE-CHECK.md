@@ -9,5 +9,6 @@ Owner's hand-off checklist, in Uzbek. Manzil: `https://abdu2105.github.io/ingliz
 5. **Zaxira.** Profil → **Zaxira faylini yaratish** → Telegram → **Saved Messages** (Saqlangan xabarlar). Fayl nomi `inglizcha-zaxira-YYYY-MM-DD.txt` boʻlsin. Keyin Profil’da “Oxirgi zaxira: bugun” yozuvi chiqsin.
 6. **Yangilanish natijani saqlaydi.** Yangi versiya chiqqandan keyin (Profil → **Yangilanishni tekshirish**, versiya qatoridagi sana yangilansin) streak, XP, tugatilgan darslar va Lugʻatdagi soʻzlar avvalgidek qolsin.
 7. **Samsung Internet.** Samsung Internet brauzerida manzilni oching → pastdagi ☰ menyu → **Sahifa qoʻshish** → **Bosh ekran**. Undan ochib, bitta dars oʻting: ovoz, javob tekshirish va natija ekrani ishlasin. (Samsung Internetdagi natija Chrome’dagidan alohida saqlanadi.)
+   - *2026-12-01: oʻtkazib yuborildi.* Oʻquvchi Chrome’dan foydalanadi, egasining telefonida Samsung Internet oʻchirilgan. Oʻquvchi Samsung Internet’ga oʻtsa, shu qadamni qayta bajaring.
 
 Biror qadam ishlamasa: qaysi qadam, nima koʻrindi (skrinshot boʻlsa yaxshi).
