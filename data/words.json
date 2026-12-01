@@ -29,8 +29,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": "uzRead tasdiqlangan jadvalga moslandi"
+    "status": "approved",
+    "note": ""
   },
   {
     "id": "goodbye",
@@ -158,8 +158,8 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
-    "note": "uzRead tasdiqlangan jadvalga moslandi"
+    "status": "approved",
+    "note": ""
   },
   {
     "id": "i",
@@ -223,8 +223,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": "uzRead tasdiqlangan jadvalga moslandi"
+    "status": "approved",
+    "note": ""
   },
   {
     "id": "name",
@@ -352,8 +352,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": "Placeholder for unit 2 until the phase 2 course plan is approved."
+    "status": "approved",
+    "note": ""
   },
   {
     "id": "two",
@@ -384,8 +384,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": "Placeholder for unit 2 until the phase 2 course plan is approved."
+    "status": "approved",
+    "note": ""
   },
   {
     "id": "three",
@@ -416,8 +416,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": "Placeholder for unit 2 until the phase 2 course plan is approved."
+    "status": "approved",
+    "note": ""
   },
   {
     "id": "hi",
@@ -456,8 +456,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q. 2 ta bo'lsa ham o'qilishi manosi kerak bo'lsa kerak. o'zi maqsad nima 2 ta bo'lishidan"
   },
   {
     "id": "good-morning",
@@ -487,7 +487,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -518,7 +518,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -549,7 +549,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -581,7 +581,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -617,7 +617,7 @@
     ],
     "cefr": "A1",
     "lists": [],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -649,7 +649,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -680,7 +680,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -711,7 +711,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -742,7 +742,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -773,7 +773,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -794,7 +794,7 @@
     "examples": [
       {
         "en": "It's quarter to eight now.",
-        "uz": "Hozir soat sakkizga chorak bor.",
+        "uz": "Soat 15 takam sakkiz",
         "source": {
           "tatoeba": 241532
         }
@@ -804,7 +804,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -835,7 +835,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -866,7 +866,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -897,7 +897,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -928,7 +928,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -959,7 +959,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -997,8 +997,8 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q. 14 ikki martta kelgan keyin"
   },
   {
     "id": "fifteen",
@@ -1028,7 +1028,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1059,7 +1059,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1090,7 +1090,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1121,7 +1121,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1152,7 +1152,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1183,7 +1183,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1215,7 +1215,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1247,7 +1247,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1287,8 +1287,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "we",
@@ -1319,7 +1319,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1351,7 +1351,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1384,7 +1384,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1416,7 +1416,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1456,8 +1456,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "girl",
@@ -1489,7 +1489,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1521,7 +1521,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1554,7 +1554,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1587,7 +1587,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1619,7 +1619,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1658,8 +1658,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "where",
@@ -1698,8 +1698,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "who",
@@ -1730,7 +1730,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1762,7 +1762,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1802,8 +1802,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "family",
@@ -1834,7 +1834,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1867,7 +1867,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1900,7 +1900,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -1940,8 +1940,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "sister",
@@ -1973,7 +1973,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2005,7 +2005,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2044,8 +2044,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "daughter",
@@ -2076,7 +2076,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2108,7 +2108,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2140,7 +2140,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2171,7 +2171,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2203,7 +2203,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2236,7 +2236,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2269,7 +2269,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2302,7 +2302,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2335,7 +2335,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2366,7 +2366,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2398,7 +2398,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2429,7 +2429,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2460,7 +2460,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2491,7 +2491,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2522,7 +2522,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2561,8 +2561,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "that",
@@ -2594,7 +2594,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2625,7 +2625,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2657,7 +2657,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2689,7 +2689,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2728,8 +2728,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "book",
@@ -2760,7 +2760,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2792,7 +2792,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2823,7 +2823,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2854,7 +2854,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2893,8 +2893,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "box",
@@ -2925,7 +2925,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2958,7 +2958,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -2990,7 +2990,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3023,7 +3023,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3062,8 +3062,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "yellow",
@@ -3094,7 +3094,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3133,8 +3133,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "white",
@@ -3165,7 +3165,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3197,7 +3197,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3236,8 +3236,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "home",
@@ -3275,8 +3275,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "room",
@@ -3314,8 +3314,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "kitchen",
@@ -3346,7 +3346,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3378,7 +3378,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3410,7 +3410,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3442,7 +3442,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3474,7 +3474,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3507,7 +3507,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3546,8 +3546,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "table",
@@ -3578,7 +3578,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3609,7 +3609,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3640,7 +3640,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3672,7 +3672,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3705,7 +3705,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3737,7 +3737,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3770,7 +3770,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3802,7 +3802,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3841,8 +3841,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi, ma'nosi yo'q"
   },
   {
     "id": "rice",
@@ -3873,7 +3873,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3912,8 +3912,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: nega ba'zi so'zlarni o'qilishi ma'nosi chiqmayapti"
   },
   {
     "id": "chicken",
@@ -3945,7 +3945,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -3984,8 +3984,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "egg",
@@ -4016,7 +4016,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4047,7 +4047,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4085,8 +4085,8 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "potato",
@@ -4117,7 +4117,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4148,7 +4148,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4180,7 +4180,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4212,7 +4212,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4243,7 +4243,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4275,7 +4275,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4307,7 +4307,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4339,7 +4339,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4378,8 +4378,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "want",
@@ -4411,7 +4411,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4449,8 +4449,8 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q"
   },
   {
     "id": "drink",
@@ -4481,7 +4481,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4520,8 +4520,8 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
-    "note": ""
+    "status": "fix",
+    "note": "misol 2: o'qilishi ma'nosi yo'q. etibor berdim bitta so'z ikki martta chiqsa shunaqa holat bo'lyapti. o'zi nimaga ishlatiladi bu to'liq tushunmadim. bundan keyin to'g'ri deb ketaman o'zing shuni hisobga ol"
   },
   {
     "id": "tea",
@@ -4552,7 +4552,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4592,7 +4592,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4624,7 +4624,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4655,7 +4655,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4688,7 +4688,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4721,7 +4721,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4754,7 +4754,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4786,7 +4786,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4818,7 +4818,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4850,7 +4850,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4882,7 +4882,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4914,7 +4914,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4946,7 +4946,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -4978,7 +4978,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5010,7 +5010,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5041,7 +5041,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5072,7 +5072,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5103,7 +5103,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5134,7 +5134,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5165,7 +5165,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5196,7 +5196,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5227,7 +5227,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5259,7 +5259,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5291,7 +5291,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5323,7 +5323,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5356,7 +5356,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5387,7 +5387,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5419,7 +5419,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5440,7 +5440,7 @@
     "examples": [
       {
         "en": "It's a quarter to two.",
-        "uz": "Soat ikkiga chorak bor.",
+        "uz": "Soat 15 takam ikki.",
         "source": {
           "tatoeba": 2136090
         }
@@ -5451,7 +5451,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5484,7 +5484,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5517,7 +5517,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5550,7 +5550,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5582,7 +5582,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5614,7 +5614,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5654,7 +5654,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5686,7 +5686,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5725,7 +5725,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5758,7 +5758,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5797,7 +5797,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5836,7 +5836,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5868,7 +5868,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5901,7 +5901,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5933,7 +5933,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5965,7 +5965,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -5997,7 +5997,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6029,7 +6029,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6061,7 +6061,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6094,7 +6094,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6126,7 +6126,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6159,7 +6159,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6191,7 +6191,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6224,7 +6224,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6256,7 +6256,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6288,7 +6288,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6328,7 +6328,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6362,7 +6362,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6394,7 +6394,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6426,7 +6426,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6459,7 +6459,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6491,7 +6491,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6523,7 +6523,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6555,7 +6555,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6588,7 +6588,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6621,7 +6621,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6654,7 +6654,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6687,7 +6687,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6719,7 +6719,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6752,7 +6752,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6792,7 +6792,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6832,7 +6832,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6865,7 +6865,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6897,7 +6897,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6929,7 +6929,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6961,7 +6961,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -6993,7 +6993,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7026,7 +7026,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7058,7 +7058,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7097,7 +7097,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7129,7 +7129,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7161,7 +7161,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7201,7 +7201,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7234,7 +7234,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7267,7 +7267,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7306,7 +7306,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7339,7 +7339,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7372,7 +7372,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7404,7 +7404,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7436,7 +7436,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7468,7 +7468,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7501,7 +7501,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7533,7 +7533,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7565,7 +7565,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7598,7 +7598,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7629,7 +7629,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7661,7 +7661,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7693,7 +7693,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7725,7 +7725,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7756,7 +7756,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7796,7 +7796,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7829,7 +7829,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7862,7 +7862,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7895,7 +7895,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7927,7 +7927,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7959,7 +7959,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -7999,7 +7999,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8031,7 +8031,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8070,7 +8070,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8102,7 +8102,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8134,7 +8134,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8166,7 +8166,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8197,7 +8197,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8229,7 +8229,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8261,7 +8261,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8293,7 +8293,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8333,7 +8333,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8366,7 +8366,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8405,7 +8405,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8437,7 +8437,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8469,7 +8469,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8502,7 +8502,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8542,7 +8542,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8575,7 +8575,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8607,7 +8607,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8639,7 +8639,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8678,7 +8678,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8710,7 +8710,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8741,7 +8741,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8772,7 +8772,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8804,7 +8804,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8836,7 +8836,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8869,7 +8869,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8902,7 +8902,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8935,7 +8935,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -8967,7 +8967,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9006,7 +9006,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9039,7 +9039,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9071,7 +9071,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9103,7 +9103,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9135,7 +9135,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9167,7 +9167,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9199,7 +9199,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9231,7 +9231,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9263,7 +9263,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9295,7 +9295,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9334,7 +9334,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9373,7 +9373,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9405,7 +9405,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9444,7 +9444,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9476,7 +9476,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9507,7 +9507,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9540,7 +9540,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9571,7 +9571,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9603,7 +9603,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9636,7 +9636,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9669,7 +9669,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9702,7 +9702,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9734,7 +9734,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9766,7 +9766,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9806,7 +9806,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9839,7 +9839,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9879,7 +9879,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9911,7 +9911,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9943,7 +9943,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -9983,7 +9983,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10016,7 +10016,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10048,7 +10048,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10080,7 +10080,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10119,7 +10119,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10151,7 +10151,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10183,7 +10183,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10215,7 +10215,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10247,7 +10247,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10279,7 +10279,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10311,7 +10311,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10350,7 +10350,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10382,7 +10382,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10421,7 +10421,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10453,7 +10453,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10485,7 +10485,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10516,7 +10516,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10547,7 +10547,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10579,7 +10579,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10611,7 +10611,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10643,7 +10643,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10675,7 +10675,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10707,7 +10707,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10746,7 +10746,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10778,7 +10778,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10809,7 +10809,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10840,7 +10840,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10872,7 +10872,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10903,7 +10903,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10935,7 +10935,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10966,7 +10966,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -10997,7 +10997,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11028,7 +11028,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11059,7 +11059,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11090,7 +11090,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11121,7 +11121,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11152,7 +11152,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11183,7 +11183,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11215,7 +11215,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11247,7 +11247,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11279,7 +11279,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11318,7 +11318,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11350,7 +11350,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11383,7 +11383,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11414,7 +11414,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11446,7 +11446,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11477,7 +11477,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11510,7 +11510,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11543,7 +11543,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11582,7 +11582,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11614,7 +11614,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11646,7 +11646,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11676,7 +11676,7 @@
     ],
     "cefr": "A1",
     "lists": [],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11708,7 +11708,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11740,7 +11740,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11773,7 +11773,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11812,7 +11812,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11844,7 +11844,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11883,7 +11883,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11915,7 +11915,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11954,7 +11954,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -11986,7 +11986,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12018,7 +12018,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12050,7 +12050,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12082,7 +12082,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12114,7 +12114,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12145,7 +12145,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12177,7 +12177,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12209,7 +12209,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12241,7 +12241,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12272,7 +12272,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12303,7 +12303,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12334,7 +12334,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12365,7 +12365,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12396,7 +12396,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12427,7 +12427,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12458,7 +12458,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12489,7 +12489,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12521,7 +12521,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12553,7 +12553,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12592,7 +12592,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12624,7 +12624,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12656,7 +12656,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12688,7 +12688,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12720,7 +12720,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12752,7 +12752,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12783,7 +12783,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12814,7 +12814,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12845,7 +12845,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12876,7 +12876,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12907,7 +12907,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12938,7 +12938,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -12970,7 +12970,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13002,7 +13002,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13034,7 +13034,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13066,7 +13066,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13101,7 +13101,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13133,7 +13133,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13173,7 +13173,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13205,7 +13205,7 @@
     "lists": [
       "cefrj"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13237,7 +13237,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13270,7 +13270,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13303,7 +13303,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13335,7 +13335,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13368,7 +13368,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13401,7 +13401,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13441,7 +13441,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13473,7 +13473,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13505,7 +13505,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13538,7 +13538,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13570,7 +13570,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13602,7 +13602,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13634,7 +13634,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13667,7 +13667,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13700,7 +13700,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13732,7 +13732,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13764,7 +13764,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13803,7 +13803,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13836,7 +13836,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13869,7 +13869,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13902,7 +13902,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13935,7 +13935,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -13968,7 +13968,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14000,7 +14000,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14032,7 +14032,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14065,7 +14065,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14104,7 +14104,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14137,7 +14137,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14169,7 +14169,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14201,7 +14201,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14233,7 +14233,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14265,7 +14265,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14297,7 +14297,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14330,7 +14330,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14362,7 +14362,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14401,7 +14401,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14434,7 +14434,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   },
   {
@@ -14466,7 +14466,7 @@
       "cefrj",
       "ngsl"
     ],
-    "status": "draft",
+    "status": "approved",
     "note": ""
   }
 ]

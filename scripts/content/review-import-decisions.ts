@@ -1,12 +1,12 @@
 /**
  * review:import-decisions <dir> — applies the phone review page's decisions to data/.
  * <dir> holds one JSON file per decision (as saved from the page's `decisions` collection),
- * named <kind>:<id>.json; the body may be the decision itself or wrapped as { data: … }.
+ * named after its key (`example%3Ahello@2.json` for `example:hello~2`); the body may be the decision itself or wrapped as { data: … }.
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { join } from 'node:path';
 import { readRawContent, reviewStatusSummary, writeReviewResult } from './fsContent';
-import { applyReview, decisionsToRows, type Decision } from './review';
+import { applyReview, decisionKeyFromFileName, decisionsToRows, type Decision } from './review';
 
 const dir = process.argv[2];
 if (!dir) {
@@ -16,7 +16,7 @@ if (!dir) {
 const decisions: Record<string, Decision> = {};
 for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const body = JSON.parse(readFileSync(join(dir, f), 'utf8')) as { data?: Decision } & Decision;
-  decisions[basename(f, '.json')] = body.data ?? body;
+  decisions[decisionKeyFromFileName(f)] = body.data ?? body;
 }
 
 const raw = readRawContent();

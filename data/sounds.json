@@ -24,8 +24,8 @@
         "ipa": "bʊk",
         "uz": "kitob"
       },
-      "status": "draft",
-      "reviewNote": "Nomi uzRead jadvaliga moslandi"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "c",
@@ -38,8 +38,8 @@
         "ipa": "kæt",
         "uz": "mushuk"
       },
-      "status": "draft",
-      "reviewNote": "Nomi uzRead jadvaliga moslandi"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "d",
@@ -52,8 +52,8 @@
         "ipa": "dʌk",
         "uz": "oʻrdak"
       },
-      "status": "draft",
-      "reviewNote": "Nomi uzRead jadvaliga moslandi"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "e",
@@ -66,8 +66,8 @@
         "ipa": "eɡ",
         "uz": "tuxum"
       },
-      "status": "draft",
-      "reviewNote": "Nomi uzRead jadvaliga moslandi"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "f",
@@ -93,8 +93,8 @@
         "ipa": "ɡɪft",
         "uz": "sovgʻa"
       },
-      "status": "draft",
-      "reviewNote": "Nomi uzRead jadvaliga moslandi"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "h",
@@ -120,7 +120,8 @@
         "ipa": "ɪŋk",
         "uz": "siyoh"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "j",
@@ -133,7 +134,8 @@
         "ipa": "dʒuːs",
         "uz": "sharbat"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "k",
@@ -146,7 +148,8 @@
         "ipa": "kiː",
         "uz": "kalit"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "l",
@@ -159,7 +162,8 @@
         "ipa": "ˈlaɪən",
         "uz": "sher"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "m",
@@ -172,7 +176,8 @@
         "ipa": "mɪlk",
         "uz": "sut"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "n",
@@ -185,7 +190,8 @@
         "ipa": "noʊz",
         "uz": "burun"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "o",
@@ -198,7 +204,8 @@
         "ipa": "ˈɔːrɪndʒ",
         "uz": "apelsin"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "p",
@@ -211,7 +218,8 @@
         "ipa": "pɛn",
         "uz": "ruchka"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "q",
@@ -224,7 +232,8 @@
         "ipa": "kwiːn",
         "uz": "malika"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "r",
@@ -237,7 +246,8 @@
         "ipa": "rɛd",
         "uz": "qizil"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "s",
@@ -250,7 +260,8 @@
         "ipa": "sʌn",
         "uz": "quyosh"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "t",
@@ -263,7 +274,8 @@
         "ipa": "tiː",
         "uz": "choy"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "u",
@@ -276,7 +288,8 @@
         "ipa": "ʌmˈbrɛlə",
         "uz": "soyabon"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "v",
@@ -289,7 +302,8 @@
         "ipa": "ˈvɛri",
         "uz": "juda"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "w",
@@ -302,7 +316,8 @@
         "ipa": "ˈwɔːtər",
         "uz": "suv"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "x",
@@ -315,7 +330,8 @@
         "ipa": "ˈɛksreɪ",
         "uz": "rentgen"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "y",
@@ -328,7 +344,8 @@
         "ipa": "ˈjɛloʊ",
         "uz": "sariq"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     },
     {
       "id": "z",
@@ -341,7 +358,8 @@
         "ipa": "zuː",
         "uz": "hayvonot bogʻi"
       },
-      "status": "draft"
+      "status": "approved",
+      "reviewNote": ""
     }
   ],
   "sounds": [
@@ -589,7 +607,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     },
     {
@@ -652,7 +670,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     },
     {
@@ -703,7 +721,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     },
     {
@@ -766,7 +784,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     },
     {
@@ -829,7 +847,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     },
     {
@@ -892,7 +910,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     },
     {
@@ -955,7 +973,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     },
     {
@@ -1018,7 +1036,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     },
     {
@@ -1081,7 +1099,7 @@
           }
         ]
       ],
-      "status": "draft",
+      "status": "approved",
       "note": ""
     }
   ]

@@ -260,6 +260,14 @@ export function parseDecisionKey(key: string): { kind: string; id: string } {
   return { kind, id: rest.join(':').replaceAll('~', '#') };
 }
 
+/**
+ * The decision key a saved decision file stands for. The saver percent-encodes the key and
+ * spells its "~" as "@" (`example%3Ahello@2.json` → `example:hello~2`).
+ */
+export function decisionKeyFromFileName(fileName: string): string {
+  return decodeURIComponent(fileName.replace(/\.json$/, '')).replaceAll('@', '~');
+}
+
 export function decisionsToRows(raw: RawContent, decisions: Record<string, Decision>): ReviewRow[] {
   const exported = new Map(exportReview(raw).map((r) => [`${r.kind}:${r.id}`, r]));
   return Object.entries(decisions).map(([key, d]) => {

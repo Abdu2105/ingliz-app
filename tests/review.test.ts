@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseCsv, toCsv, decodeCsvBytes } from '../scripts/content/csv';
-import { applyReview, decisionKey, decisionsToRows, exportReview, parseDecisionKey, REVIEW_COLUMNS, reviewToTable, tableToReview, type ReviewRow } from '../scripts/content/review';
+import { applyReview, decisionKey, decisionKeyFromFileName, decisionsToRows, exportReview, parseDecisionKey, REVIEW_COLUMNS, reviewToTable, tableToReview, type ReviewRow } from '../scripts/content/review';
 import { validRaw, type Loose } from './fixtures/content';
 
 /** Content with two draft words (one with a second example) and a draft grammar topic. */
@@ -246,5 +246,7 @@ describe('decision keys', () => {
     expect(decisionKey({ kind: 'word', id: 'thank-you' })).toBe('word:thank-you');
     expect(parseDecisionKey('example:hello~2')).toEqual({ kind: 'example', id: 'hello#2' });
     expect(parseDecisionKey('sound:voiced-end')).toEqual({ kind: 'sound', id: 'voiced-end' });
+    expect(decisionKeyFromFileName('example%3Ahello@2.json')).toBe('example:hello~2');
+    expect(decisionKeyFromFileName('word:t-shirt.json')).toBe('word:t-shirt');
   });
 });
