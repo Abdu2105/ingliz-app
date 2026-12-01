@@ -6,9 +6,9 @@ App name on the home screen: **Inglizcha**. Icon: simple SVG, "Aa" on a coloured
 
 Four bottom tabs:
 
-1. **Bosh**: header with streak 🔥, XP and the daily-goal ring; below it the lesson path (units in order, each lesson shown as locked, open or done; units waiting for content approval read "Tayyorlanmoqda"); a large **Boshlash** button.
-2. **Lug'at**: words the learner has met, with search, a play button, a status per word (yangi / o'rganilmoqda / yodlangan) and a qiyin filter.
-3. **Grammatika**: explanation cards for the grammar topics covered so far, re-readable at any time.
+1. **Bosh**: header with streak 🔥, XP and the daily-goal ring; below it the lesson path (units in order, each lesson shown as locked, open or done; units waiting for content approval read "Tayyorlanmoqda"). Only the unit the learner is working on is unfolded; every other unit folds to its title row with a ✓, lock or "Tayyorlanmoqda" badge and opens on tap. A large **Boshlash** button.
+2. **Lug'at**: words the learner has met, with search, a play button, a status per word (yangi / o'rganilmoqda / yodlangan) and a qiyin filter; below, how many course words are still ahead.
+3. **Grammatika**: explanation cards for the grammar topics covered so far, re-readable at any time; below, the topics still ahead, locked, each with the unit that opens it.
 4. **Profil**:
    - statistics;
    - **Natijamni ulashish**;

@@ -155,7 +155,7 @@ export function renderProfile(shell: Shell, el: HTMLElement): void {
       h('button', { class: 'list-btn', on: { click: () => shell.showPage(uz.settings.title, (c) => renderSettings(app, c)) } }, uz.profile.settings, h('span', { text: '›' })),
       h('button', { class: 'list-btn', on: { click: () => shell.showPage(uz.credits.title, (c) => renderCredits(app, c)) } }, uz.profile.credits, h('span', { text: '›' })),
     ),
-    h('button', { class: 'btn block', text: uz.update.check, on: { click: (e) => void checkUpdate(e.currentTarget as HTMLButtonElement) } }),
+    h('section', { class: 'section' }, h('button', { class: 'btn block', text: uz.update.check, on: { click: (e) => void checkUpdate(e.currentTarget as HTMLButtonElement) } })),
     version,
   );
 }

@@ -16,6 +16,8 @@ export function renderWords(app: App, el: HTMLElement): void {
     .sort((a, b) => a.word.en.localeCompare(b.word.en));
   const list = h('div');
   const count = h('p', { class: 'muted small' });
+  const left = app.course.words.size - words.length;
+  const ahead = left > 0 ? h('p', { class: 'muted small', text: uz.words.ahead(left, words.length) }) : null;
 
   const draw = () => {
     const q = query.trim().toLowerCase();
@@ -67,6 +69,7 @@ export function renderWords(app: App, el: HTMLElement): void {
     h('h1', { text: uz.words.title }),
     h('div', { class: 'stack' }, search, h('label', { class: 'switch-row', for: 'only-hard' }, h('span', { text: uz.words.onlyHard }), hard), count),
     list,
+    ...(ahead ? [ahead] : []),
   );
   draw();
 }

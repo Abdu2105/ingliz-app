@@ -1,10 +1,13 @@
 /** Bosh: streak, XP, the daily-goal ring, the lesson path and the Boshlash button. */
-import { lessonState, testState, unitState } from '../engine/path';
+import { lessonState, nextStep, testState, unitState } from '../engine/path';
 import { buildSession } from '../engine/session';
 import { backupReminderDue, daysSince } from '../storage/backup';
 import { uz } from '../i18n/uz';
 import { h, ICONS, svgIcon } from './dom';
 import type { Shell } from './shell';
+
+/** Units the learner opened by hand this session; they stay open when the path re-renders. */
+const expanded = new Set<string>();
 
 function ring(fraction: number, label: string): HTMLElement {
   const r = 27;
@@ -64,18 +67,32 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
     );
   }
 
+  // Only the unit the learner is working on is open; the others fold to their title (tap to open).
+  const next = nextStep(app.course, progress, opts);
+  const currentUnit = next ? (next.kind === 'test' ? next.unitId : app.course.lessons.get(next.lessonId)?.unitId) : undefined;
   for (const unit of app.course.units) {
     const state = unitState(app.course, progress, unit.id, opts);
     const section = h(
-      'section',
-      { class: `unit ${state === 'preparing' ? 'preparing' : ''}` },
+      'details',
+      { class: `unit ${state}`, open: unit.id === currentUnit || expanded.has(unit.id) },
       h(
-        'div',
+        'summary',
         { class: 'unit-head' },
         h('h2', { text: uz.home.unitTitle(unit.order, unit.title) }),
-        state === 'preparing' ? h('span', { class: 'badge warn', text: uz.home.preparing }) : state === 'done' ? h('span', { class: 'badge ok', text: '✓' }) : null,
+        state === 'preparing'
+          ? h('span', { class: 'badge warn', text: uz.home.preparing })
+          : state === 'done'
+            ? h('span', { class: 'badge ok', text: '✓' })
+            : state === 'locked'
+              ? h('span', { class: 'unit-lock', 'aria-label': uz.home.locked }, svgIcon(ICONS.lock))
+              : null,
+        h('span', { class: 'chevron', 'aria-hidden': 'true' }),
       ),
     );
+    section.addEventListener('toggle', () => {
+      if (section.open && unit.id !== currentUnit) expanded.add(unit.id);
+      else expanded.delete(unit.id);
+    });
     for (const lesson of unit.lessons) {
       const ls = lessonState(app.course, progress, lesson.id, opts);
       section.append(

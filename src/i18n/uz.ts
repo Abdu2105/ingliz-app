@@ -126,11 +126,14 @@ export const uz = {
     empty: 'Hali soʻz yoʻq. Birinchi darsni boshlang.',
     noResults: 'Hech narsa topilmadi.',
     count: (n: number) => `${n} ta soʻz`,
+    ahead: (n: number, met: number) => `Kursda ${met > 0 ? 'yana ' : ''}${n} ta soʻz bor. Ular darslarda ochiladi.`,
   },
 
   grammarTab: {
     title: 'Grammatika',
     empty: 'Grammatika mavzulari darslarda ochiladi.',
+    ahead: 'Keyingi mavzular',
+    opensIn: (unit: number) => `${unit}-boʻlimda ochiladi`,
   },
 
   profile: {
