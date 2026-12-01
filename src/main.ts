@@ -11,7 +11,7 @@ import { toast } from './ui/feedback';
 import { captureInstallPrompt, renderOnboarding } from './ui/onboarding';
 import { Shell } from './ui/shell';
 import { applyTheme } from './ui/theme';
-import { appUpdates, setUpdateApplier } from './app/update';
+import { appUpdates, setUpdateApplier, setUpdateRegistration } from './app/update';
 
 captureInstallPrompt();
 
@@ -55,6 +55,9 @@ const updateSW = registerSW({
   },
   onOfflineReady() {
     toast(uz.update.offlineReady);
+  },
+  onRegisteredSW(_url, registration) {
+    setUpdateRegistration(registration);
   },
 });
 setUpdateApplier(() => void updateSW(true));

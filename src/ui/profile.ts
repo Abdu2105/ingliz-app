@@ -7,6 +7,7 @@ import { h } from './dom';
 import { confirmDialog, toast } from './feedback';
 import { renderSettings } from './settings';
 import { renderCredits } from './credits';
+import { checkAppUpdate } from '../app/update';
 import type { Shell } from './shell';
 
 
@@ -154,6 +155,16 @@ export function renderProfile(shell: Shell, el: HTMLElement): void {
       h('button', { class: 'list-btn', on: { click: () => shell.showPage(uz.settings.title, (c) => renderSettings(app, c)) } }, uz.profile.settings, h('span', { text: '›' })),
       h('button', { class: 'list-btn', on: { click: () => shell.showPage(uz.credits.title, (c) => renderCredits(app, c)) } }, uz.profile.credits, h('span', { text: '›' })),
     ),
+    h('button', { class: 'btn block', text: uz.update.check, on: { click: (e) => void checkUpdate(e.currentTarget as HTMLButtonElement) } }),
     version,
   );
+}
+
+async function checkUpdate(button: HTMLButtonElement): Promise<void> {
+  button.disabled = true;
+  button.textContent = uz.update.checking;
+  const result = await checkAppUpdate();
+  button.disabled = false;
+  button.textContent = uz.update.check;
+  toast(uz.update[result]);
 }

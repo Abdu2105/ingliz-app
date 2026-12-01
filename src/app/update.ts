@@ -41,3 +41,43 @@ export function createUpdateGate(apply: () => void, startBusy = false): UpdateGa
     },
   };
 }
+
+/** The parts of a ServiceWorkerRegistration a manual check needs. */
+export interface UpdateRegistration {
+  readonly installing: unknown;
+  readonly waiting: unknown;
+  update(): Promise<unknown>;
+}
+
+export type UpdateCheck = 'updating' | 'latest' | 'offline';
+
+let registration: UpdateRegistration | undefined;
+
+/** Set when the service worker is registered. */
+export function setUpdateRegistration(r: UpdateRegistration | undefined): void {
+  registration = r;
+}
+
+/**
+ * Asks the server for a newer version. A version already waiting is applied through the gate; a
+ * newly found one installs in the background and reaches the gate through `updateReady`.
+ */
+export async function checkForUpdate(reg: UpdateRegistration | undefined, online: boolean, gate: UpdateGate): Promise<UpdateCheck> {
+  if (!online) return 'offline';
+  if (!reg) return 'latest';
+  if (reg.waiting) {
+    gate.updateReady();
+    return 'updating';
+  }
+  try {
+    await reg.update();
+  } catch {
+    return 'offline';
+  }
+  return reg.installing || reg.waiting ? 'updating' : 'latest';
+}
+
+/** The Profil button's check, with the app's registration and gate. */
+export function checkAppUpdate(): Promise<UpdateCheck> {
+  return checkForUpdate(registration, navigator.onLine, appUpdates);
+}

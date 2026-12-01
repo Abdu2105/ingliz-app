@@ -267,6 +267,11 @@ export const uz = {
     ready: 'Yangi versiya tayyor',
     reload: 'Yangilash',
     offlineReady: 'Ilova endi internetsiz ham ishlaydi',
+    check: 'Yangilanishni tekshirish',
+    checking: 'Tekshirilmoqda…',
+    latest: 'Sizda eng yangi versiya',
+    updating: 'Yangi versiya yuklanmoqda. Ilova oʻzi qayta ochiladi',
+    offline: 'Internet yoʻq. Keyinroq urinib koʻring',
   },
 } as const;
 
