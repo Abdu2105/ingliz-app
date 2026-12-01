@@ -7,7 +7,7 @@ The learner starts from zero, studies 10–15 minutes a day, and needs the app t
 - **Unit 0 — Alifbo va tovushlar** (`data/sounds.json`): the 26 letters (name, typical sound, example word), then about 12 sounds that are hard for Uzbek speakers: /θ/ /ð/, /w/ vs /v/, /æ/ vs /e/, /ɪ/ vs /iː/, /ʊ/ vs /uː/, /ʌ/, /ɜː/, /ə/, /ŋ/, /h/ (softer than Uzbek *x*), final voiced vs voiceless consonants (*bed/bet*), silent letters (*know, write*). Minimal pairs (*ship/sheep*) are the main drill.
 - **Units 1…N** (25–30 themed units, ordered by everyday usefulness: greetings, numbers, family, colours, food, time, home, city…). Each unit has 3–5 **lessons**; a lesson introduces 4–6 new words and takes 5–8 minutes.
 - **Grammar** (15–20 A1 topics) is attached to units: a unit links 0–2 grammar topics, taught where their vocabulary appears (e.g. *have/has* and *my/your* in the family unit).
-- Each unit ends with a **unit test**: a mixed check over the unit's words and grammar. Passing (≥ 80%) completes the unit; retries are unlimited.
+- Each unit ends with a **unit test**: a mixed check over the unit's words and grammar. It asks one question per item, at most 20: when the unit teaches more, words, grammar sentences, letters and sounds keep their share and the items are drawn at random. Passing (≥ 80%) completes the unit; retries are unlimited.
 - **Unlocking is linear**: a lesson opens when the previous one is done, a unit when the previous unit test is passed. No placement test. A hidden "Hammasini ochish" switch (tap the version number in Profil 5 times) unlocks everything for content review. It still never shows unapproved content: a "Tayyorlanmoqda" unit stays closed.
 - The structure must accept A2+ units later without schema changes (`cefr` field on units and words).
 
@@ -39,7 +39,7 @@ The home screen's single **Boshlash** button builds a session:
 
 The learner may keep going after the daily goal.
 
-- **Daily goal**: 5/10/15 minutes (default 10), measured as *active time* in lessons and reviews. The timer pauses when the page is hidden or after 60 s without input.
+- **Daily goal**: 5/10/15 minutes (default 10), measured as *active time* in lessons, reviews, unit tests and free practice (all of it is study). The timer pauses when the page is hidden or after 60 s without input.
 - **The day** starts at 04:00 local time, so late-evening study counts for that evening.
 
 ## Lesson composition
@@ -54,7 +54,7 @@ Leaving mid-lesson discards the lesson (with a confirmation); reviews already an
 - **Short lessons are padded**: when a lesson's own items give fewer than 12 exercises (e.g. a grammar lesson), recognition drills on words already met in the same unit fill the gap. The match round is padded the same way.
 - Exercises are ordered so the same item never appears twice in a row.
 - **Wrong answers are re-queued once**: in a lesson, just before the match round; in reviews and practice, at the end. Unit tests never re-queue.
-- Unit 0 lessons: letter lessons drill letter name, listening and first letter of an example word; sound lessons drill each minimal pair from both sides.
+- Unit 0 lessons: letter lessons drill letter name, listening and first letter of an example word; sound lessons teach two sounds each and drill every minimal pair from both sides (a lesson with few pairs hears some again to reach 12 exercises).
 
 ## Exercise types
 

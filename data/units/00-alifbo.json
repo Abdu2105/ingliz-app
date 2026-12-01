@@ -72,33 +72,45 @@
       "title": "Qiyin tovushlar",
       "sounds": [
         "th",
-        "w-v",
-        "i-ii"
+        "w-v"
+      ]
+    },
+    {
+      "id": "u00l12",
+      "title": "Qiyin tovushlar 2",
+      "sounds": [
+        "i-ii",
+        "dh"
       ]
     },
     {
       "id": "u00l9",
-      "title": "Qiyin tovushlar 2",
+      "title": "Qiyin tovushlar 3",
       "sounds": [
-        "dh",
         "ae-e",
         "u-uu"
       ]
     },
     {
       "id": "u00l10",
-      "title": "Qiyin tovushlar 3",
+      "title": "Qiyin tovushlar 4",
       "sounds": [
         "uh",
-        "er",
-        "ng"
+        "er"
+      ]
+    },
+    {
+      "id": "u00l13",
+      "title": "Qiyin tovushlar 5",
+      "sounds": [
+        "ng",
+        "h"
       ]
     },
     {
       "id": "u00l11",
-      "title": "Qiyin tovushlar 4",
+      "title": "Qiyin tovushlar 6",
       "sounds": [
-        "h",
         "voiced-end",
         "o-ou"
       ]

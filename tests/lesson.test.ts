@@ -4,6 +4,7 @@ import {
   composeLesson,
   composeReview,
   composeUnitTest,
+  shareOut,
   pickDistractorWords,
   testPassed,
   UNIT_TEST_PASS,
@@ -225,6 +226,13 @@ describe('unit test', () => {
     for (const k of ['w:hello', 'w:goodbye', 'w:yes', 'w:no', 'w:name', 'x:u01l1b1', 'x:to-be-1-e1']) {
       expect(items.has(k as ItemKey)).toBe(true);
     }
+  });
+
+  it('shares the question slots by kind, at least one each', () => {
+    expect(shareOut(20, [26, 12])).toEqual([14, 6]);
+    expect(shareOut(20, [16, 3])).toEqual([16, 3]);
+    expect(shareOut(20, [20, 6])).toEqual([15, 5]);
+    expect(shareOut(20, [40, 1])).toEqual([19, 1]);
   });
 
   it('passing needs at least 80%', () => {

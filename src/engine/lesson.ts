@@ -63,6 +63,7 @@ export const MATCH_PAIRS = 5;
 export const OPTIONS = 4;
 export const BUILD_DISTRACTORS = 2;
 export const UNIT_TEST_PASS = 0.8;
+export const UNIT_TEST_MAX = 20;
 
 export function exerciseType(e: Exercise): ExerciseType {
   return e.type;
@@ -332,7 +333,10 @@ function soundLessonExercises(lesson: CourseLesson, ctx: ComposeContext): Exerci
     }
   }
   const extra = shuffle(second, ctx.rng).slice(0, Math.max(0, LESSON_EXERCISES.target - first.length));
-  return chain([first, extra], ctx);
+  // Few pairs: hear some of them once more, either side, to reach the minimum lesson length.
+  const short = Math.max(0, LESSON_EXERCISES.min - first.length - extra.length);
+  const again = shuffle([...first, ...second], ctx.rng).slice(0, short);
+  return chain([first, extra, again], ctx);
 }
 
 function withLesson(ctx: ComposeContext, lesson: CourseLesson): ComposeContext {
@@ -420,26 +424,54 @@ export function composeReview(keys: ItemKey[], cards: ReadonlyMap<ItemKey, CardR
 // ---------------------------------------------------------------------------
 // Unit test
 
+/**
+ * A unit test: one question per item the unit teaches, at most UNIT_TEST_MAX of them. When a unit
+ * teaches more, each kind (words, hand-written exercises, letters, sounds) keeps its share and
+ * the items within a kind are drawn at random.
+ */
 export function composeUnitTest(unitId: string, ctx: ComposeContext): Exercise[] {
   const unit = ctx.course.units.find((u) => u.id === unitId);
   if (!unit) throw new Error(`unknown unit ${unitId}`);
-  const out: Exercise[] = [];
+  const { course } = ctx;
   const types: WordExerciseType[] = ctx.audio
     ? ['choiceEnUz', 'listen', 'choiceUzEn', 'typeUzEn']
     : ['choiceEnUz', 'choiceUzEn', 'typeUzEn'];
   const words = shuffle([...new Set(unit.lessons.flatMap((l) => l.words))], ctx.rng);
-  words.forEach((id, i) => out.push(wordExercise(types[i % types.length]!, ctx.course.words.get(id)!, ctx)));
-  for (const l of unit.lessons) for (const e of l.exercises) out.push(buildExercise(e, ctx));
-  for (const l of unit.lessons) {
-    l.letters.forEach((id, i) => out.push(letterExercise(i % 2 === 0 ? 'letterName' : 'firstLetter', ctx.course.letters.get(id)!, ctx)));
-    for (const id of l.sounds) {
-      const s = ctx.course.sounds.get(id)!;
-      shuffle(s.pairs, ctx.rng)
-        .slice(0, 2)
-        .forEach((pair) => out.push(pairExercise(s, pair, ctx.rng() < 0.5 ? 0 : 1, ctx)));
+  const kinds: Exercise[][] = [
+    words.map((id, i) => wordExercise(types[i % types.length]!, course.words.get(id)!, ctx)),
+    shuffle(unit.lessons.flatMap((l) => l.exercises.map((e) => buildExercise(e, ctx))), ctx.rng),
+    shuffle(unit.lessons.flatMap((l) => l.letters), ctx.rng).map((id, i) =>
+      letterExercise(i % 2 === 0 ? 'letterName' : 'firstLetter', course.letters.get(id)!, ctx),
+    ),
+    shuffle(unit.lessons.flatMap((l) => l.sounds), ctx.rng).map((id) => {
+      const s = course.sounds.get(id)!;
+      const pair = s.pairs[Math.floor(ctx.rng() * s.pairs.length)]!;
+      return pairExercise(s, pair, ctx.rng() < 0.5 ? 0 : 1, ctx);
+    }),
+  ].filter((list) => list.length > 0);
+  const counts = shareOut(UNIT_TEST_MAX, kinds.map((list) => list.length));
+  return spread(kinds.flatMap((list, i) => list.slice(0, counts[i])), ctx);
+}
+
+/**
+ * Splits `total` slots among groups in proportion to their sizes (largest remainder), each group
+ * getting at least one slot and never more than its size.
+ */
+export function shareOut(total: number, sizes: number[]): number[] {
+  const sum = sizes.reduce((a, b) => a + b, 0);
+  if (sum <= total) return [...sizes];
+  const exact = sizes.map((n) => (n / sum) * total);
+  const counts = exact.map((x, i) => Math.min(sizes[i]!, Math.max(1, Math.floor(x))));
+  const byRemainder = exact.map((x, i) => ({ i, r: x - Math.floor(x) })).sort((a, b) => b.r - a.r);
+  let left = total - counts.reduce((a, b) => a + b, 0);
+  for (const { i } of byRemainder) {
+    if (left <= 0) break;
+    if (counts[i]! < sizes[i]!) {
+      counts[i]!++;
+      left--;
     }
   }
-  return spread(out, ctx);
+  return counts;
 }
 
 export function testPassed(correct: number, total: number): boolean {
