@@ -1,5 +1,6 @@
 /** Backup files: export, validation and import summary. See docs/PRODUCT.md "Backup". */
 import { z } from 'zod';
+import { isKind } from '../engine/items';
 import { AppDataSchema, type AppData, type Meta } from './schema';
 
 export const BACKUP_FORMAT = 1;
@@ -79,7 +80,7 @@ export function parseBackup(text: string): ParseResult {
     summary: {
       name: data.settings.name,
       exportedAt: Date.parse(env.data.exportedAt),
-      words: data.cards.filter((c) => c.key.startsWith('w:')).length,
+      words: data.cards.filter((c) => isKind(c.key, 'word')).length,
       items: data.cards.length,
       lessons: data.lessons.length,
       xp: data.meta.xp,

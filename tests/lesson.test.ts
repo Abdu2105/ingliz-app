@@ -97,11 +97,19 @@ describe('lesson composition (word lesson)', () => {
   });
 
   it('the match round has up to 5 EN↔UZ pairs', () => {
-    const steps = composeLesson('u01l1', ctx(validRaw(), ['w:one']));
+    const steps = composeLesson('u01l1', ctx(validRaw(), ['w:name']));
     const m = steps[steps.length - 1]!;
     if (m.kind !== 'match') throw new Error();
     expect(m.pairs.length).toBe(5);
     expect(m.pairs).toContainEqual({ en: 'hello', uz: 'salom' });
+    expect(m.pairs).toContainEqual({ en: 'name', uz: 'ism' });
+  });
+
+  it('the match round is padded only with words met in the same unit', () => {
+    const steps = composeLesson('u01l1', ctx(validRaw(), ['w:one']));
+    const m = steps[steps.length - 1]!;
+    if (m.kind !== 'match') throw new Error();
+    expect(m.pairs.some((p) => p.en === 'one')).toBe(false);
   });
 
   it('a grammar lesson opens with its explanation card and drills the grammar exercises', () => {

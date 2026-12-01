@@ -51,7 +51,7 @@ export function goalReached(activeMs: number, goalMinutes: number): boolean {
 }
 
 /**
- * Measures active time in lessons and reviews. Time counts only while the page is visible
+ * Measures active time in lessons, reviews, unit tests and practice. Time counts only while the page is visible
  * and at most IDLE_MS after the latest input.
  */
 export class ActiveTimer {

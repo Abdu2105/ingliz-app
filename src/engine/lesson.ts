@@ -253,7 +253,8 @@ function chain(phases: Exercise[][], ctx: ComposeContext): Exercise[] {
 // ---------------------------------------------------------------------------
 // Lessons
 
-function matchPairs(primary: MatchPair[], ctx: ComposeContext): MatchPair[] {
+/** Up to MATCH_PAIRS pairs: the lesson's own first, then words already met in the same unit. */
+function matchPairs(primary: MatchPair[], lesson: CourseLesson, ctx: ComposeContext): MatchPair[] {
   const out: MatchPair[] = [];
   const en = new Set<string>();
   const uz = new Set<string>();
@@ -265,11 +266,21 @@ function matchPairs(primary: MatchPair[], ctx: ComposeContext): MatchPair[] {
   };
   primary.forEach(add);
   const padding = shuffle(
-    [...ctx.course.words.values()].filter((w) => ctx.introduced.has(itemKey('word', w.id))),
+    unitWordsMet(lesson, ctx).map((id) => ctx.course.words.get(id)!),
     ctx.rng,
   );
   for (const w of padding) add({ en: w.en, uz: w.uz[0]! });
   return out.length >= 2 ? out : [];
+}
+
+/** Words from the lesson's unit, outside the lesson itself, that the learner has already met. */
+function unitWordsMet(lesson: CourseLesson, ctx: ComposeContext): string[] {
+  const unit = ctx.course.units.find((u) => u.id === lesson.unitId)!;
+  const inLesson = new Set(lesson.words);
+  const met = unit.lessons
+    .flatMap((l) => l.words)
+    .filter((w) => !inLesson.has(w) && ctx.introduced.has(itemKey('word', w)));
+  return [...new Set(met)];
 }
 
 function wordLessonExercises(lesson: CourseLesson, ctx: ComposeContext): Exercise[] {
@@ -296,13 +307,8 @@ function wordLessonExercises(lesson: CourseLesson, ctx: ComposeContext): Exercis
   // Pad short (e.g. grammar) lessons with recognition drills on words met earlier in the unit.
   const padding: Exercise[] = [];
   if (base + fill.length < LESSON_EXERCISES.min) {
-    const unit = course.units.find((u) => u.id === lesson.unitId)!;
-    const inLesson = new Set(lesson.words);
-    const known = unit.lessons
-      .flatMap((l) => l.words)
-      .filter((w) => !inLesson.has(w) && ctx.introduced.has(itemKey('word', w)));
     const types: WordExerciseType[] = ctx.audio ? ['choiceEnUz', 'listen', 'choiceUzEn'] : ['choiceEnUz', 'choiceUzEn'];
-    const pool = shuffle([...new Set(known)], ctx.rng);
+    const pool = shuffle(unitWordsMet(lesson, ctx), ctx.rng);
     for (let round = 0; round < 2 && base + fill.length + padding.length < LESSON_EXERCISES.min; round++) {
       for (const id of pool) {
         if (base + fill.length + padding.length >= LESSON_EXERCISES.min) break;
@@ -377,7 +383,7 @@ export function composeLesson(lessonId: string, baseCtx: ComposeContext): Step[]
     }
   }
   for (const e of exercises) steps.push({ kind: 'exercise', exercise: e });
-  const match = matchPairs(pairs, ctx);
+  const match = matchPairs(pairs, lesson, ctx);
   if (match.length) steps.push({ kind: 'match', pairs: shuffle(match, ctx.rng) });
   return steps;
 }

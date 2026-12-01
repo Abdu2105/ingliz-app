@@ -12,6 +12,10 @@ export function itemKey(kind: ItemKind, id: string): ItemKey {
   return `${PREFIX[kind]}:${id}`;
 }
 
+export function isKind(key: string, kind: ItemKind): boolean {
+  return key.startsWith(`${PREFIX[kind]}:`);
+}
+
 export function parseItemKey(key: string): { kind: ItemKind; id: string } {
   const i = key.indexOf(':');
   const kind = KIND[key.slice(0, i)];

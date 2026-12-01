@@ -49,7 +49,7 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
       'header',
       { class: 'home-header' },
       h('div', { class: 'stat-chip', title: uz.home.streakLabel, 'aria-label': `${uz.home.streakLabel}: ${streak}` }, '🔥', uz.home.streak(streak)),
-      h('div', { class: 'stat-chip', title: 'XP' }, h('span', { style: { color: 'var(--gold)', display: 'inline-flex' } }, svgIcon(ICONS.star)), uz.home.xp(app.meta.xp)),
+      h('div', { class: 'stat-chip', title: uz.home.xpLabel }, h('span', { style: { color: 'var(--gold)', display: 'inline-flex' } }, svgIcon(ICONS.star)), uz.home.xp(app.meta.xp)),
       h('div', { class: 'spacer' }),
       ring(today.activeMs / (goal * 60_000), uz.home.goal(minutes, goal)),
     ),

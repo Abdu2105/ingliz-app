@@ -5,7 +5,7 @@ import { StaticExplainer } from '../ai/static';
 import { now as clockNow } from '../clock';
 import { computeStreak, dayKey, type StreakResult } from '../engine/daily';
 import type { ItemKey } from '../engine/items';
-import { parseItemKey } from '../engine/items';
+import { isKind, parseItemKey } from '../engine/items';
 import type { PathOptions } from '../engine/path';
 import type { LessonRecord, Progress, UnitRecord } from '../engine/progress';
 import {
@@ -108,7 +108,7 @@ export class App {
   /** Words met (with a card) whose content is still approved. */
   wordsMet(): { id: string; card: CardRecord }[] {
     return [...this.cards.values()]
-      .filter((c) => c.key.startsWith('w:'))
+      .filter((c) => isKind(c.key, 'word'))
       .map((c) => ({ id: parseItemKey(c.key).id, card: c }))
       .filter((w) => this.course.words.has(w.id));
   }

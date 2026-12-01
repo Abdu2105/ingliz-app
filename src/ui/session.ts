@@ -264,7 +264,7 @@ function resultsView(app: App, host: SessionHost, spec: SessionSpec, o: LessonOu
     h(
       'div',
       { class: 'stats-grid' },
-      h('div', { class: 'stat' }, h('div', { class: 'v', text: uz.results.xp(o.xp) }), h('div', { class: 'k', text: 'XP' })),
+      h('div', { class: 'stat' }, h('div', { class: 'v', text: uz.results.xp(o.xp) }), h('div', { class: 'k', text: uz.results.xpLabel })),
       h('div', { class: 'stat' }, h('div', { class: 'v', text: uz.common.percent(o.accuracy) }), h('div', { class: 'k', text: uz.results.accuracy })),
     ),
     o.goalJustMet ? h('div', { class: 'banner info', text: uz.results.goalMet }) : null,

@@ -44,6 +44,6 @@ export function renderCredits(app: App, el: HTMLElement): void {
         )
       : null,
     h('h2', { text: uz.credits.licence }),
-    h('p', { class: 'small muted', text: 'MIT · CC BY-SA 4.0' }),
+    h('p', { class: 'small muted', text: uz.credits.licenceShort }),
   ]);
 }
