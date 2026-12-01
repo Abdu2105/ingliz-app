@@ -4,8 +4,8 @@ The learner starts from zero, studies 10–15 minutes a day, and needs the app t
 
 ## Curriculum
 
-- **Unit 0 — Alifbo va tovushlar** (`data/sounds.json`): the 26 letters (name, typical sound, example word), then about 12 sounds that are hard for Uzbek speakers: /θ/ /ð/, /w/ vs /v/, /æ/ vs /e/, /ɪ/ vs /iː/, /ʊ/ vs /uː/, /ʌ/, /ɜː/, /ə/, /ŋ/, /h/ (softer than Uzbek *x*), final voiced vs voiceless consonants (*bed/bet*), silent letters (*know, write*). Minimal pairs (*ship/sheep*) are the main drill.
-- **Units 1…N** (25–30 themed units, ordered by everyday usefulness: greetings, numbers, family, colours, food, time, home, city…). Each unit has 3–5 **lessons**; a lesson introduces 4–6 new words and takes 5–8 minutes.
+- **Unit 0 — Alifbo va tovushlar** (`data/sounds.json`): the 26 letters (name, typical sound, example word), then 12 sounds that are hard for Uzbek speakers: /θ/, /ð/, /w/ vs /v/, /ɪ/ vs /iː/, /æ/ vs /e/, /ʊ/ vs /uː/, /ʌ/ vs /ə/, /ɜːr/, /ŋ/, /h/ (softer than Uzbek *x*), final voiced vs voiceless consonants (*bed/bet*), /ɑː/ vs /oʊ/. Minimal pairs (*ship/sheep*) are the main drill. Silent letters (*know, write*) have no sound lesson of their own.
+- **Units 1…N** (25–30 themed units, ordered by everyday usefulness: greetings, numbers, family, colours, food, time, home, city…). Each unit has 3–5 **lessons** (2 for a small theme); a lesson introduces 4–6 new words (a few have 3) and takes 5–8 minutes. Short lessons are padded (see Lesson composition).
 - **Grammar** (15–20 A1 topics) is attached to units: a unit links 0–2 grammar topics, taught where their vocabulary appears (e.g. *have/has* and *my/your* in the family unit).
 - Each unit ends with a **unit test**: a mixed check over the unit's words and grammar. It asks one question per item, at most 20: when the unit teaches more, words, grammar sentences, letters and sounds keep their share and the items are drawn at random. Passing (≥ 80%) completes the unit; retries are unlimited.
 - **Unlocking is linear**: a lesson opens when the previous one is done, a unit when the previous unit test is passed. No placement test. A hidden "Hammasini ochish" switch (tap the version number in Profil 5 times) unlocks everything for content review. It still never shows unapproved content: a "Tayyorlanmoqda" unit stays closed.
@@ -45,7 +45,7 @@ The learner may keep going after the daily goal.
 ## Lesson composition
 
 1. Introduce each new word with a flashcard.
-2. Then 12–16 exercises, recognition before recall. Grammar lessons open with their explanation card.
+2. Then 12–16 exercises, recognition before recall. Grammar lessons open with their explanation card. A letter lesson on a device with no English voice has about 8: its listening drills are dropped and it is not padded.
 3. Finish with a match round.
 
 Leaving mid-lesson discards the lesson (with a confirmation); reviews already answered keep their ratings.
@@ -98,4 +98,4 @@ Then compare with every accepted answer (`acceptEn` for words, `accept` for sent
   - With no English voice, `listen` exercises are left out and replaced by choice exercises; the banner (collapsible inside lessons) offers a re-check.
   - A letter is spoken as its uppercase form (`"B"`), which engines read as the letter name rather than a word.
   - Voice choice prefers the exact accent, then any `en-*`; among equals, an on-device voice over a network one.
-- Recorded audio (Lingua Libre) may be added for unit 0 letters and sounds later (with per-file credits in `credits.json`, and the source listed only once files ship); today TTS covers everything.
+- Recorded audio (Lingua Libre) is not shipped. It may be added for unit 0 letters and sounds later (with per-file credits in `credits.json`, and the source listed only once files ship); today TTS covers everything.

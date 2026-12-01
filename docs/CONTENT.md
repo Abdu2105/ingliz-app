@@ -45,7 +45,6 @@ Conventions the validator enforces:
 - Exercise ids are global across units and grammar files. Use `<lessonId>b<n>` for a lesson's builds and `<grammarId>-e<n>` for a topic's exercises.
 - A lesson lists `words`, `letters` or `sounds` (unit 0), an optional `grammar` topic (which must also be in the unit's `grammar`), and `extra` hand-written exercises.
 - Letters and sounds in `sounds.json` carry a `status` like words do.
-- Phase 1 ships a `draft` unit 2 (`02-sonlar`, words *one, two, three*) as a placeholder, so the "Tayyorlanmoqda" state is visible. Replace it in phase 2.
 
 ## Status and gating
 
@@ -161,10 +160,10 @@ Approved by the owner on 2026-11-30 (checkpoint B). uzRead is derived from the *
 |---|---|---|
 | CEFR-J Wordlist v1.6 — https://www.cefr-j.org/download.html | A1 word selection | free with citation: "CEFR-J Wordlist Version 1.6, Tono Laboratory, TUFS" |
 | NGSL 1.2 — https://www.newgeneralservicelist.com | frequency, gap-filling | CC BY-SA 4.0 |
-| Tatoeba — https://tatoeba.org | example sentences (~577 Uzbek sentences linked to English; most Uzbek examples are drafted) | CC BY 2.0 FR; credit each sentence with a link `https://tatoeba.org/en/sentences/show/{id}`. Audio only where marked CC BY / CC BY-SA |
+| Tatoeba — https://tatoeba.org | example sentences (~577 Uzbek sentences linked to English; most Uzbek examples are drafted) | CC BY 2.0 FR; credit each sentence with a link `https://tatoeba.org/en/sentences/show/{id}`. `credits.json` lists Tatoeba once; the credits screen builds every sentence link from the example `source` ids in `words.json`, so the list cannot drift from the examples. Audio only where marked CC BY / CC BY-SA |
 | Wiktionary via kaikki.org | IPA; meaning hints (messy, mixed scripts; never copied as-is) | CC BY-SA |
 | CMUdict | IPA fallback (ARPAbet → IPA) | BSD-style |
-| Lingua Libre (Wikimedia Commons, `Category:Lingua_Libre_pronunciation-eng`) | unit 0 recordings | CC BY-SA; per-file attribution in `credits.json` |
+| Lingua Libre (Wikimedia Commons, `Category:Lingua_Libre_pronunciation-eng`) | unit 0 recordings (not shipped yet; TTS covers all audio) | CC BY-SA; per-file attribution in `credits.json`, and the source is listed there only once files ship |
 | Open Oregon "A Digital Workbook for Beginning ESOL" | grammar scope and ideas; rewritten in Uzbek | CC BY |
 
 Never use Oxford 3000/5000, Cambridge English Vocabulary Profile, SUBTLEX or Forvo: their licences do not allow reuse here.
