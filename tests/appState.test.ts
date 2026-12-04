@@ -7,7 +7,8 @@ import { SessionLog } from '../src/engine/results';
 import { lessonXp } from '../src/engine/xp';
 import { openAppDb } from '../src/storage/db';
 import { Repo } from '../src/storage/repo';
-import { defaultMeta, defaultSettings, type AppData } from '../src/storage/schema';
+import { AppDataSchema, defaultMeta, defaultSettings, type AppData } from '../src/storage/schema';
+import { knownCard } from '../src/engine/skip';
 import { validRaw } from './fixtures/content';
 
 let n = 0;
@@ -144,3 +145,104 @@ describe('App.finishTest', () => {
     expect(app.settings.uzRead).toBe(true);
   });
 });
+
+describe('App skipping ("Bilaman")', () => {
+  it('skips the open lesson: known cards, a record played 0 times, no XP or study time', async () => {
+    const { app, repo } = await makeApp();
+    expect(await app.skipLesson('u00l1')).toBe(true);
+    expect(app.lessons.get('u00l1')).toEqual({ id: 'u00l1', doneAt: T0, times: 0, bestAccuracy: 0 });
+    expect(app.cards.get('l:a')!.stability).toBe(21);
+    expect(app.cards.get('l:b')!.stability).toBe(21);
+    expect(app.meta.xp).toBe(0);
+    expect(app.today()).toEqual(emptyDayFor(app));
+    expect(app.meta.firstLessonAt).toBeUndefined();
+    expect(app.skipBudgetLeft()).toBe(2);
+
+    const saved = await repo.loadAll(T0);
+    expect(saved.lessons).toEqual([{ id: 'u00l1', doneAt: T0, times: 0, bestAccuracy: 0 }]);
+    expect(saved.cards.map((c) => c.key).sort()).toEqual(['l:a', 'l:b']);
+    expect(saved.days).toEqual([]);
+  });
+
+  it('refuses a lesson that is not the next open one', async () => {
+    const { app, repo } = await makeApp();
+    expect(await app.skipLesson('u00l2')).toBe(false);
+    expect(await app.skipLesson('u01l1')).toBe(false);
+    expect(app.lessons.size).toBe(0);
+    expect((await repo.loadAll(T0)).cards).toEqual([]);
+  });
+
+  it('allows three lessons a day', async () => {
+    const { app } = await makeApp(data({ settings: { ...defaultSettings(), onboarded: true, unlockAll: true } }));
+    expect(await app.skipLesson('u00l1')).toBe(true);
+    expect(await app.skipLesson('u00l2')).toBe(true);
+    expect(await app.skipLesson('u01l1')).toBe(true);
+    expect(app.skipBudgetLeft()).toBe(0);
+    expect(await app.skipLesson('u01l2')).toBe(false);
+    expect(app.lessons.has('u01l2')).toBe(false);
+  });
+
+  it('skips a locked unit with all its lessons, then nothing more that day', async () => {
+    const { app, repo } = await makeApp();
+    expect(await app.skipUnit('u01')).toBe(true);
+    expect(app.lessons.get('u01l1')!.times).toBe(0);
+    expect(app.lessons.get('u01l2')!.times).toBe(0);
+    expect(app.units.get('u01')).toEqual({ id: 'u01', passedAt: T0, bestScore: 0, attempts: 0 });
+    expect(app.wordsMet().map((w) => w.id).sort()).toEqual(['goodbye', 'hello', 'name', 'no', 'yes']);
+    expect(app.skipBudgetLeft()).toBe(0);
+    expect(await app.skipUnit('u02')).toBe(false);
+    expect(await app.skipLesson('u00l1')).toBe(false);
+    expect((await repo.loadAll(T0)).units.map((u) => u.id)).toEqual(['u01']);
+  });
+
+  it('refuses a unit after a lesson was skipped today, and allows it the next day', async () => {
+    const { app } = await makeApp();
+    await app.skipLesson('u00l1');
+    expect(await app.skipUnit('u01')).toBe(false);
+    vi.setSystemTime(T0 + DAY);
+    expect(await app.skipUnit('u01')).toBe(true);
+  });
+
+  it('refuses a unit already passed', async () => {
+    const { app } = await makeApp(data({ units: [{ id: 'u00', passedAt: T0 - DAY, bestScore: 1, attempts: 1 }] }));
+    expect(await app.skipUnit('u00')).toBe(false);
+    expect(app.skipBudgetLeft()).toBe(3);
+  });
+
+  it('counts a unit skipped after a failed test', async () => {
+    const { app } = await makeApp(data({ units: [{ id: 'u00', bestScore: 0.5, attempts: 1 }] }));
+    expect(await app.skipUnit('u00')).toBe(true);
+    expect(app.units.get('u00')).toEqual({ id: 'u00', passedAt: T0, bestScore: 0.5, attempts: 1 });
+    expect(app.skipBudgetLeft()).toBe(0);
+  });
+
+  it('leaves existing cards as they are', async () => {
+    const own = { ...knownCard('w:hello', T0 - 5 * DAY, 0), stability: 3, lapses: 2 };
+    const { app } = await makeApp(data({ cards: [own] }));
+    await app.skipUnit('u01');
+    expect(app.cards.get('w:hello')).toEqual(own);
+  });
+
+  it('never switches uzRead off, even for the last A1 unit', async () => {
+    const { app } = await makeApp();
+    expect(await app.skipUnit('u02')).toBe(true);
+    expect(app.settings.uzRead).toBe(true);
+    expect(app.meta.uzReadAutoOffDone).toBe(false);
+  });
+
+  it('previews what a skip marks', async () => {
+    const { app } = await makeApp();
+    expect(app.skipPreview(['u01l1', 'u01l2'])).toEqual({ words: 5, letters: 0, sounds: 0 });
+    expect(app.skipPreview(['u00l1'])).toEqual({ words: 0, letters: 2, sounds: 0 });
+  });
+
+  it('exports skip records that a backup import accepts', async () => {
+    const { app } = await makeApp();
+    await app.skipUnit('u01');
+    expect(() => AppDataSchema.parse(app.exportData())).not.toThrow();
+  });
+});
+
+function emptyDayFor(app: App) {
+  return { day: app.todayKey(), activeMs: 0, goalMet: false, xp: 0, answers: 0, correct: 0 };
+}

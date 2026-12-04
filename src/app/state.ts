@@ -19,6 +19,7 @@ import {
   shouldAutoDisableUzRead,
   type SessionLog,
 } from '../engine/results';
+import { canSkipUnit, lessonToSkip, planSkip, SKIP_COST, skipBudgetLeft, skipCounts, skippedUnitRecord } from '../engine/skip';
 import { isQiyin, type CardRecord } from '../engine/srs';
 import { lessonXp } from '../engine/xp';
 import { shouldRequestPersist } from '../storage/backup';
@@ -234,6 +235,49 @@ export class App {
     }
     this.emit();
     return { xp, accuracy: log.accuracy, toWatch: log.toWatch(), goalJustMet, score, passed, uzReadTurnedOff };
+  }
+
+  // ------------------------------------------------- skipping ("Bilaman")
+
+  /** Lesson skips left today (a unit needs SKIP_COST.unit). */
+  skipBudgetLeft(): number {
+    return skipBudgetLeft(this.course, this.progress(), this.now());
+  }
+
+  /** What skipping these lessons would mark as learned. */
+  skipPreview(lessonIds: string[]): { words: number; letters: number; sounds: number } {
+    return skipCounts(planSkip(this.course, this.progress(), lessonIds, this.now()).cards);
+  }
+
+  /** Marks the unit's next open lesson as known. No XP, study time or streak. */
+  async skipLesson(lessonId: string): Promise<boolean> {
+    const lesson = this.course.lessons.get(lessonId);
+    if (!lesson || this.skipBudgetLeft() < SKIP_COST.lesson) return false;
+    if (lessonToSkip(this.course, this.progress(), lesson.unitId, this.pathOptions()) !== lessonId) return false;
+    await this.applySkip([lessonId]);
+    this.emit();
+    return true;
+  }
+
+  /** Marks a whole unit as known: every unfinished lesson, and the unit test as passed. */
+  async skipUnit(unitId: string): Promise<boolean> {
+    const unit = this.course.units.find((u) => u.id === unitId);
+    if (!unit || this.skipBudgetLeft() < SKIP_COST.unit || !canSkipUnit(this.course, this.progress(), unitId)) return false;
+    await this.applySkip(unit.lessons.map((l) => l.id));
+    const rec = skippedUnitRecord(this.units.get(unitId), unitId, this.now());
+    this.units.set(unitId, rec);
+    await this.repo.putUnit(rec);
+    this.emit();
+    return true;
+  }
+
+  private async applySkip(lessonIds: string[]): Promise<void> {
+    const { cards, lessons } = planSkip(this.course, this.progress(), lessonIds, this.now());
+    await this.putCards(cards);
+    for (const rec of lessons) {
+      this.lessons.set(rec.id, rec);
+      await this.repo.putLesson(rec);
+    }
   }
 
   private async maybeRequestPersist(): Promise<void> {
