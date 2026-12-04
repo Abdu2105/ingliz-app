@@ -221,7 +221,9 @@ export class App {
     const t = this.now();
     const score = log.answers.length ? log.correct / log.answers.length : 0;
     const passed = score >= UNIT_TEST_PASS;
-    const wasPassed = this.units.get(unitId)?.passedAt !== undefined;
+    // A skipped unit ("Bilaman") has passedAt but no passing score: it was never really passed.
+    const prev = this.units.get(unitId);
+    const wasPassed = prev?.passedAt !== undefined && prev.bestScore >= UNIT_TEST_PASS;
     const rec = nextUnitRecord(this.units.get(unitId), unitId, score, t);
     this.units.set(unitId, rec);
     await this.repo.putUnit(rec);

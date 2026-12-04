@@ -230,6 +230,14 @@ describe('App skipping ("Bilaman")', () => {
     expect(app.meta.uzReadAutoOffDone).toBe(false);
   });
 
+  it('switches uzRead off when the last A1 unit is really passed after a skip', async () => {
+    const { app } = await makeApp();
+    await app.skipUnit('u02');
+    const out = await app.finishTest('u02', log(['w:one', 'w:one', 'w:one', 'w:one', 'w:one']));
+    expect(out.uzReadTurnedOff).toBe(true);
+    expect(app.settings.uzRead).toBe(false);
+  });
+
   it('previews what a skip marks', async () => {
     const { app } = await makeApp();
     expect(app.skipPreview(['u01l1', 'u01l2'])).toEqual({ words: 5, letters: 0, sounds: 0 });

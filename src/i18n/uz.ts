@@ -66,6 +66,7 @@ export const uz = {
     skipLeft: (left: number) => `Bugun yana ${left} ta dars`,
     skipUnit: 'Boʻlimni bilaman',
     skipLimit: 'Bugun oʻtkazib yuborish chegarasi tugadi. Ertaga yana mumkin.',
+    skipUnitTomorrow: 'Bugun dars oʻtkazib yuborildi. Boʻlimni ertaga belgilash mumkin.',
     skipLessonTitle: (n: number) => `${n}-darsni oʻtkazib yuborasizmi?`,
     skipUnitTitle: (title: string) => `«${title}» boʻlimini oʻtkazib yuborasizmi?`,
     skipWhat: (c: { words: number; letters: number; sounds: number }) => {

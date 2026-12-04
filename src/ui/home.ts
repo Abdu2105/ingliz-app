@@ -216,6 +216,10 @@ function skipActions(shell: Shell, home: HTMLElement, unitId: string, left: numb
           ),
       },
     }),
-    left === 0 ? h('p', { class: 'small muted', text: uz.home.skipLimit }) : null,
+    left === 0
+      ? h('p', { class: 'small muted', text: uz.home.skipLimit })
+      : left < SKIP_COST.unit
+        ? h('p', { class: 'small muted', text: uz.home.skipUnitTomorrow })
+        : null,
   );
 }
