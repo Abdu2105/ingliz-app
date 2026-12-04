@@ -33,7 +33,7 @@ The learner (or the owner, practising on their own phone) may already know a top
 - **Daily budget.** The budget is derived from the records, with no new storage or schema change. Units skipped today (`passedAt` in today's learning day with `bestScore` below the 80% pass mark, so a unit whose test was failed before still counts) cost 3 each. Lessons skipped today (`times === 0` and `doneAt` today) whose unit was not skipped today cost 1 each. Remaining = 3 − used.
 - **Which lesson "Bu darsni bilaman" skips.** It skips the unit's first lesson that is not done, and only when that lesson is open. The button is disabled when no lesson is open or the budget is below 1. "Boʻlimni bilaman" is shown for units that are not done and not "Tayyorlanmoqda", and it is disabled when the budget is below 3.
 - **UI.** Both buttons sit inside the unfolded unit, below the unit test node. The lesson button shows the remaining count ("bugun yana N ta"). When the budget is spent, a muted line reads "Bugun oʻtkazib yuborish chegarasi tugadi. Ertaga yana mumkin." The confirmation says how many words, letters and sounds will be marked. All strings live in `src/i18n/uz.ts`.
-- **Share text and stats** count skipped lessons and items like any others. This was not discussed; the builder may decide.
+- **Everything else counts as learned** (owner, 2026-12-04): skipped words show in Lugʻat, grammar opens, share text and stats count the lessons and items like any others. The only difference is no XP (and so no streak or active time), because nothing was studied in the app.
 
 ## Left to the builder
 
