@@ -118,9 +118,10 @@ export type WordStatus = 'new' | 'learning' | 'known';
 /** Stability (days) from which a word counts as yodlangan. */
 export const KNOWN_STABILITY_DAYS = 21;
 
+/** Stability comes first: a card marked known ("Bilaman") has one rep but is yodlangan. */
 export function wordStatus(card: CardRecord): WordStatus {
-  if (card.reps <= 1) return 'new';
-  return card.stability >= KNOWN_STABILITY_DAYS ? 'known' : 'learning';
+  if (card.stability >= KNOWN_STABILITY_DAYS) return 'known';
+  return card.reps <= 1 ? 'new' : 'learning';
 }
 
 /** uzRead switches off automatically, once, when the learner passes the last A1 unit. */
