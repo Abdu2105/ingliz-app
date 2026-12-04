@@ -1,9 +1,11 @@
 /** Bosh: streak, XP, the daily-goal ring, the lesson path and the Boshlash button. */
 import { lessonState, nextStep, testState, unitState } from '../engine/path';
 import { buildSession } from '../engine/session';
+import { canSkipUnit, lessonToSkip, SKIP_COST } from '../engine/skip';
 import { backupReminderDue, daysSince } from '../storage/backup';
 import { uz } from '../i18n/uz';
 import { h, ICONS, svgIcon } from './dom';
+import { confirmDialog } from './feedback';
 import type { Shell } from './shell';
 
 /** Units the learner opened by hand this session; they stay open when the path re-renders. */
@@ -70,6 +72,7 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
   // Only the unit the learner is working on is open; the others fold to their title (tap to open).
   const next = nextStep(app.course, progress, opts);
   const currentUnit = next ? (next.kind === 'test' ? next.unitId : app.course.lessons.get(next.lessonId)?.unitId) : undefined;
+  const skipLeft = app.skipBudgetLeft();
   for (const unit of app.course.units) {
     const state = unitState(app.course, progress, unit.id, opts);
     const section = h(
@@ -111,7 +114,8 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
     }
     if (unit.playable) {
       const ts = testState(app.course, progress, unit.id, opts);
-      const best = progress.units.get(unit.id)?.bestScore;
+      const rec = progress.units.get(unit.id);
+      const best = rec && rec.attempts > 0 ? rec.bestScore : undefined;
       section.append(
         h(
           'button',
@@ -126,6 +130,7 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
         ),
       );
     }
+    if (canSkipUnit(app.course, progress, unit.id)) section.append(skipActions(shell, el, unit.id, skipLeft));
     el.append(section);
   }
 
@@ -155,5 +160,62 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
         h('span', null, h('div', { text: uz.home.start }), h('div', { class: 'small', style: { fontWeight: '500' }, text: sub })),
       ),
     ),
+  );
+}
+
+/** "Bilaman": skip the next open lesson or the whole unit, within today's budget. */
+function skipActions(shell: Shell, home: HTMLElement, unitId: string, left: number): HTMLElement {
+  const { app } = shell;
+  const unit = app.course.units.find((u) => u.id === unitId)!;
+  const lessonId = lessonToSkip(app.course, app.progress(), unitId, app.pathOptions());
+  const run = async (title: string, lessonIds: string[], skip: () => Promise<boolean>) => {
+    const ok = await confirmDialog({
+      title,
+      text: uz.home.skipWhat(app.skipPreview(lessonIds)),
+      extra: uz.home.skipNote,
+      yes: uz.home.skipYes,
+      no: uz.home.skipNo,
+    });
+    if (!ok) return;
+    for (const b of home.querySelectorAll<HTMLButtonElement>('.unit-actions .btn')) b.disabled = true;
+    // Success re-renders home through the app's change event; a refusal needs it done here.
+    if (!(await skip())) shell.render();
+  };
+  return h(
+    'div',
+    { class: 'unit-actions' },
+    lessonId
+      ? h(
+          'button',
+          {
+            class: 'btn block',
+            disabled: left < SKIP_COST.lesson,
+            on: {
+              click: () =>
+                void run(uz.home.skipLessonTitle(app.course.lessons.get(lessonId)!.index), [lessonId], () => app.skipLesson(lessonId)),
+            },
+          },
+          h(
+            'span',
+            null,
+            h('div', { text: uz.home.skipLesson }),
+            left > 0 ? h('div', { class: 'small muted', style: { fontWeight: '500' }, text: uz.home.skipLeft(left) }) : null,
+          ),
+        )
+      : null,
+    h('button', {
+      class: 'btn block',
+      disabled: left < SKIP_COST.unit,
+      text: uz.home.skipUnit,
+      on: {
+        click: () =>
+          void run(
+            uz.home.skipUnitTitle(uz.home.unitTitle(unit.order, unit.title)),
+            unit.lessons.map((l) => l.id),
+            () => app.skipUnit(unitId),
+          ),
+      },
+    }),
+    left === 0 ? h('p', { class: 'small muted', text: uz.home.skipLimit }) : null,
   );
 }

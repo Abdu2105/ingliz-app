@@ -62,6 +62,19 @@ export const uz = {
     backupReminderButton: 'Zaxira qilish',
     fakeClock: (days: number) => `Sinov vaqti: +${days} kun`,
     goalMet: 'Bugungi maqsad bajarildi! 🔥',
+    skipLesson: 'Bu darsni bilaman',
+    skipLeft: (left: number) => `Bugun yana ${left} ta dars`,
+    skipUnit: 'Boʻlimni bilaman',
+    skipLimit: 'Bugun oʻtkazib yuborish chegarasi tugadi. Ertaga yana mumkin.',
+    skipLessonTitle: (n: number) => `${n}-darsni oʻtkazib yuborasizmi?`,
+    skipUnitTitle: (title: string) => `«${title}» boʻlimini oʻtkazib yuborasizmi?`,
+    skipWhat: (c: { words: number; letters: number; sounds: number }) => {
+      const parts = [c.words ? `${c.words} soʻz` : '', c.letters ? `${c.letters} harf` : '', c.sounds ? `${c.sounds} tovush` : ''].filter(Boolean);
+      return parts.length ? `${parts.join(', ')} oʻrganilgan deb belgilanadi.` : 'Hammasi oʻrganilgan deb belgilanadi.';
+    },
+    skipNote: 'Keyinroq takrorlashda bir marta tekshiriladi. XP berilmaydi. Bekor qilib boʻlmaydi.',
+    skipYes: 'Ha, bilaman',
+    skipNo: 'Yoʻq',
   },
 
   lesson: {

@@ -6,7 +6,7 @@ App name on the home screen: **Inglizcha**. Icon: simple SVG, "Aa" on a coloured
 
 Four bottom tabs:
 
-1. **Bosh**: header with streak 🔥, XP and the daily-goal ring; below it the lesson path (units in order, each lesson shown as locked, open or done; units waiting for content approval read "Tayyorlanmoqda"). Only the unit the learner is working on is unfolded; every other unit folds to its title row with a ✓, lock or "Tayyorlanmoqda" badge and opens on tap. A large **Boshlash** button.
+1. **Bosh**: header with streak 🔥, XP and the daily-goal ring; below it the lesson path (units in order, each lesson shown as locked, open or done; units waiting for content approval read "Tayyorlanmoqda"). Only the unit the learner is working on is unfolded; every other unit folds to its title row with a ✓, lock or "Tayyorlanmoqda" badge and opens on tap. An unfolded unit that is not passed ends with the "Bilaman" buttons, to skip a known lesson or unit (one unit or three lessons a day, see `docs/LEARNING.md`). A large **Boshlash** button.
 2. **Lug'at**: words the learner has met, with search, a play button, a status per word (yangi / o'rganilmoqda / yodlangan) and a qiyin filter; below, how many course words are still ahead.
 3. **Grammatika**: explanation cards for the grammar topics covered so far, re-readable at any time; below, the topics still ahead, locked, each with the unit that opens it.
 4. **Profil**:
@@ -31,7 +31,7 @@ Afterwards, offer "Bosh ekranga qo'shish" using `beforeinstallprompt` when the b
 ## Gamification
 
 Light-touch. Motivation for one beginner, not competition.
-- **XP**: +1 per correct answer, +5 per finished lesson, +5 more for a lesson with no mistakes. No leaderboards or leagues. A finished unit test earns the same as a lesson; reviews and practice earn only the +1 per correct answer.
+- **XP**: +1 per correct answer, +5 per finished lesson, +5 more for a lesson with no mistakes. No leaderboards or leagues. A finished unit test earns the same as a lesson; reviews and practice earn only the +1 per correct answer. Skipping a lesson or unit ("Bilaman") earns nothing.
 - **Streak**: a day counts when the daily goal is met. One **muzlatish** per ISO week is applied automatically to a single missed day; it does not accumulate. A freeze bridges a missed day only when the day before it was met; the frozen day keeps the streak alive but does not add to the count. Today never breaks the streak before it ends.
 - **Results**: a lesson result screen shows XP earned, accuracy, and the words to watch.
 
