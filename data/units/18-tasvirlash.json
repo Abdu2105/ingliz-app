@@ -13,6 +13,21 @@
         "tall",
         "short",
         "long"
+      ],
+      "extra": [
+        {
+          "id": "u18l1b1",
+          "type": "build",
+          "uz": "Akamning katta uyi bor.",
+          "en": "My brother has a big house.",
+          "accept": [],
+          "distractors": [
+            "have",
+            "small"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -23,6 +38,21 @@
         "beautiful",
         "nice",
         "good"
+      ],
+      "extra": [
+        {
+          "id": "u18l2b1",
+          "type": "build",
+          "uz": "Uning mashinasi eski, lekin yaxshi.",
+          "en": "His car is old, but it is good.",
+          "accept": [],
+          "distractors": [
+            "new",
+            "are"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -32,6 +62,23 @@
         "happy",
         "sad",
         "angry"
+      ],
+      "extra": [
+        {
+          "id": "u18l3b1",
+          "type": "build",
+          "uz": "U bugun xafa.",
+          "en": "She is sad today.",
+          "accept": [
+            "Today she is sad."
+          ],
+          "distractors": [
+            "happy",
+            "are"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -41,6 +88,21 @@
         "fast",
         "slow",
         "strong"
+      ],
+      "extra": [
+        {
+          "id": "u18l4b1",
+          "type": "build",
+          "uz": "Bu avtobus juda sekin.",
+          "en": "This bus is very slow.",
+          "accept": [],
+          "distractors": [
+            "fast",
+            "these"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -50,6 +112,36 @@
         "because",
         "so",
         "too"
+      ],
+      "extra": [
+        {
+          "id": "u18l5b1",
+          "type": "build",
+          "uz": "Men charchaganman, chunki har kuni ishlayman.",
+          "en": "I am tired because I work every day.",
+          "accept": [
+            "I am tired because every day I work."
+          ],
+          "distractors": [
+            "so",
+            "why"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u18l5b2",
+          "type": "build",
+          "uz": "U kasal, shuning uchun uyda.",
+          "en": "He is sick, so he is at home.",
+          "accept": [],
+          "distractors": [
+            "because",
+            "in"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {

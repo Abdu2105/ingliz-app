@@ -27,6 +27,78 @@
         "happen"
       ],
       "grammar": "was-were"
+    },
+    {
+      "id": "u26r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "Yesterday was my birthday.",
+            "uz": "Kecha mening tugʻilgan kunim edi."
+          },
+          {
+            "en": "There was a party at our house in the evening.",
+            "uz": "Kechqurun uyimizda ziyofat boʻldi."
+          },
+          {
+            "en": "My friends and my cousins were there.",
+            "uz": "Doʻstlarim va amakivachchalarim ham keldi."
+          },
+          {
+            "en": "The gift from my grandmother was a new bike!",
+            "uz": "Buvimning sovgʻasi yangi velosiped edi!"
+          },
+          {
+            "en": "After the party I was tired, but very happy.",
+            "uz": "Ziyofatdan keyin charchagan, lekin juda xursand edim."
+          },
+          {
+            "en": "Last year I was sick, so there was no party.",
+            "uz": "Oʻtgan yili kasal edim, shuning uchun ziyofat boʻlmagan edi."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Kecha nima edi?",
+            "answer": "Hikoya qiluvchining tugʻilgan kuni",
+            "wrong": [
+              "Buvisining tugʻilgan kuni",
+              "Doʻstining tugʻilgan kuni",
+              "Yangi yil"
+            ]
+          },
+          {
+            "uz": "Buvisining sovgʻasi nima edi?",
+            "answer": "Velosiped",
+            "wrong": [
+              "Telefon",
+              "Kitob",
+              "Futbol toʻpi"
+            ]
+          },
+          {
+            "uz": "Ziyofat qayerda boʻldi?",
+            "answer": "Uyda",
+            "wrong": [
+              "Kafeda",
+              "Maktabda",
+              "Bogʻda"
+            ]
+          },
+          {
+            "uz": "Oʻtgan yili nega ziyofat boʻlmagan?",
+            "answer": "U kasal edi",
+            "wrong": [
+              "U safarda edi",
+              "Buvisi kasal edi",
+              "Yomgʻir yoqqan edi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

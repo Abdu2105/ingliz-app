@@ -71,14 +71,15 @@ export function writeReviewResult(raw: RawContent, changed: string[], dataDir = 
   if (touched('word')) writeJson(join(dataDir, 'words.json'), raw.words);
   if (touched('letter') || touched('sound')) writeJson(join(dataDir, 'sounds.json'), raw.sounds);
   for (const [file, unit] of Object.entries(raw.units)) {
-    if ((unit as { lessons: { id: string }[] }).lessons.some((l) => changed.includes(`text:${l.id}`))) writeJson(join(dataDir, 'units', file), unit);
+    const { lessons } = unit as { lessons: { id: string; extra?: { id: string }[] }[] };
+    if (lessons.some((l) => changed.includes(`text:${l.id}`) || l.extra?.some((e) => changed.includes(`sentence:${e.id}`)))) writeJson(join(dataDir, 'units', file), unit);
   }
   for (const [file, topic] of Object.entries(raw.grammar)) {
     if (changed.includes(`grammar:${(topic as { id: string }).id}`)) writeJson(join(dataDir, 'grammar', file), topic);
   }
 }
 
-/** "now 120 approved, 3 fix, 310 draft" over words, grammar topics, letters and sounds. */
+/** "now 120 approved, 3 fix, 310 draft" over everything that carries a status in review. */
 export function reviewStatusSummary(raw: RawContent): string {
   const sounds = raw.sounds as { letters?: { status: string }[]; sounds?: { status: string }[] };
   const all = [
@@ -86,7 +87,9 @@ export function reviewStatusSummary(raw: RawContent): string {
     ...(Object.values(raw.grammar) as { status: string }[]),
     ...(sounds.letters ?? []),
     ...(sounds.sounds ?? []),
-    ...(Object.values(raw.units) as { lessons: { reading?: { status: string } }[] }[]).flatMap((u) => u.lessons.flatMap((l) => (l.reading ? [l.reading] : []))),
+    ...(Object.values(raw.units) as { lessons: { reading?: { status: string }; extra?: { status: string }[] }[] }[]).flatMap((u) =>
+      u.lessons.flatMap((l) => [...(l.reading ? [l.reading] : []), ...(l.extra ?? [])]),
+    ),
   ];
   const count = (s: string) => all.filter((x) => x.status === s).length;
   return `now ${count('approved')} approved, ${count('fix')} fix, ${count('draft')} draft`;

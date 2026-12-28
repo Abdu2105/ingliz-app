@@ -13,6 +13,23 @@
         "january",
         "february",
         "march"
+      ],
+      "extra": [
+        {
+          "id": "u20l1b1",
+          "type": "build",
+          "uz": "Bir yilda oʻn ikki oy bor.",
+          "en": "There are twelve months in a year.",
+          "accept": [
+            "In a year there are twelve months."
+          ],
+          "distractors": [
+            "is",
+            "week"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -23,6 +40,23 @@
         "june",
         "july",
         "august"
+      ],
+      "extra": [
+        {
+          "id": "u20l2b1",
+          "type": "build",
+          "uz": "Iyulda juda issiq boʻladi.",
+          "en": "It is very hot in July.",
+          "accept": [
+            "In July it is very hot."
+          ],
+          "distractors": [
+            "on",
+            "June"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -32,6 +66,23 @@
         "october",
         "november",
         "december"
+      ],
+      "extra": [
+        {
+          "id": "u20l3b1",
+          "type": "build",
+          "uz": "Men sentabrda ish boshlayman.",
+          "en": "I start work in September.",
+          "accept": [
+            "In September I start work."
+          ],
+          "distractors": [
+            "at",
+            "finish"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -41,7 +92,113 @@
         "date",
         "first",
         "second"
+      ],
+      "extra": [
+        {
+          "id": "u20l4b1",
+          "type": "build",
+          "uz": "Mening tugʻilgan kunim birinchi mayda.",
+          "en": "My birthday is on the first of May.",
+          "accept": [],
+          "distractors": [
+            "in",
+            "month"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u20l4b2",
+          "type": "build",
+          "uz": "Tugʻilgan kuningiz qachon?",
+          "en": "When is your birthday?",
+          "accept": [],
+          "distractors": [
+            "where",
+            "date"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
+    },
+    {
+      "id": "u20r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Sara",
+            "en": "When is your birthday, Tom?",
+            "uz": "Tugʻilgan kuningiz qachon, Tom?"
+          },
+          {
+            "who": "Tom",
+            "en": "It is on the second of May. And your birthday?",
+            "uz": "Ikkinchi mayda. Sizniki-chi?"
+          },
+          {
+            "who": "Sara",
+            "en": "My birthday is in winter, in January.",
+            "uz": "Mening tugʻilgan kunim qishda, yanvarda."
+          },
+          {
+            "who": "Tom",
+            "en": "And when is your brother's birthday?",
+            "uz": "Akangizning tugʻilgan kuni qachon?"
+          },
+          {
+            "who": "Sara",
+            "en": "It is in August.",
+            "uz": "Avgustda."
+          },
+          {
+            "who": "Tom",
+            "en": "August is a good month! It is always warm.",
+            "uz": "Avgust yaxshi oy! Doim iliq boʻladi."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Tomning tugʻilgan kuni qachon?",
+            "answer": "2-may",
+            "wrong": [
+              "1-may",
+              "2-mart",
+              "12-may"
+            ]
+          },
+          {
+            "uz": "Saraning tugʻilgan kuni qaysi oyda?",
+            "answer": "Yanvarda",
+            "wrong": [
+              "Iyunda",
+              "Dekabrda",
+              "Fevralda"
+            ]
+          },
+          {
+            "uz": "Avgustda kimning tugʻilgan kuni?",
+            "answer": "Saraning akasining",
+            "wrong": [
+              "Tomning",
+              "Saraning",
+              "Tomning akasining"
+            ]
+          },
+          {
+            "uz": "Tom avgust haqida nima dedi?",
+            "answer": "Yaxshi oy, doim iliq",
+            "wrong": [
+              "Juda issiq oy",
+              "Yomgʻirli oy",
+              "Eng qisqa oy"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

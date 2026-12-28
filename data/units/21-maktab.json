@@ -39,6 +39,78 @@
         "know"
       ],
       "grammar": "can"
+    },
+    {
+      "id": "u21r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "My name is Sam. I am a student.",
+            "uz": "Mening ismim Sem. Men oʻquvchiman."
+          },
+          {
+            "en": "I have English lessons on Monday and Thursday.",
+            "uz": "Dushanba va payshanba kunlari ingliz tili darsim bor."
+          },
+          {
+            "en": "Our teacher can speak three languages.",
+            "uz": "Oʻqituvchimiz uchta tilda gapira oladi."
+          },
+          {
+            "en": "I can read and write, but I can't speak fast.",
+            "uz": "Men oʻqiy va yoza olaman, lekin tez gapira olmayman."
+          },
+          {
+            "en": "I learn ten new words every day.",
+            "uz": "Har kuni oʻnta yangi soʻz oʻrganaman."
+          },
+          {
+            "en": "We have a test tomorrow, so I am studying now.",
+            "uz": "Ertaga testimiz bor, shuning uchun hozir dars qilyapman."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Semning ingliz tili darslari qaysi kunlari?",
+            "answer": "Dushanba va payshanba",
+            "wrong": [
+              "Seshanba va juma",
+              "Dushanba va chorshanba",
+              "Shanba va yakshanba"
+            ]
+          },
+          {
+            "uz": "Oʻqituvchi nechta tilda gapira oladi?",
+            "answer": "3 ta",
+            "wrong": [
+              "2 ta",
+              "4 ta",
+              "10 ta"
+            ]
+          },
+          {
+            "uz": "Sem nima qila olmaydi?",
+            "answer": "Tez gapira olmaydi",
+            "wrong": [
+              "Oʻqiy olmaydi",
+              "Yoza olmaydi",
+              "Soʻz oʻrgana olmaydi"
+            ]
+          },
+          {
+            "uz": "Sem nega hozir dars qilyapti?",
+            "answer": "Ertaga test bor",
+            "wrong": [
+              "Bugun dars bor",
+              "Oʻqituvchisi kelyapti",
+              "Uy vazifasini unutgan"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

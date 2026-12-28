@@ -29,6 +29,78 @@
         "forget"
       ],
       "grammar": "past-simple"
+    },
+    {
+      "id": "u27r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "Yesterday Ali went to the airport.",
+            "uz": "Kecha Ali aeroportga bordi."
+          },
+          {
+            "en": "He took a taxi because he was late.",
+            "uz": "U taksiga oʻtirdi, chunki kechikayotgan edi."
+          },
+          {
+            "en": "But at the airport his bag was not with him!",
+            "uz": "Lekin aeroportda sumkasi yonida emas edi!"
+          },
+          {
+            "en": "It was in the taxi, with his ticket.",
+            "uz": "U chiptasi bilan birga taksida edi."
+          },
+          {
+            "en": "Ali called the driver.",
+            "uz": "Ali haydovchiga qoʻngʻiroq qildi."
+          },
+          {
+            "en": "The driver was a good man. He gave Ali his bag.",
+            "uz": "Haydovchi yaxshi odam edi. U Aliga sumkasini berdi."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Ali qayerga bordi?",
+            "answer": "Aeroportga",
+            "wrong": [
+              "Vokzalga",
+              "Mehmonxonaga",
+              "Ishga"
+            ]
+          },
+          {
+            "uz": "Ali nega taksiga oʻtirdi?",
+            "answer": "Kechikayotgan edi",
+            "wrong": [
+              "Kasal edi",
+              "Yomgʻir yogʻayotgan edi",
+              "Avtobus yoʻq edi"
+            ]
+          },
+          {
+            "uz": "Chipta qayerda edi?",
+            "answer": "Sumkada",
+            "wrong": [
+              "Uyda",
+              "Alining qoʻlida",
+              "Aeroportda"
+            ]
+          },
+          {
+            "uz": "Oxirida nima boʻldi?",
+            "answer": "Haydovchi sumkani berdi",
+            "wrong": [
+              "Ali yangi chipta oldi",
+              "Ali uyga qaytdi",
+              "Haydovchi sumkani topmadi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

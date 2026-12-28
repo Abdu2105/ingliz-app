@@ -14,6 +14,38 @@
         "email",
         "message",
         "call"
+      ],
+      "extra": [
+        {
+          "id": "u24l1b1",
+          "type": "build",
+          "uz": "Ertaga menga qoʻngʻiroq qila olasizmi?",
+          "en": "Can you call me tomorrow?",
+          "accept": [
+            "Tomorrow, can you call me?"
+          ],
+          "distractors": [
+            "my",
+            "do"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u24l1b2",
+          "type": "build",
+          "uz": "Telefonim yangi, lekin kompyuterim eski.",
+          "en": "My phone is new, but my computer is old.",
+          "accept": [
+            "My computer is old, but my phone is new."
+          ],
+          "distractors": [
+            "are",
+            "so"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -25,7 +57,135 @@
         "camera",
         "send",
         "text"
+      ],
+      "extra": [
+        {
+          "id": "u24l2b1",
+          "type": "build",
+          "uz": "Menga rasm yuboring, iltimos.",
+          "en": "Send me a photo, please.",
+          "accept": [
+            "Please send me a photo."
+          ],
+          "distractors": [
+            "my",
+            "email"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u24l2b2",
+          "type": "build",
+          "uz": "Men hozir video koʻryapman.",
+          "en": "I am watching a video now.",
+          "accept": [
+            "Now I am watching a video."
+          ],
+          "distractors": [
+            "is",
+            "watch"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u24l2b3",
+          "type": "build",
+          "uz": "U xabarni yubora olmaydi.",
+          "en": "She can't send the message.",
+          "accept": [],
+          "distractors": [
+            "don't",
+            "text"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
+    },
+    {
+      "id": "u24r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Mary",
+            "en": "Hi, Tom! Can you call me?",
+            "uz": "Salom, Tom! Menga qoʻngʻiroq qila olasizmi?"
+          },
+          {
+            "who": "Tom",
+            "en": "Sorry, I can't. I am at work now.",
+            "uz": "Kechirasiz, qila olmayman. Hozir ishdaman."
+          },
+          {
+            "who": "Mary",
+            "en": "Can you send me our photos?",
+            "uz": "Rasmlarimizni menga yubora olasizmi?"
+          },
+          {
+            "who": "Tom",
+            "en": "They are on my computer at home.",
+            "uz": "Ular uydagi kompyuterimda."
+          },
+          {
+            "who": "Tom",
+            "en": "I can send them in the evening.",
+            "uz": "Ularni kechqurun yubora olaman."
+          },
+          {
+            "who": "Mary",
+            "en": "Thank you! Do you have my email?",
+            "uz": "Rahmat! Elektron pochtam sizda bormi?"
+          },
+          {
+            "who": "Tom",
+            "en": "Yes, and I have a new video for you, too!",
+            "uz": "Ha, siz uchun yangi videom ham bor!"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Tom nega hozir qoʻngʻiroq qila olmaydi?",
+            "answer": "Ishda",
+            "wrong": [
+              "Uxlayapti",
+              "Telefoni yoʻq",
+              "Poyezdda"
+            ]
+          },
+          {
+            "uz": "Meri nimani yuborishni soʻradi?",
+            "answer": "Rasmlarni",
+            "wrong": [
+              "Videoni",
+              "Kitobni",
+              "Chiptani"
+            ]
+          },
+          {
+            "uz": "Rasmlar qayerda?",
+            "answer": "Uydagi kompyuterda",
+            "wrong": [
+              "Tomning telefonida",
+              "Ishdagi kompyuterda",
+              "Merining telefonida"
+            ]
+          },
+          {
+            "uz": "Tom rasmlarni qachon yuboradi?",
+            "answer": "Kechqurun",
+            "wrong": [
+              "Hozir",
+              "Ertaga ertalab",
+              "Yakshanba kuni"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

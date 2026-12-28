@@ -14,6 +14,23 @@
         "coffee",
         "milk",
         "juice"
+      ],
+      "extra": [
+        {
+          "id": "u08l1b1",
+          "type": "build",
+          "uz": "Men choy istayman, iltimos.",
+          "en": "I would like tea, please.",
+          "accept": [
+            "Please, I would like tea."
+          ],
+          "distractors": [
+            "coffee",
+            "eat"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -25,6 +42,23 @@
         "cafe",
         "cake",
         "sugar"
+      ],
+      "extra": [
+        {
+          "id": "u08l2b1",
+          "type": "build",
+          "uz": "Bu yerda kafe bor.",
+          "en": "There is a cafe here.",
+          "accept": [
+            "Here there is a cafe."
+          ],
+          "distractors": [
+            "are",
+            "this"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -34,6 +68,47 @@
         "for",
         "of",
         "to"
+      ],
+      "extra": [
+        {
+          "id": "u08l3b1",
+          "type": "build",
+          "uz": "Men sutli choy ichaman.",
+          "en": "I drink tea with milk.",
+          "accept": [],
+          "distractors": [
+            "for",
+            "eat"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u08l3b2",
+          "type": "build",
+          "uz": "Men bir piyola qahva xohlayman.",
+          "en": "I want a cup of coffee.",
+          "accept": [],
+          "distractors": [
+            "to",
+            "glass"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u08l3b3",
+          "type": "build",
+          "uz": "Bu sharbat siz uchun.",
+          "en": "This juice is for you.",
+          "accept": [],
+          "distractors": [
+            "with",
+            "these"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {

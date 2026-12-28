@@ -88,6 +88,9 @@ export type BuildExercise = z.infer<typeof BuildExercise>;
 export const HandExercise = z.discriminatedUnion('type', [BuildExercise]);
 export type HandExercise = z.infer<typeof HandExercise>;
 
+/** An exercise written for a lesson. It is reviewed on its own, and hidden until approved. */
+export const LessonExercise = BuildExercise.extend({ status: Status, note: z.string().default('') });
+
 /** A short text or dialogue. The first two questions are asked by ear, the last two with the text. */
 export const Reading = z
   .object({
@@ -111,7 +114,7 @@ export const Lesson = z
     sounds: z.array(Id).default([]),
     /** A grammar lesson opens with this topic's explanation card and drills its exercises. */
     grammar: Id.optional(),
-    extra: z.array(HandExercise).default([]),
+    extra: z.array(LessonExercise).default([]),
     /** Makes this a reading and listening lesson; it teaches no new items. */
     reading: Reading.optional(),
   })

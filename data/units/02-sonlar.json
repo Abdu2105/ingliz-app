@@ -12,6 +12,23 @@
         "one",
         "two",
         "three"
+      ],
+      "extra": [
+        {
+          "id": "u02l1b1",
+          "type": "build",
+          "uz": "Ikkita, iltimos.",
+          "en": "Two, please.",
+          "accept": [
+            "Please, two."
+          ],
+          "distractors": [
+            "one",
+            "name"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -23,6 +40,23 @@
         "seven",
         "eight",
         "nine"
+      ],
+      "extra": [
+        {
+          "id": "u02l2b1",
+          "type": "build",
+          "uz": "Men yetti yoshdaman, siz sakkiz yoshdasiz.",
+          "en": "I am seven, you are eight.",
+          "accept": [
+            "You are eight, I am seven."
+          ],
+          "distractors": [
+            "five",
+            "no"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -34,6 +68,21 @@
         "thirteen",
         "fourteen",
         "fifteen"
+      ],
+      "extra": [
+        {
+          "id": "u02l3b1",
+          "type": "build",
+          "uz": "Salom, men Aliman. Men oʻn ikki yoshdaman.",
+          "en": "Hi, I am Ali. I am twelve.",
+          "accept": [],
+          "distractors": [
+            "two",
+            "you"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -44,6 +93,36 @@
         "eighteen",
         "nineteen",
         "twenty"
+      ],
+      "extra": [
+        {
+          "id": "u02l4b1",
+          "type": "build",
+          "uz": "Ha, men oʻn toʻqqiz yoshdaman.",
+          "en": "Yes, I am nineteen.",
+          "accept": [],
+          "distractors": [
+            "nine",
+            "are"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u02l4b2",
+          "type": "build",
+          "uz": "Kechirasiz, siz oʻn olti yoshdasiz.",
+          "en": "Sorry, you are sixteen.",
+          "accept": [
+            "You are sixteen, sorry."
+          ],
+          "distractors": [
+            "six",
+            "am"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {

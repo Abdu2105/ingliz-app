@@ -22,10 +22,10 @@ interface UnitFile {
   order: number;
   title: string;
   grammar?: string[];
-  lessons: { id: string; words?: string[] }[];
+  lessons: { id: string; words?: string[]; extra?: { id: string }[] }[];
 }
 
-const KIND_ORDER = ['letter', 'sound', 'word', 'example', 'grammar', 'text'];
+const KIND_ORDER = ['letter', 'sound', 'word', 'example', 'grammar', 'sentence', 'text'];
 const UNIT0_TITLE = 'Alifbo va tovushlar';
 
 const [out, ...flags] = process.argv.slice(2);
@@ -59,6 +59,7 @@ for (const unit of units) {
 /** The unit a review row belongs to: unit 0 for letters and sounds, else the unit teaching it. */
 function unitOf(row: ReviewRow): number {
   if (row.kind === 'letter' || row.kind === 'sound') return 0;
+  if (row.kind === 'sentence') return units.find((u) => u.lessons.some((l) => l.extra?.some((e) => e.id === row.id)))!.order;
   if (row.kind === 'text') return units.find((u) => u.lessons.some((l) => l.id === row.id))!.order;
   const unit = row.kind === 'grammar' ? unitOfGrammar.get(row.id) : unitOfWord.get(row.id.split('#')[0]!);
   if (unit === undefined) throw new Error(`${row.kind} ${row.id} is in no unit`);

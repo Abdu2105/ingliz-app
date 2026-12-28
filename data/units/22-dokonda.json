@@ -47,6 +47,89 @@
         "hundred"
       ],
       "grammar": "how-much-many"
+    },
+    {
+      "id": "u22r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Anna",
+            "en": "Hello! How much is this jacket?",
+            "uz": "Salom! Bu kurtka qancha turadi?"
+          },
+          {
+            "who": "Man",
+            "en": "It is ninety dollars.",
+            "uz": "Toʻqson dollar."
+          },
+          {
+            "who": "Anna",
+            "en": "That is very expensive. Do you have a cheap jacket?",
+            "uz": "Bu juda qimmat. Arzon kurtka bormi?"
+          },
+          {
+            "who": "Man",
+            "en": "Yes, this black jacket is forty dollars.",
+            "uz": "Ha, mana bu qora kurtka qirq dollar."
+          },
+          {
+            "who": "Anna",
+            "en": "I like it. And how much is the hat?",
+            "uz": "Menga yoqdi. Shlyapa-chi, qancha?"
+          },
+          {
+            "who": "Man",
+            "en": "The hat is ten dollars.",
+            "uz": "Shlyapa oʻn dollar."
+          },
+          {
+            "who": "Anna",
+            "en": "I want to buy the black jacket and the hat, please.",
+            "uz": "Qora kurtka bilan shlyapani olmoqchiman, iltimos."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Birinchi kurtka qancha turadi?",
+            "answer": "90 dollar",
+            "wrong": [
+              "19 dollar",
+              "40 dollar",
+              "50 dollar"
+            ]
+          },
+          {
+            "uz": "Qora kurtka qancha turadi?",
+            "answer": "40 dollar",
+            "wrong": [
+              "14 dollar",
+              "90 dollar",
+              "10 dollar"
+            ]
+          },
+          {
+            "uz": "Anna nega birinchi kurtkani olmadi?",
+            "answer": "Juda qimmat",
+            "wrong": [
+              "Juda katta",
+              "Rangi yoqmadi",
+              "Juda kichkina"
+            ]
+          },
+          {
+            "uz": "Anna hammasi boʻlib qancha toʻlaydi?",
+            "answer": "50 dollar",
+            "wrong": [
+              "40 dollar",
+              "90 dollar",
+              "100 dollar"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

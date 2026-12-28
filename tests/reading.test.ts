@@ -9,6 +9,7 @@ import { emptyProgress } from '../src/engine/progress';
 import { commitLesson, SessionLog } from '../src/engine/results';
 import { seededRng } from '../src/engine/rng';
 import { clone, validRaw, type Loose } from './fixtures/content';
+import { formsByGrammar, functionWords } from './fixtures/taughtForms';
 
 const reading = (status = 'approved') => ({
   status,
@@ -108,31 +109,15 @@ describe('reviewing a text', () => {
 });
 
 describe('shipped texts', () => {
-  // Function words, names, and plurals.
-  const allowed = new Set("a an the is are am london tom anna sara sam ali mary".split(' '));
-  // Forms taught by a unit's grammar topic rather than its word list.
-  const byGrammar: Record<number, string[]> = {
-    7: ['would', 'like'],
-    10: ['in', 'on'],
-    11: ['do', "don't"],
-    12: ['be'],
-    13: ['swimming'],
-    16: ['wearing', 'dancing', 'studying', 'visiting'],
-    17: ['has'],
-    20: ["brother's"],
-    21: ["can't"],
-    26: ['was', 'were'],
-    27: ['went', 'took', 'gave', 'called'],
-  };
   it('use only vocabulary taught up to their unit', () => {
     const raw = readRawContent() as Loose;
     const en = new Map<string, string>(raw.words.map((w: Loose) => [w.id, w.en]));
-    const known = new Set(allowed);
+    const known = new Set(functionWords);
     let texts = 0;
     const unknown: Record<string, string[]> = {};
     for (const u of (Object.values(raw.units) as Loose[]).sort((a, b) => a.order - b.order)) {
       for (const l of u.lessons) for (const w of l.words ?? []) for (const t of courseTokens(en.get(w)!)) known.add(t);
-      for (const t of byGrammar[u.order] ?? []) known.add(t);
+      for (const t of formsByGrammar[u.order] ?? []) known.add(t);
       for (const l of u.lessons) {
         if (!l.reading) continue;
         texts++;

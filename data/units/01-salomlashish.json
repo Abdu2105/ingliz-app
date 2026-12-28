@@ -25,7 +25,9 @@
           "en": "Yes, thank you.",
           "accept": [
             "Yes, thanks."
-          ]
+          ],
+          "status": "approved",
+          "note": ""
         },
         {
           "id": "u01l1b2",
@@ -36,7 +38,9 @@
             "No, thanks. Goodbye!",
             "No, thank you. Bye!",
             "No, thanks. Bye!"
-          ]
+          ],
+          "status": "approved",
+          "note": ""
         }
       ]
     },
@@ -59,7 +63,9 @@
           "en": "Hello, my name is Ali.",
           "accept": [
             "Hi, my name is Ali."
-          ]
+          ],
+          "status": "approved",
+          "note": ""
         }
       ]
     },

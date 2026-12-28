@@ -44,7 +44,7 @@ export function validRaw(): RawContent {
           {
             id: 'u01l1',
             words: ['hello', 'goodbye', 'yes', 'no'],
-            extra: [{ id: 'u01l1b1', type: 'build', uz: 'Salom, mening ismim Ali.', en: 'Hello, my name is Ali.', accept: [] }],
+            extra: [{ id: 'u01l1b1', type: 'build', uz: 'Salom, mening ismim Ali.', en: 'Hello, my name is Ali.', accept: [], status: 'approved' }],
           },
           { id: 'u01l2', words: ['name'], grammar: 'to-be-1' },
         ],

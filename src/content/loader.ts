@@ -92,7 +92,7 @@ export function buildCourse(bundle: ContentBundle): Course {
         ? // A text that is not approved hides its own lesson only.
           unit.lessons.filter((l) => !l.reading || l.reading.status === 'approved').map((l, i): CourseLesson => {
             const topic = l.grammar !== undefined ? grammar.get(l.grammar) : undefined;
-            const handExercises = [...l.extra, ...(topic?.exercises ?? [])];
+            const handExercises: HandExercise[] = [...l.extra.filter((e) => e.status === 'approved'), ...(topic?.exercises ?? [])];
             const lesson: CourseLesson = {
               id: l.id,
               unitId: unit.id,

@@ -13,6 +13,23 @@
         "weekend",
         "today",
         "tomorrow"
+      ],
+      "extra": [
+        {
+          "id": "u09l1b1",
+          "type": "build",
+          "uz": "Ertaga dam olish kuni.",
+          "en": "Tomorrow is the weekend.",
+          "accept": [
+            "The weekend is tomorrow."
+          ],
+          "distractors": [
+            "week",
+            "today"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -22,6 +39,36 @@
         "tuesday",
         "wednesday",
         "thursday"
+      ],
+      "extra": [
+        {
+          "id": "u09l2b1",
+          "type": "build",
+          "uz": "Bugun dushanba.",
+          "en": "Today is Monday.",
+          "accept": [
+            "Monday is today."
+          ],
+          "distractors": [
+            "tomorrow",
+            "Tuesday"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u09l2b2",
+          "type": "build",
+          "uz": "Ertaga payshanba, chorshanba emas.",
+          "en": "Tomorrow is Thursday, not Wednesday.",
+          "accept": [],
+          "distractors": [
+            "no",
+            "today"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -31,6 +78,38 @@
         "saturday",
         "sunday",
         "every"
+      ],
+      "extra": [
+        {
+          "id": "u09l3b1",
+          "type": "build",
+          "uz": "Biz har yakshanba qahva ichamiz.",
+          "en": "We drink coffee every Sunday.",
+          "accept": [
+            "Every Sunday we drink coffee."
+          ],
+          "distractors": [
+            "day",
+            "eat"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u09l3b2",
+          "type": "build",
+          "uz": "Men har kuni nonushta qilaman.",
+          "en": "I eat breakfast every day.",
+          "accept": [
+            "Every day I eat breakfast."
+          ],
+          "distractors": [
+            "drink",
+            "week"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {

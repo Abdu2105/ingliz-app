@@ -14,6 +14,34 @@
         "hotel",
         "beach",
         "sea"
+      ],
+      "extra": [
+        {
+          "id": "u25l1b1",
+          "type": "build",
+          "uz": "Mehmonxonamiz plyaj yaqinida.",
+          "en": "Our hotel is near the beach.",
+          "accept": [],
+          "distractors": [
+            "on",
+            "are"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u25l1b2",
+          "type": "build",
+          "uz": "Men oilam bilan sayohat qilmoqchiman.",
+          "en": "I want to travel with my family.",
+          "accept": [],
+          "distractors": [
+            "for",
+            "trip"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -24,7 +52,122 @@
         "visit",
         "country",
         "world"
+      ],
+      "extra": [
+        {
+          "id": "u25l2b1",
+          "type": "build",
+          "uz": "Chipta qancha turadi?",
+          "en": "How much is the ticket?",
+          "accept": [],
+          "distractors": [
+            "many",
+            "are"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u25l2b2",
+          "type": "build",
+          "uz": "Bugun biz togʻlarni tomosha qilyapmiz.",
+          "en": "We are visiting the mountains today.",
+          "accept": [
+            "Today we are visiting the mountains."
+          ],
+          "distractors": [
+            "visit",
+            "is"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u25l2b3",
+          "type": "build",
+          "uz": "Men koʻp mamlakatlarga bormoqchiman.",
+          "en": "I want to visit many countries.",
+          "accept": [],
+          "distractors": [
+            "much",
+            "country"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
+    },
+    {
+      "id": "u25r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "We are on holiday in a beautiful country.",
+            "uz": "Biz goʻzal bir mamlakatda taʼtildamiz."
+          },
+          {
+            "en": "Our hotel is small, but it is near the sea.",
+            "uz": "Mehmonxonamiz kichkina, lekin dengiz yaqinida."
+          },
+          {
+            "en": "Every morning we walk on the beach.",
+            "uz": "Har kuni ertalab plyajda sayr qilamiz."
+          },
+          {
+            "en": "Today we are visiting the old town.",
+            "uz": "Bugun eski shaharni tomosha qilyapmiz."
+          },
+          {
+            "en": "Tomorrow we want to go to the mountains.",
+            "uz": "Ertaga togʻlarga bormoqchimiz."
+          },
+          {
+            "en": "We have two bus tickets.",
+            "uz": "Bizda ikkita avtobus chiptasi bor."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Mehmonxona qayerda joylashgan?",
+            "answer": "Dengiz yaqinida",
+            "wrong": [
+              "Togʻ yaqinida",
+              "Eski shaharda",
+              "Vokzal yaqinida"
+            ]
+          },
+          {
+            "uz": "Ular har kuni ertalab nima qiladi?",
+            "answer": "Plyajda sayr qiladi",
+            "wrong": [
+              "Dengizda choʻmiladi",
+              "Eski shaharga boradi",
+              "Kech uygʻonadi"
+            ]
+          },
+          {
+            "uz": "Ular ertaga qayerga bormoqchi?",
+            "answer": "Togʻlarga",
+            "wrong": [
+              "Dengizga",
+              "Uyga",
+              "Boshqa mamlakatga"
+            ]
+          },
+          {
+            "uz": "Ularda qanday chipta bor?",
+            "answer": "Avtobus chiptasi",
+            "wrong": [
+              "Poyezd chiptasi",
+              "Samolyot chiptasi",
+              "Kino chiptasi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

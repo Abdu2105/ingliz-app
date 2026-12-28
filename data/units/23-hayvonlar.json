@@ -13,6 +13,36 @@
         "dog",
         "bird",
         "horse"
+      ],
+      "extra": [
+        {
+          "id": "u23l1b1",
+          "type": "build",
+          "uz": "Mening mushugim va ikkita itim bor.",
+          "en": "I have a cat and two dogs.",
+          "accept": [
+            "I have two dogs and a cat."
+          ],
+          "distractors": [
+            "has",
+            "are"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u23l1b2",
+          "type": "build",
+          "uz": "Anavi qush juda chiroyli.",
+          "en": "That bird is very beautiful.",
+          "accept": [],
+          "distractors": [
+            "those",
+            "are"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -23,6 +53,21 @@
         "mouse",
         "lion",
         "tiger"
+      ],
+      "extra": [
+        {
+          "id": "u23l2b1",
+          "type": "build",
+          "uz": "Sher — juda kuchli hayvon.",
+          "en": "The lion is a very strong animal.",
+          "accept": [],
+          "distractors": [
+            "an",
+            "are"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -33,7 +78,111 @@
         "pet",
         "zoo",
         "farm"
+      ],
+      "extra": [
+        {
+          "id": "u23l3b1",
+          "type": "build",
+          "uz": "Hayvonot bogʻida maymunlar koʻp.",
+          "en": "There are many monkeys in the zoo.",
+          "accept": [
+            "In the zoo there are many monkeys."
+          ],
+          "distractors": [
+            "much",
+            "is"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u23l3b2",
+          "type": "build",
+          "uz": "Mening uy hayvonim — oq quyon.",
+          "en": "My pet is a white rabbit.",
+          "accept": [
+            "A white rabbit is my pet."
+          ],
+          "distractors": [
+            "are",
+            "farm"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
+    },
+    {
+      "id": "u23r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "My grandfather has a farm.",
+            "uz": "Bobomning fermasi bor."
+          },
+          {
+            "en": "There are five cows, twenty sheep and a horse.",
+            "uz": "U yerda beshta sigir, yigirmata qoʻy va bitta ot bor."
+          },
+          {
+            "en": "Every summer I help him with the animals.",
+            "uz": "Har yoz unga hayvonlarga qarashda yordam beraman."
+          },
+          {
+            "en": "I can ride the horse, but not very fast.",
+            "uz": "Men otga mina olaman, lekin juda tez emas."
+          },
+          {
+            "en": "His dog is old and slow.",
+            "uz": "Uning iti qari va sekin."
+          },
+          {
+            "en": "My pet is a small white cat.",
+            "uz": "Mening uy hayvonim — kichkina oq mushuk."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Fermada nechta qoʻy bor?",
+            "answer": "20 ta",
+            "wrong": [
+              "5 ta",
+              "12 ta",
+              "1 ta"
+            ]
+          },
+          {
+            "uz": "Ferma kimniki?",
+            "answer": "Bobosiniki",
+            "wrong": [
+              "Otasiniki",
+              "Amakisiniki",
+              "Doʻstiniki"
+            ]
+          },
+          {
+            "uz": "It qanday?",
+            "answer": "Qari va sekin",
+            "wrong": [
+              "Yosh va tez",
+              "Katta va kuchli",
+              "Kichkina va oq"
+            ]
+          },
+          {
+            "uz": "Hikoya qiluvchining uy hayvoni qaysi?",
+            "answer": "Mushuk",
+            "wrong": [
+              "It",
+              "Quyon",
+              "Qush"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

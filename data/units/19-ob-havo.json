@@ -14,6 +14,21 @@
         "snow",
         "wind",
         "cloud"
+      ],
+      "extra": [
+        {
+          "id": "u19l1b1",
+          "type": "build",
+          "uz": "Men shamolni yoqtirmayman.",
+          "en": "I don't like the wind.",
+          "accept": [],
+          "distractors": [
+            "doesn't",
+            "rain"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -24,6 +39,40 @@
         "warm",
         "sunny",
         "rainy"
+      ],
+      "extra": [
+        {
+          "id": "u19l2b1",
+          "type": "build",
+          "uz": "Bugun havo sovuq va yomgʻirli.",
+          "en": "It is cold and rainy today.",
+          "accept": [
+            "Today it is cold and rainy.",
+            "It is rainy and cold today.",
+            "Today it is rainy and cold."
+          ],
+          "distractors": [
+            "hot",
+            "snow"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u19l2b2",
+          "type": "build",
+          "uz": "Havo iliq va quyoshli.",
+          "en": "The weather is warm and sunny.",
+          "accept": [
+            "The weather is sunny and warm."
+          ],
+          "distractors": [
+            "sun",
+            "cold"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
     },
     {
@@ -34,7 +83,107 @@
         "autumn",
         "winter",
         "season"
+      ],
+      "extra": [
+        {
+          "id": "u19l3b1",
+          "type": "build",
+          "uz": "Yozda juda issiq boʻladi.",
+          "en": "It is very hot in summer.",
+          "accept": [
+            "In summer it is very hot."
+          ],
+          "distractors": [
+            "on",
+            "winter"
+          ],
+          "status": "approved",
+          "note": ""
+        },
+        {
+          "id": "u19l3b2",
+          "type": "build",
+          "uz": "Biz yozda daryoda choʻmilamiz.",
+          "en": "We swim in the river in summer.",
+          "accept": [
+            "In summer we swim in the river."
+          ],
+          "distractors": [
+            "at",
+            "winter"
+          ],
+          "status": "approved",
+          "note": ""
+        }
       ]
+    },
+    {
+      "id": "u19r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "Today it is cold and rainy.",
+            "uz": "Bugun havo sovuq va yomgʻirli."
+          },
+          {
+            "en": "The wind is strong, so I am wearing a warm coat.",
+            "uz": "Shamol kuchli, shuning uchun issiq palto kiyganman."
+          },
+          {
+            "en": "My brother likes winter because he loves snow.",
+            "uz": "Akam qishni yoqtiradi, chunki qorni juda yaxshi koʻradi."
+          },
+          {
+            "en": "I don't like winter. I love summer.",
+            "uz": "Men qishni yoqtirmayman. Men yozni juda yaxshi koʻraman."
+          },
+          {
+            "en": "In summer it is hot and sunny, and we swim in the river.",
+            "uz": "Yozda havo issiq va quyoshli, biz daryoda choʻmilamiz."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Bugun havo qanday?",
+            "answer": "Sovuq va yomgʻirli",
+            "wrong": [
+              "Issiq va quyoshli",
+              "Sovuq va qorli",
+              "Iliq va shamolsiz"
+            ]
+          },
+          {
+            "uz": "Akasi nega qishni yoqtiradi?",
+            "answer": "Qorni yaxshi koʻradi",
+            "wrong": [
+              "Yomgʻirni yaxshi koʻradi",
+              "Qishda dam oladi",
+              "Tugʻilgan kuni qishda"
+            ]
+          },
+          {
+            "uz": "Hikoya qiluvchi qaysi faslni yaxshi koʻradi?",
+            "answer": "Yozni",
+            "wrong": [
+              "Qishni",
+              "Bahorni",
+              "Kuzni"
+            ]
+          },
+          {
+            "uz": "Ular yozda nima qiladi?",
+            "answer": "Daryoda choʻmiladi",
+            "wrong": [
+              "Togʻga chiqadi",
+              "Futbol oʻynaydi",
+              "Bogʻda ishlaydi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

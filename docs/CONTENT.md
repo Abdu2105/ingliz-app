@@ -30,7 +30,7 @@ Illustrative shapes (the schema file is authoritative once it exists):
   "lessons": [{ "id": "u01l1", "words": ["hello", "goodbye", "yes", "no"],
                 "extra": [{ "id": "u01l1b1", "type": "build",
                             "uz": "Salom, mening ismim Ali.", "en": "Hello, my name is Ali.",
-                            "accept": [] }] }] }
+                            "accept": [], "status": "approved", "note": "" }] }] }
 
 // grammar/to-be-1.json
 { "id": "to-be-1", "title": "I am, you are", "status": "approved",
@@ -46,7 +46,7 @@ A reading and listening lesson (`u07r`, always last in its unit) has a `title` a
 Conventions the validator enforces:
 - A unit file is named `NN-slug.json` where `NN` equals the unit's `order`; a grammar file is named `<id>.json`.
 - Exercise ids are global across units and grammar files. Use `<lessonId>b<n>` for a lesson's builds and `<grammarId>-e<n>` for a topic's exercises.
-- A lesson lists `words`, `letters` or `sounds` (unit 0), an optional `grammar` topic (which must also be in the unit's `grammar`), and `extra` hand-written exercises.
+- A lesson lists `words`, `letters` or `sounds` (unit 0), an optional `grammar` topic (which must also be in the unit's `grammar`), and `extra` hand-written exercises. An `extra` exercise carries its own `status`: until it is approved only that exercise is hidden. It uses only words taught up to its lesson (`tests/lessonExercises.test.ts`).
 - Letters and sounds in `sounds.json` carry a `status` like words do.
 
 ## Status and gating
@@ -87,11 +87,11 @@ Conventions the validator enforces:
 - **Report**: new words, words CEFR-J does not list as A1, headwords with several A1 parts of speech, missing IPA, words with no Tatoeba candidate.
 
 **review.csv**
-- Columns: `kind` (word | example | grammar | text), `id`, `en`, `uz`, `uzRead`, `ipa_us`, `example_en`, `example_uz`, `status`, `comment`.
+- Columns: `kind` (word | example | grammar | sentence | text), `id`, `en`, `uz`, `uzRead`, `ipa_us`, `example_en`, `example_uz`, `status`, `comment`.
 - The owner fills `status` with `ok` or `fix` and writes a reason in `comment`.
 - Write the file as UTF-8 **with BOM** and CRLF, so Excel on Windows shows Uzbek characters correctly. Import must also accept files re-saved by Excel or Google Sheets.
 - On import, `ok` → `approved`; `fix` → status `fix` with the comment kept in `note` for the next drafting pass.
-- **Rows**: a `word` row carries the word and its first example; each further example is an `example` row with id `word#N`; a `grammar` row has the title in `en`, the explanation in `uz`, and the examples and exercises one per line in `example_en`/`example_uz` (exercises marked `▸`). An item's previous note (a `fix` reason, or a draft's note such as why it went back to draft) is pre-filled in `comment`. Unit 0 rows: a `letter` row has the letter's note in `uz` and its name in `uzRead`; a `sound` row has the title and explanation in `uz` and its examples and minimal pairs (`a / b`) one per line.
+- **Rows**: a `word` row carries the word and its first example; each further example is an `example` row with id `word#N`; a `grammar` row has the title in `en`, the explanation in `uz`, and the examples and exercises one per line in `example_en`/`example_uz` (exercises marked `▸`). An item's previous note (a `fix` reason, or a draft's note such as why it went back to draft) is pre-filled in `comment`. Unit 0 rows: a `letter` row has the letter's note in `uz` and its name in `uzRead`; a `sound` row has the title and explanation in `uz` and its examples and minimal pairs (`a / b`) one per line. A `sentence` row is a lesson's `extra` exercise: `en` and `uz`, with the other accepted answers in `example_en`; only `uz` is editable.
 - **Edits in the sheet**: the owner may also correct `uz` (meanings separated by `;`), `uzRead` and `example_uz` directly (for grammar: `uz` and the `example_uz` lines). Edits are applied with normalised apostrophes. Changes to any other column are reported and that row is skipped. A `fix` on an example row sends its word back to `fix` with the note `misol N: …`.
 - **Phone review page**: the owner may review on a phone instead, in a claude.ai artifact that shows the same rows and saves each decision (`ok`/`fix`, comment, edited Uzbek cells) in the artifact's database under `decisions/<kind>:<id>` (`#` written as `~`). Claude saves that collection to a folder and runs `review:import-decisions <dir>`, which turns the decisions into review rows (`decisionsToRows`) and applies them exactly like `review:import`. Saved decision files are named after the key, percent-encoded with `~` spelled `@` (`example%3Ahello@2.json`). Each round gets its own collection: `review:page-json <out> --collection decisions-r2 --skip-ok <previous round dir>` leaves out rows already marked ok, and the previous round's decisions are imported together with the new ones (a word is approved only when its main row is ok). Example rows on the page show their word's meaning and reading.
 - **Reading back**: UTF-8 with or without BOM; comma, semicolon (Excel in Uzbek/Russian locales) or tab; CRLF or LF; columns matched by header name. A file saved in a legacy code page (Excel's plain "CSV") is refused with a request to save as "CSV UTF-8". An untouched sheet changes nothing.
