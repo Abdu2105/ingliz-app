@@ -265,3 +265,47 @@ describe('App skipping ("Bilaman")', () => {
 function emptyDayFor(app: App) {
   return { day: app.todayKey(), activeMs: 0, goalMet: false, xp: 0, answers: 0, correct: 0 };
 }
+
+describe('App.applyPlacement', () => {
+  const result = { passed: 1, total: 3, startUnitId: 'u02', skills: [] };
+
+  it('skips every earlier unit at once, beyond the daily limit and without using it up', async () => {
+    const { app, repo } = await makeApp();
+    await app.applyPlacement(result, true);
+    expect([...app.units.keys()].sort()).toEqual(['u00', 'u01']);
+    expect([...app.lessons.keys()].sort()).toEqual(['u00l1', 'u00l2', 'u01l1', 'u01l2']);
+    expect(app.meta.xp).toBe(0);
+    expect(app.today()).toEqual(emptyDayFor(app));
+    expect(app.skipBudgetLeft()).toBe(3);
+    const saved = await repo.loadAll(T0);
+    expect(saved.meta.placement).toEqual({ at: T0, passed: 1, total: 3, skippedAt: T0 });
+    expect(saved.meta.firstLessonAt).toBe(T0);
+    expect(saved.units.map((u) => u.id)).toEqual(['u00', 'u01']);
+    expect(AppDataSchema.safeParse(app.exportData()).success).toBe(true);
+  });
+
+  it('still counts a "Bilaman" skip made the same day', async () => {
+    const { app } = await makeApp();
+    await app.applyPlacement(result, true);
+    vi.setSystemTime(T0 + MIN);
+    expect(await app.skipLesson('u02l1')).toBe(true);
+    expect(app.skipBudgetLeft()).toBe(2);
+  });
+
+  it('keeps lessons, units and cards the learner already has', async () => {
+    const own = { ...knownCard('w:hello', T0 - 5 * DAY, 0), stability: 3 };
+    const lesson = { id: 'u01l1', doneAt: T0 - DAY, times: 2, bestAccuracy: 1 };
+    const { app } = await makeApp(data({ cards: [own], lessons: [lesson] }));
+    await app.applyPlacement(result, true);
+    expect(app.cards.get('w:hello')).toEqual(own);
+    expect(app.lessons.get('u01l1')).toEqual(lesson);
+  });
+
+  it('only remembers the result when the learner wants to study everything', async () => {
+    const { app } = await makeApp();
+    await app.applyPlacement(result, false);
+    expect(app.meta.placement).toEqual({ at: T0, passed: 1, total: 3 });
+    expect(app.lessons.size + app.units.size + app.cards.size).toBe(0);
+    expect(app.meta.firstLessonAt).toBeUndefined();
+  });
+});

@@ -116,6 +116,36 @@ export const uz = {
     progress: (i: number, n: number) => `${i} / ${n}`,
   },
 
+  placement: {
+    title: 'Daraja testi',
+    offerTitle: 'Ingliz tilini biroz bilasizmi?',
+    offerText: 'Qisqa test topshiring, qaysi boʻlimdan boshlashni aytamiz.',
+    offerButton: 'Darajamni aniqlash',
+    intro: 'Bilimingizni tekshirib, qaysi boʻlimdan boshlash kerakligini aytamiz.',
+    introPoints: [
+      'Lugʻat, tinglash, grammatika va oʻqish boʻyicha savollar',
+      'Oson savoldan qiyiniga qarab boradi va qiyinlashganda toʻxtaydi',
+      'Bilmasangiz, “Bilmayman”ni bosing. Taxmin qilish shart emas',
+    ],
+    stage: (i: number, n: number) => `${i}-bosqich, jami ${n} ta`,
+    dontKnow: 'Bilmayman',
+    exitConfirm: 'Chiqsangiz, test natijasi saqlanmaydi.',
+    sentencePrompt: 'Eshiting. Bu gap nimani anglatadi?',
+    readingPrompt: 'Oʻqing va savolga javob bering',
+    skills: { words: 'Lugʻat', listening: 'Tinglash', grammar: 'Grammatika', reading: 'Oʻqish' },
+    resultTitle: 'Sizning darajangiz',
+    level: (passed: number, total: number) => (passed === 0 ? 'Boshlangʻich' : passed === total ? 'A1 toʻliq' : `A1 · ${passed}/${total}`),
+    fromZero: 'Eng boshidan boshlaganingiz maʼqul. Darslar qisqa va oson.',
+    startAt: (unit: string) => `Siz uchun mos joy: «${unit}». Undan oldingi boʻlimlarni bilasiz.`,
+    knowsAll: 'Siz A1 kursidagi hamma narsani bilasiz. A2 darslari hozircha yoʻq.',
+    skipTo: (order: number) => `${order}-boʻlimdan boshlash`,
+    skipAll: 'Hammasini oʻrganilgan deb belgilash',
+    learnAll: 'Hammasini boshidan oʻrganaman',
+    skipNote:
+      'Oʻtkazib yuborilgan boʻlimlar oʻrganilgan deb belgilanadi. Ular ochiq qoladi, istagan payt qayta oʻtishingiz mumkin. Belgilashni bekor qilib boʻlmaydi.',
+    last: (level: string) => `Oxirgi natija: ${level}`,
+  },
+
   results: {
     lessonDone: 'Dars tugadi!',
     reviewDone: 'Takrorlash tugadi!',

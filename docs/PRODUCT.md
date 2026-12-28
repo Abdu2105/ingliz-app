@@ -28,6 +28,10 @@ Lessons, reviews, unit tests and their result screens are full screen with the t
 
 Afterwards, offer "Bosh ekranga qo'shish" using `beforeinstallprompt` when the browser supports it, and show manual steps otherwise.
 
+## Placement test
+
+Bosh offers it on a card until the first lesson is done or the test is taken; Profil always has it, with the last result. It runs full screen: an intro, the questions (the answer is marked right or wrong and the next question follows by itself; "Bilmayman" skips one), then the level, the score per skill, and two buttons: start at the found unit, or study everything. The rules are in `docs/LEARNING.md`.
+
 ## Gamification
 
 Light-touch. Motivation for one beginner, not competition.

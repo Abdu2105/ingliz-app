@@ -330,6 +330,29 @@ function exerciseView(ex: Exercise, env: StepEnv): HTMLElement {
   }
 }
 
+// ---------------------------------------------------------------- placement test
+
+export function sentenceStep(q: { audio: string; options: string[]; answer: string }, env: StepEnv): HTMLElement {
+  setTimeout(() => void env.app.speaker.speak(q.audio), 200);
+  return optionsExercise(env, {
+    prompt: uz.placement.sentencePrompt,
+    head: [audioRow(env.app, q.audio, 'huge')],
+    options: q.options,
+    answer: q.answer,
+    speak: q.audio,
+  });
+}
+
+export function readingStep(q: { text: string; question: string; options: string[]; answer: string }, env: StepEnv): HTMLElement {
+  return optionsExercise(env, {
+    prompt: uz.placement.readingPrompt,
+    head: [h('p', { class: 'card', lang: 'en', text: q.text }), h('p', { style: { fontWeight: '700' }, text: q.question })],
+    options: q.options,
+    answer: q.answer,
+    speak: '',
+  });
+}
+
 // ---------------------------------------------------------------- match round
 
 function matchView(pairs: MatchPair[], env: StepEnv): HTMLElement {

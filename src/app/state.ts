@@ -7,6 +7,7 @@ import { computeStreak, dayKey, type StreakResult } from '../engine/daily';
 import type { ItemKey } from '../engine/items';
 import { isKind, parseItemKey } from '../engine/items';
 import type { PathOptions } from '../engine/path';
+import { placementSpreadDays, placementUnits, type PlacementResult } from '../engine/placement';
 import type { LessonRecord, Progress, UnitRecord } from '../engine/progress';
 import {
   addActiveTime,
@@ -243,7 +244,7 @@ export class App {
 
   /** Lesson skips left today (a unit needs SKIP_COST.unit). */
   skipBudgetLeft(): number {
-    return skipBudgetLeft(this.course, this.progress(), this.now());
+    return skipBudgetLeft(this.course, this.progress(), this.now(), this.meta.placement?.skippedAt);
   }
 
   /** What skipping these lessons would mark as learned. */
@@ -265,23 +266,49 @@ export class App {
   async skipUnit(unitId: string): Promise<boolean> {
     const unit = this.course.units.find((u) => u.id === unitId);
     if (!unit || this.skipBudgetLeft() < SKIP_COST.unit || !canSkipUnit(this.course, this.progress(), unitId)) return false;
-    await this.applySkip(unit.lessons.map((l) => l.id));
-    const rec = skippedUnitRecord(this.units.get(unitId), unitId, this.now());
-    this.units.set(unitId, rec);
-    await this.repo.putUnit(rec);
+    await this.applyUnitSkips([unitId], this.now());
     this.emit();
     return true;
   }
 
-  private async applySkip(lessonIds: string[]): Promise<void> {
-    const { cards, lessons } = planSkip(this.course, this.progress(), lessonIds, this.now());
+  /** Remembers a placement result and, when asked, marks every unit before the starting unit as known. */
+  async applyPlacement(result: PlacementResult, skip: boolean): Promise<void> {
+    const t = this.now();
+    const { passed, total } = result;
+    const unitIds = skip ? placementUnits(this.course, this.progress(), result.startUnitId) : [];
+    // Saved first: if the app closes midway, the skips already written still count as the test's.
+    const skippedAt = unitIds.length ? t : this.meta.placement?.skippedAt;
+    await this.updateMeta({ placement: { at: t, passed, total, ...(skippedAt === undefined ? {} : { skippedAt }) } });
+    if (unitIds.length) {
+      const lessonIds = this.lessonsOf(unitIds);
+      const cards = planSkip(this.course, this.progress(), lessonIds, t).cards.length;
+      await this.applyUnitSkips(unitIds, t, placementSpreadDays(cards));
+    }
+    this.emit();
+  }
+
+  private lessonsOf(unitIds: string[]): string[] {
+    return this.course.units.filter((u) => unitIds.includes(u.id)).flatMap((u) => u.lessons.map((l) => l.id));
+  }
+
+  private async applyUnitSkips(unitIds: string[], t: number, spreadDays?: number): Promise<void> {
+    await this.applySkip(this.lessonsOf(unitIds), t, spreadDays);
+    for (const id of unitIds) {
+      const rec = skippedUnitRecord(this.units.get(id), id, t);
+      this.units.set(id, rec);
+      await this.repo.putUnit(rec);
+    }
+  }
+
+  private async applySkip(lessonIds: string[], t = this.now(), spreadDays?: number): Promise<void> {
+    const { cards, lessons } = planSkip(this.course, this.progress(), lessonIds, t, spreadDays);
     await this.putCards(cards);
     for (const rec of lessons) {
       this.lessons.set(rec.id, rec);
       await this.repo.putLesson(rec);
     }
     // Skips are progress worth backing up too, so they start the reminder clock.
-    if (lessons.length && this.meta.firstLessonAt === undefined) await this.updateMeta({ firstLessonAt: this.now() });
+    if (lessons.length && this.meta.firstLessonAt === undefined) await this.updateMeta({ firstLessonAt: t });
   }
 
   private async maybeRequestPersist(): Promise<void> {

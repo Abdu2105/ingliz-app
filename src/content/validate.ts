@@ -6,6 +6,7 @@ import type { z } from 'zod';
 import {
   Credits,
   GrammarTopic,
+  PlacementFile,
   SoundsFile,
   Unit,
   WordsFile,
@@ -56,6 +57,8 @@ export function validateContent(raw: RawContent): ValidationResult {
   for (const [file, doc] of Object.entries(raw.grammar)) checkUzText('grammar', `grammar/${file}`, doc, errors);
   checkUzText('sounds', 'sounds.json', raw.sounds, errors);
 
+  if (raw.placement !== undefined) checkUzText('placement', 'placement.json', raw.placement, errors);
+
   // 2. Schemas.
   let schemaOk = true;
   const parse = <T>(schema: z.ZodType<T>, file: string, doc: unknown): T | undefined => {
@@ -81,6 +84,7 @@ export function validateContent(raw: RawContent): ValidationResult {
   }
   const sounds = parse(SoundsFile, 'sounds.json', raw.sounds);
   const credits = parse(Credits, 'credits.json', raw.credits);
+  const placement = raw.placement === undefined ? undefined : parse(PlacementFile, 'placement.json', raw.placement);
 
   // 3. Per-word content rules.
   for (const w of words ?? []) {
@@ -142,6 +146,22 @@ export function validateContent(raw: RawContent): ValidationResult {
     }
   }
 
+  // 7. Placement stages cover the units in order, up to the last one.
+  if (placement) {
+    dup('placement stage id', placement.stages.map((s) => s.id));
+    let last = 0;
+    for (const s of placement.stages) {
+      const order = units.find((u) => u.unit.id === s.through)?.unit.order;
+      if (order === undefined) errors.push(`placement.json ${s.id}: unknown unit "${s.through}"`);
+      else if (order <= last) errors.push(`placement.json ${s.id}: must end after the stage before it`);
+      else last = order;
+      for (const q of s.questions) {
+        if (new Set([q.answer, ...q.wrong]).size !== 4) errors.push(`placement.json ${s.id}: repeated options in "${q.uz}"`);
+      }
+    }
+    if (last !== Math.max(...units.map((u) => u.unit.order))) errors.push('placement.json: the last stage must end at the last unit');
+  }
+
   const bundle =
     schemaOk && words && sounds && credits
       ? {
@@ -150,6 +170,7 @@ export function validateContent(raw: RawContent): ValidationResult {
           grammar: grammar.map((g) => g.topic),
           sounds,
           credits,
+          ...(placement ? { placement } : {}),
         }
       : undefined;
   return bundle ? { errors, bundle } : { errors };

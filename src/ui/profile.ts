@@ -1,5 +1,6 @@
 /** Profil: statistics, sharing, backup, settings, credits and the version (hidden unlock). */
 import type { App } from '../app/state';
+import { placementAvailable } from '../engine/placement';
 import { buildShareText } from '../engine/share';
 import { BACKUP_MIME, backupFileName, createBackup, daysSince, parseBackup } from '../storage/backup';
 import { uz } from '../i18n/uz';
@@ -139,6 +140,18 @@ export function renderProfile(shell: Shell, el: HTMLElement): void {
         stat(String(app.lessons.size), uz.profile.lessons),
       ),
     ),
+    placementAvailable(app.course)
+      ? h(
+          'section',
+          { class: 'section card stack' },
+          h('h2', { text: uz.placement.title }),
+          h('p', {
+            class: 'small',
+            text: app.meta.placement ? uz.placement.last(uz.placement.level(app.meta.placement.passed, app.meta.placement.total)) : uz.placement.offerText,
+          }),
+          h('button', { class: 'btn block', text: uz.placement.offerButton, on: { click: () => shell.startPlacement() } }),
+        )
+      : '',
     h('section', { class: 'section' }, h('button', { class: 'btn primary block big', text: `📤 ${uz.profile.share}`, on: { click: () => void share(app) } })),
     h(
       'section',

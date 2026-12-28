@@ -222,6 +222,24 @@ export const Credits = z
   .strict();
 export type Credits = z.infer<typeof Credits>;
 
+/** One stage of the placement test: the units it covers and a short passage with two questions. */
+export const PlacementStage = z
+  .object({
+    id: Id,
+    /** The last unit of the stage; it begins after the previous stage's last unit. */
+    through: Id,
+    /** Status of the passage. Until it is approved the stage asks word questions instead. */
+    status: Status,
+    text: NonEmpty,
+    questions: z.array(z.object({ uz: NonEmpty, answer: NonEmpty, wrong: z.array(NonEmpty).length(3) }).strict()).length(2),
+    note: z.string().default(''),
+  })
+  .strict();
+export type PlacementStage = z.infer<typeof PlacementStage>;
+
+export const PlacementFile = z.object({ stages: z.array(PlacementStage).min(1) }).strict();
+export type PlacementFile = z.infer<typeof PlacementFile>;
+
 /** All content files, parsed. */
 export interface ContentBundle {
   words: Word[];
@@ -229,6 +247,7 @@ export interface ContentBundle {
   grammar: GrammarTopic[];
   sounds: SoundsFile;
   credits: Credits;
+  placement?: PlacementFile;
 }
 
 /** Raw (unparsed) content as read from disk or fetched: file name → JSON value. */
@@ -240,9 +259,11 @@ export interface RawContent {
   grammar: Record<string, unknown>;
   sounds: unknown;
   credits: unknown;
+  /** placement.json; without it there is no placement test. */
+  placement?: unknown;
 }
 
-export type ContentFileKind = 'words' | 'unit' | 'grammar' | 'sounds' | 'credits';
+export type ContentFileKind = 'words' | 'unit' | 'grammar' | 'sounds' | 'credits' | 'placement';
 
 /**
  * Paths of every Uzbek-language field per file kind. `[]` steps into every array
@@ -264,6 +285,7 @@ export const UZ_FIELDS: Record<ContentFileKind, string[]> = {
     'sounds[].pairs[][1].uz',
   ],
   credits: [],
+  placement: ['stages[].questions[].uz', 'stages[].questions[].answer', 'stages[].questions[].wrong[]'],
 };
 
 type Step = { kind: 'key'; key: string } | { kind: 'each' } | { kind: 'index'; index: number };

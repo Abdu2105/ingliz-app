@@ -11,6 +11,7 @@ import { renderWords } from './words';
 import { renderGrammarTab } from './grammarTab';
 import { renderProfile } from './profile';
 import { runSession, type SessionHost, type SessionSpec } from './session';
+import { showPlacementIntro } from './placement';
 import { appUpdates } from '../app/update';
 
 export type Tab = 'home' | 'words' | 'grammar' | 'profile';
@@ -154,6 +155,10 @@ export class Shell implements SessionHost {
 
   start(spec: SessionSpec, then?: () => void): void {
     void runSession(this.app, this, spec, then);
+  }
+
+  startPlacement(): void {
+    showPlacementIntro(this.app, this);
   }
 
   hasNext(): boolean {

@@ -9,6 +9,7 @@ import type {
   GrammarTopic,
   HandExercise,
   Letter,
+  PlacementStage,
   RawContent,
   Sound,
   Unit,
@@ -43,6 +44,12 @@ export interface CourseUnit {
   lessons: CourseLesson[];
 }
 
+export interface CoursePlacementStage {
+  through: string;
+  /** Left out until approved. */
+  passage?: Pick<PlacementStage, 'text' | 'questions'>;
+}
+
 export interface Course {
   units: CourseUnit[];
   words: Map<string, Word>;
@@ -53,6 +60,8 @@ export interface Course {
   exercises: Map<string, HandExercise>;
   lessons: Map<string, CourseLesson>;
   credits: Credits;
+  /** Stages of the placement test; empty when there is none. */
+  placement: CoursePlacementStage[];
 }
 
 export function buildCourse(bundle: ContentBundle): Course {
@@ -113,7 +122,14 @@ export function buildCourse(bundle: ContentBundle): Course {
       };
     });
 
-  return { units, words, grammar, letters, sounds, exercises, lessons, credits: bundle.credits };
+  const placement = (bundle.placement?.stages ?? []).map(
+    (s): CoursePlacementStage => ({
+      through: s.through,
+      ...(s.status === 'approved' ? { passage: { text: s.text, questions: s.questions } } : {}),
+    }),
+  );
+
+  return { units, words, grammar, letters, sounds, exercises, lessons, credits: bundle.credits, placement };
 }
 
 /** Validate raw content and build the course. Throws when content is invalid (CI prevents that). */

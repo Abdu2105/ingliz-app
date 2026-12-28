@@ -28,6 +28,15 @@ export const Meta = z.object({
   persistRequested: z.boolean().default(false),
   /** uzRead was switched off once after the last A1 unit; never switched off automatically again. */
   uzReadAutoOffDone: z.boolean().default(false),
+  /** The last placement test. `skippedAt` marks the skips made from it (they are outside the daily limit). */
+  placement: z
+    .object({
+      at: z.number(),
+      passed: z.number().int().min(0),
+      total: z.number().int().min(1),
+      skippedAt: z.number().optional(),
+    })
+    .optional(),
 });
 export type Meta = z.infer<typeof Meta>;
 

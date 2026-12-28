@@ -1,5 +1,6 @@
 /** Bosh: streak, XP, the daily-goal ring, the lesson path and the Boshlash button. */
 import { lessonState, nextStep, testState, unitState } from '../engine/path';
+import { placementAvailable } from '../engine/placement';
 import { buildSession } from '../engine/session';
 import { canSkipUnit, lessonToSkip, SKIP_COST, testScoreToShow } from '../engine/skip';
 import { backupReminderDue, daysSince } from '../storage/backup';
@@ -65,6 +66,19 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
         { class: 'banner', style: { marginBottom: '12px' } },
         h('p', { text: uz.home.backupReminder(daysSince(since, app.now())) }),
         h('button', { class: 'btn block', text: uz.home.backupReminderButton, on: { click: () => shell.showTab('profile') } }),
+      ),
+    );
+  }
+
+  // A newcomer may already know some English: offer the test until they start or take it.
+  if (app.lessons.size === 0 && !app.meta.placement && placementAvailable(app.course)) {
+    el.append(
+      h(
+        'div',
+        { class: 'banner info', style: { marginBottom: '12px' } },
+        h('p', { style: { fontWeight: '700' }, text: uz.placement.offerTitle }),
+        h('p', { text: uz.placement.offerText }),
+        h('button', { class: 'btn block', text: uz.placement.offerButton, on: { click: () => shell.startPlacement() } }),
       ),
     );
   }

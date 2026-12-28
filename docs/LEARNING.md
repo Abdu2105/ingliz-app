@@ -8,9 +8,18 @@ The learner starts from zero, studies 10–15 minutes a day, and needs the app t
 - **Units 1…N** (25–30 themed units, ordered by everyday usefulness: greetings, numbers, family, colours, food, time, home, city…). Each unit has 3–5 **lessons** (2 for a small theme); a lesson introduces 4–6 new words (a few have 3) and takes 5–8 minutes. Short lessons are padded (see Lesson composition).
 - **Grammar** (15–20 A1 topics) is attached to units: a unit links 0–2 grammar topics, taught where their vocabulary appears (e.g. *have/has* and *my/your* in the family unit).
 - Each unit ends with a **unit test**: a mixed check over the unit's words and grammar. It asks one question per item, at most 20: when the unit teaches more, words, grammar sentences, letters and sounds keep their share and the items are drawn at random. Passing (≥ 80%) completes the unit; retries are unlimited.
-- **Unlocking is linear**: a lesson opens when the previous one is done, a unit when the previous unit test is passed. No placement test. A hidden "Hammasini ochish" switch (tap the version number in Profil 5 times) unlocks everything for content review. It still never shows unapproved content: a "Tayyorlanmoqda" unit stays closed.
+- **Unlocking is linear**: a lesson opens when the previous one is done, a unit when the previous unit test is passed. Someone who already knows some English can take the placement test (below). A hidden "Hammasini ochish" switch (tap the version number in Profil 5 times) unlocks everything for content review. It still never shows unapproved content: a "Tayyorlanmoqda" unit stays closed.
 - **"Bilaman" (skip what one knows)**: an unfolded unit that is not passed has two buttons below its unit test. "Bu darsni bilaman" marks the unit's next open lesson as known, and "Boʻlimni bilaman" marks the whole unit, even a locked one, as known (every unfinished lesson, plus the unit test as passed). There is one daily budget of 3 per learning day: a lesson costs 1 and a unit costs 3, so the limit is one unit or three lessons. Every item of a skipped lesson that has no card yet gets a *known* card (stability 21 days, so it is *yodlangan*), with its first review spread over 21–34 days. Existing cards are not touched. Skipped lessons are recorded with `times: 0`, and a skipped unit is passed with a `bestScore` below the pass mark. The budget is counted from those records, so nothing extra is stored. Skipped items count as learned everywhere (Lugʻat, Grammatika, stats, share text), but a skip gives no XP, study time or streak, and it never triggers the uzRead auto-off. A confirmation guards each skip; there is no undo (`src/engine/skip.ts`).
 - The structure must accept A2+ units later without schema changes (`cefr` field on units and words).
+
+## Placement test
+
+"Daraja testi" (`src/engine/placement.ts`, stages and passages in `data/placement.json`) finds the unit to start from. It measures inside A1 only, because that is all the course teaches.
+
+- **Stages**: units 1–5, 6–11, 12–17, 18–22, 23–27, easiest first. Each asks 10 questions: 3 words (choice), 3 listening (1 word, 2 sentences → Uzbek meaning), 2 grammar (`build`) and 2 about a short passage. With no English voice, or while the passage is not approved, word questions take the place of the missing ones.
+- **Passing** takes 8 of 10. The third mistake in a stage ends the test; "Bilmayman" is a mistake. The learner starts at the first unit of the first stage not passed (unit 0 when none is).
+- **Afterwards the learner chooses**: mark every earlier unit as learned, or study everything. Marking works like "Bilaman" but ignores the daily limit and does not use it up, and spreads the first reviews at about 10 a day from day 21. Skipped lessons can be replayed.
+- No XP, study time, streak or card ratings; an abandoned test saves nothing; it can be retaken at any time.
 
 ## Items and spaced repetition
 

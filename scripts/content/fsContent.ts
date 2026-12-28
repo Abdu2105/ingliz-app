@@ -26,6 +26,7 @@ export function readRawContent(dataDir = DATA_DIR): RawContent {
     grammar,
     sounds: readJson(join(dataDir, 'sounds.json')),
     credits: readJson(join(dataDir, 'credits.json')),
+    ...(existsSync(join(dataDir, 'placement.json')) ? { placement: readJson(join(dataDir, 'placement.json')) } : {}),
   };
 }
 
@@ -38,6 +39,7 @@ export function normalizeDataDir(dataDir = DATA_DIR): string[] {
   const targets: { kind: ContentFileKind; path: string; rel: string }[] = [
     { kind: 'words', path: join(dataDir, 'words.json'), rel: 'words.json' },
     { kind: 'sounds', path: join(dataDir, 'sounds.json'), rel: 'sounds.json' },
+    { kind: 'placement', path: join(dataDir, 'placement.json'), rel: 'placement.json' },
     ...jsonFiles(join(dataDir, 'units')).map((f) => ({ kind: 'unit' as const, path: join(dataDir, 'units', f), rel: `units/${f}` })),
     ...jsonFiles(join(dataDir, 'grammar')).map((f) => ({
       kind: 'grammar' as const,

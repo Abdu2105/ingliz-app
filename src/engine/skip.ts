@@ -21,9 +21,9 @@ const DAY = 86_400_000;
 const SPREAD_DAYS = 14;
 
 /** A card for an item the learner says they know: yodlangan, first review in 21–34 days. */
-export function knownCard(key: ItemKey, now: number, spread: number): CardRecord {
+export function knownCard(key: ItemKey, now: number, spread: number, spreadDays = SPREAD_DAYS): CardRecord {
   const base = reviewCard(newCard(key, now), Rating.Easy, now);
-  const scheduledDays = KNOWN_STABILITY_DAYS + (spread % SPREAD_DAYS);
+  const scheduledDays = KNOWN_STABILITY_DAYS + (spread % spreadDays);
   return {
     ...base,
     stability: KNOWN_STABILITY_DAYS,
@@ -40,6 +40,7 @@ export function planSkip(
   p: Progress,
   lessonIds: string[],
   now: number,
+  spreadDays = SPREAD_DAYS,
 ): { cards: CardRecord[]; lessons: LessonRecord[] } {
   const cards: CardRecord[] = [];
   const lessons: LessonRecord[] = [];
@@ -52,7 +53,7 @@ export function planSkip(
     for (const key of lesson.items) {
       if (p.cards.has(key) || seen.has(key)) continue;
       seen.add(key);
-      cards.push(knownCard(key, now, cards.length));
+      cards.push(knownCard(key, now, cards.length, spreadDays));
     }
   }
   return { cards, lessons };
@@ -77,14 +78,15 @@ export function testScoreToShow(u: UnitRecord | undefined): number | undefined {
   return u.bestScore;
 }
 
-export function skipBudgetLeft(course: Course, p: Progress, now: number): number {
+/** `placementAt`: skips made at that moment came from the placement test and cost nothing. */
+export function skipBudgetLeft(course: Course, p: Progress, now: number, placementAt?: number): number {
   const today = dayKey(now);
   const unitIds = new Set(course.units.map((u) => u.id));
-  const unitsToday = new Set([...p.units.values()].filter((u) => unitIds.has(u.id) && unitSkippedOn(u, today)).map((u) => u.id));
+  const unitsToday = new Set([...p.units.values()].filter((u) => unitIds.has(u.id) && u.passedAt !== placementAt && unitSkippedOn(u, today)).map((u) => u.id));
   let lessonsToday = 0;
   for (const l of p.lessons.values()) {
     const lesson = course.lessons.get(l.id);
-    if (lesson && l.times === 0 && dayKey(l.doneAt) === today && !unitsToday.has(lesson.unitId)) lessonsToday++;
+    if (lesson && l.times === 0 && l.doneAt !== placementAt && dayKey(l.doneAt) === today && !unitsToday.has(lesson.unitId)) lessonsToday++;
   }
   return Math.max(0, SKIP_BUDGET - SKIP_COST.unit * unitsToday.size - SKIP_COST.lesson * lessonsToday);
 }

@@ -1,0 +1,59 @@
+{
+  "stages": [
+    {
+      "id": "p1",
+      "through": "u05",
+      "status": "approved",
+      "text": "Hello! My name is Sara. This is my friend. His name is Ali. He is fourteen. His bag is blue. His book is red.",
+      "questions": [
+        { "uz": "Ali necha yoshda?", "answer": "14 yoshda", "wrong": ["4 yoshda", "12 yoshda", "15 yoshda"] },
+        { "uz": "Alining nimasi koʻk?", "answer": "Sumkasi", "wrong": ["Kitobi", "Ruchkasi", "Daftari"] }
+      ],
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "through": "u11",
+      "status": "approved",
+      "text": "I always drink tea in the morning. I eat bread and eggs. I start work at nine o'clock and finish at five. I never work on Sunday. On Sunday I go to a cafe with my friend.",
+      "questions": [
+        { "uz": "Bu odam soat nechada ish boshlaydi?", "answer": "Soat 9 da", "wrong": ["Soat 5 da", "Soat 7 da", "Soat 8 da"] },
+        { "uz": "Yakshanba kuni u nima qiladi?", "answer": "Doʻsti bilan kafega boradi", "wrong": ["Ishga boradi", "Uyda uxlaydi", "Uyda kitob oʻqiydi"] }
+      ],
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "through": "u17",
+      "status": "approved",
+      "text": "Anna is a doctor. She works in a hospital near the park. She usually goes to work by bus. Today she is not working. She is at home because she has a headache. She is drinking tea and listening to music.",
+      "questions": [
+        { "uz": "Anna odatda ishga qanday boradi?", "answer": "Avtobusda", "wrong": ["Poyezdda", "Taksida", "Piyoda"] },
+        { "uz": "Nega Anna bugun uyda?", "answer": "Boshi ogʻriyapti", "wrong": ["Bugun yakshanba", "Avtobus kelmadi", "Uyiga mehmon keldi"] }
+      ],
+      "note": ""
+    },
+    {
+      "id": "p4",
+      "through": "u22",
+      "status": "approved",
+      "text": "It is winter and the weather is very cold. Sam wants to buy a warm jacket. The black jacket is beautiful, but it is ninety dollars. The brown jacket is forty dollars. Sam has fifty dollars, so he buys the brown jacket.",
+      "questions": [
+        { "uz": "Nega Sem qora kurtkani olmadi?", "answer": "Puli yetmadi", "wrong": ["U chiroyli emas edi", "U yupqa edi", "U kichik edi"] },
+        { "uz": "Sem olgan kurtka necha dollar?", "answer": "40 dollar", "wrong": ["14 dollar", "50 dollar", "90 dollar"] }
+      ],
+      "note": ""
+    },
+    {
+      "id": "p5",
+      "through": "u27",
+      "status": "approved",
+      "text": "Last summer we went to the mountains by train. Our hotel was small but nice. On the second day I left my phone in a taxi. The driver found it and came to the hotel. He gave me the phone. I was very happy and said thank you.",
+      "questions": [
+        { "uz": "Telefon qayerda qolib ketgan edi?", "answer": "Taksida", "wrong": ["Mehmonxonada", "Poyezdda", "Togʻda"] },
+        { "uz": "Haydovchi nima qildi?", "answer": "Telefonni topib, qaytarib berdi", "wrong": ["Telefonni sotib yubordi", "Yangi telefon sotib oldi", "Mehmonxonaga qoʻngʻiroq qildi"] }
+      ],
+      "note": ""
+    }
+  ]
+}

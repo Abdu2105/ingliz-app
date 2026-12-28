@@ -9,6 +9,7 @@ const grammarUrls = import.meta.glob('/data/grammar/*.json', { query: '?url', im
 >;
 import wordsUrl from '/data/words.json?url';
 import soundsUrl from '/data/sounds.json?url';
+import placementUrl from '/data/placement.json?url';
 import creditsUrl from '/data/credits.json?url';
 
 async function getJson(url: string): Promise<unknown> {
@@ -25,13 +26,14 @@ async function fetchAll(urls: Record<string, string>): Promise<Record<string, un
 }
 
 export async function fetchCourse(): Promise<Course> {
-  const [words, sounds, credits, units, grammar] = await Promise.all([
+  const [words, sounds, credits, placement, units, grammar] = await Promise.all([
     getJson(wordsUrl),
     getJson(soundsUrl),
     getJson(creditsUrl),
+    getJson(placementUrl),
     fetchAll(unitUrls),
     fetchAll(grammarUrls),
   ]);
-  const raw: RawContent = { words, sounds, credits, units, grammar };
+  const raw: RawContent = { words, sounds, credits, placement, units, grammar };
   return loadCourse(raw);
 }

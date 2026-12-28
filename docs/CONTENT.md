@@ -10,6 +10,7 @@ data/
   units/NN-slug.json    one file per unit (00-alifbo, 01-salomlashish, …)
   grammar/slug.json     one file per grammar topic
   sounds.json           unit 0: letters, sounds, minimal pairs
+  placement.json        placement test: stages, reading passages and their questions
   credits.json          sources, licences, contributors (rendered by "Mualliflar va manbalar")
   LICENSE               CC BY-SA 4.0
 ```
@@ -49,7 +50,7 @@ Conventions the validator enforces:
 ## Status and gating
 
 `status` is one of `draft | fix | approved` on words and grammar topics.
-- The app only shows approved content.
+- The app only shows approved content. Placement passages carry a `status` too; they are not in `review.csv`, so the owner approves them in conversation.
 - A unit is playable only when every word and grammar topic it references is approved. Otherwise it shows as "Tayyorlanmoqda".
 - `content:validate` fails on:
   - schema errors;
