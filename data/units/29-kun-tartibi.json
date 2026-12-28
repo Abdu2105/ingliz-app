@@ -1,0 +1,193 @@
+{
+  "id": "u29",
+  "title": "Kun tartibi",
+  "order": 29,
+  "cefr": "A2",
+  "grammar": [
+    "a-the"
+  ],
+  "lessons": [
+    {
+      "id": "u29l1",
+      "words": [
+        "wake",
+        "brush",
+        "shower",
+        "bath",
+        "towel",
+        "soap"
+      ],
+      "extra": [
+        {
+          "id": "u29l1b1",
+          "type": "build",
+          "uz": "Qoʻlingizni sovun bilan yuving.",
+          "en": "Wash your hands with soap.",
+          "accept": [],
+          "distractors": [
+            "for",
+            "towel"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u29l2",
+      "words": [
+        "begin",
+        "end",
+        "hurry",
+        "busy",
+        "ready",
+        "daily"
+      ],
+      "extra": [
+        {
+          "id": "u29l2b1",
+          "type": "build",
+          "uz": "Dars soat sakkizda boshlanadi.",
+          "en": "The lesson begins at eight o'clock.",
+          "accept": [
+            "The lesson begins at eight.",
+            "The lesson starts at eight o'clock.",
+            "The class begins at eight o'clock."
+          ],
+          "distractors": [
+            "begin",
+            "in"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u29l3",
+      "words": [
+        "clean",
+        "put",
+        "keep",
+        "until",
+        "during"
+      ],
+      "extra": [
+        {
+          "id": "u29l3b1",
+          "type": "build",
+          "uz": "Men soat beshgacha ishlayman.",
+          "en": "I work until five o'clock.",
+          "accept": [
+            "I work until five."
+          ],
+          "distractors": [
+            "during",
+            "works"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u29l4",
+      "words": [
+        "again",
+        "once",
+        "twice",
+        "almost",
+        "soon"
+      ],
+      "grammar": "a-the"
+    },
+    {
+      "id": "u29r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "draft",
+        "lines": [
+          {
+            "en": "Tom is a cook in a busy cafe.",
+            "uz": "Tom gavjum kafeda oshpaz."
+          },
+          {
+            "en": "He wakes up at five o'clock, takes a shower and drinks a cup of coffee.",
+            "uz": "U soat beshda uygʻonadi, dush qabul qiladi va bir piyola qahva ichadi."
+          },
+          {
+            "en": "Then he hurries to the bus.",
+            "uz": "Keyin avtobusga shoshiladi."
+          },
+          {
+            "en": "His work begins at six, and the first people come at seven.",
+            "uz": "Uning ishi soat oltida boshlanadi, birinchi odamlar esa yettida keladi."
+          },
+          {
+            "en": "During the day he makes soup, meat and cakes.",
+            "uz": "Kun davomida u shoʻrva, goʻsht va tortlar tayyorlaydi."
+          },
+          {
+            "en": "At the end of the day he cleans the kitchen.",
+            "uz": "Kun oxirida u oshxonani tozalaydi."
+          },
+          {
+            "en": "He puts the cups and glasses in a big box.",
+            "uz": "U piyola va stakanlarni katta qutiga soladi."
+          },
+          {
+            "en": "Tom works until four o'clock.",
+            "uz": "Tom soat toʻrtgacha ishlaydi."
+          },
+          {
+            "en": "Twice a week he plays football with his friends.",
+            "uz": "Haftada ikki marta doʻstlari bilan futbol oʻynaydi."
+          },
+          {
+            "en": "At night he is tired, and he is almost always in bed at nine.",
+            "uz": "Kechasi u charchagan boʻladi va deyarli doim soat toʻqqizda yotadi."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Tom soat nechada uygʻonadi?",
+            "answer": "Soat 5 da",
+            "wrong": [
+              "Soat 4 da",
+              "Soat 6 da",
+              "Soat 9 da"
+            ]
+          },
+          {
+            "uz": "Tom qayerda ishlaydi?",
+            "answer": "Kafeda",
+            "wrong": [
+              "Mehmonxonada",
+              "Avtobusda",
+              "Doʻkonda"
+            ]
+          },
+          {
+            "uz": "Tom kun oxirida nima qiladi?",
+            "answer": "Oshxonani tozalaydi",
+            "wrong": [
+              "Tort tayyorlaydi",
+              "Qahva ichadi",
+              "Dush qabul qiladi"
+            ]
+          },
+          {
+            "uz": "Tom haftada necha marta futbol oʻynaydi?",
+            "answer": "Ikki marta",
+            "wrong": [
+              "Bir marta",
+              "Uch marta",
+              "Har kuni"
+            ]
+          }
+        ],
+        "note": ""
+      }
+    }
+  ]
+}

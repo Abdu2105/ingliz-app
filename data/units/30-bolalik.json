@@ -1,0 +1,204 @@
+{
+  "id": "u30",
+  "title": "Bolalik xotiralari",
+  "order": 30,
+  "cefr": "A2",
+  "grammar": [
+    "past-questions"
+  ],
+  "lessons": [
+    {
+      "id": "u30l1",
+      "words": [
+        "childhood",
+        "story",
+        "past",
+        "tree",
+        "toy",
+        "doll"
+      ],
+      "extra": [
+        {
+          "id": "u30l1b1",
+          "type": "build",
+          "uz": "Bobom menga hikoya aytib berdi.",
+          "en": "My grandfather told me a story.",
+          "accept": [
+            "My grandfather told a story to me."
+          ],
+          "distractors": [
+            "said",
+            "tell"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u30l2",
+      "words": [
+        "little",
+        "remember",
+        "grow",
+        "become",
+        "die",
+        "move"
+      ],
+      "extra": [
+        {
+          "id": "u30l2b1",
+          "type": "build",
+          "uz": "Uning ismini eslaysizmi?",
+          "en": "Do you remember his name?",
+          "accept": [
+            "Do you remember her name?"
+          ],
+          "distractors": [
+            "does",
+            "him"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u30l3",
+      "words": [
+        "build",
+        "break",
+        "catch",
+        "hide",
+        "jump"
+      ],
+      "extra": [
+        {
+          "id": "u30l3b1",
+          "type": "build",
+          "uz": "Men koptokni tuta olmayman.",
+          "en": "I can't catch the ball.",
+          "accept": [
+            "I cannot catch the ball.",
+            "I can not catch the ball."
+          ],
+          "distractors": [
+            "don't",
+            "hide"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u30l4",
+      "words": [
+        "climb",
+        "fight",
+        "cry",
+        "hold",
+        "let"
+      ],
+      "grammar": "past-questions"
+    },
+    {
+      "id": "u30r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "draft",
+        "lines": [
+          {
+            "who": "Anna",
+            "en": "Grandfather, where did you live in your childhood?",
+            "uz": "Bobo, bolaligingizda qayerda yashagansiz?"
+          },
+          {
+            "who": "Tom",
+            "en": "We lived in a little house near the river.",
+            "uz": "Biz daryo yaqinidagi kichkina uyda yashaganmiz."
+          },
+          {
+            "who": "Tom",
+            "en": "My father built it for us.",
+            "uz": "Uni bizga otam qurib bergan."
+          },
+          {
+            "who": "Anna",
+            "en": "Did you have many toys?",
+            "uz": "Oʻyinchoqlaringiz koʻpmidi?"
+          },
+          {
+            "who": "Tom",
+            "en": "No, I had one ball. But there was a big tree in our garden.",
+            "uz": "Yoʻq, bitta koptogim bor edi. Lekin bogʻimizda katta daraxt bor edi."
+          },
+          {
+            "who": "Tom",
+            "en": "Every day my brother and I climbed the tree and jumped in the river.",
+            "uz": "Har kuni ukam bilan daraxtga chiqib, daryoga sakrardik."
+          },
+          {
+            "who": "Anna",
+            "en": "Did you fight with your brother?",
+            "uz": "Ukangiz bilan urisharmidingiz?"
+          },
+          {
+            "who": "Tom",
+            "en": "Yes! He broke my ball, and I cried.",
+            "uz": "Ha! U koptogimni yorib qoʻygan, men yigʻlaganman."
+          },
+          {
+            "who": "Tom",
+            "en": "Then he gave me his bike for a week.",
+            "uz": "Keyin u menga velosipedini bir haftaga bergan."
+          },
+          {
+            "who": "Anna",
+            "en": "That is a good story! Tell me again tomorrow.",
+            "uz": "Yaxshi hikoya ekan! Ertaga yana aytib bering."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Bobosining uyi qayerda boʻlgan?",
+            "answer": "Daryo yaqinida",
+            "wrong": [
+              "Dengiz yaqinida",
+              "Maktab yaqinida",
+              "Shahar markazida"
+            ]
+          },
+          {
+            "uz": "Uyni kim qurgan?",
+            "answer": "Bobosining otasi",
+            "wrong": [
+              "Bobosining ukasi",
+              "Qoʻshnisi",
+              "Annaning otasi"
+            ]
+          },
+          {
+            "uz": "Bobosi nega yigʻlagan?",
+            "answer": "Ukasi koptogini yorib qoʻygan",
+            "wrong": [
+              "Daraxtdan yiqilgan",
+              "Velosipedi sinib qolgan",
+              "Oʻyinchoqlari yoʻqolgan"
+            ]
+          },
+          {
+            "uz": "Ukasi keyin nima qilgan?",
+            "answer": "Velosipedini berib turgan",
+            "wrong": [
+              "Yangi koptok olib bergan",
+              "Daraxtga chiqib ketgan",
+              "Hikoya aytib bergan"
+            ]
+          }
+        ],
+        "note": ""
+      }
+    }
+  ]
+}

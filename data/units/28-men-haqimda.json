@@ -1,0 +1,194 @@
+{
+  "id": "u28",
+  "title": "Men haqimda",
+  "order": 28,
+  "cefr": "A2",
+  "grammar": [
+    "present-two",
+    "mine-yours"
+  ],
+  "lessons": [
+    {
+      "id": "u28l1",
+      "words": [
+        "age",
+        "address",
+        "first-name",
+        "last-name",
+        "hometown"
+      ],
+      "extra": [
+        {
+          "id": "u28l1b1",
+          "type": "build",
+          "uz": "Uning familiyasi nima?",
+          "en": "What is her last name?",
+          "accept": [
+            "What is his last name?",
+            "What's her last name?",
+            "What's his last name?"
+          ],
+          "distractors": [
+            "who"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u28l2",
+      "words": [
+        "nationality",
+        "life",
+        "number",
+        "neighbor",
+        "kind"
+      ]
+    },
+    {
+      "id": "u28l3",
+      "words": [
+        "married",
+        "foreign",
+        "personal",
+        "together",
+        "both"
+      ],
+      "extra": [
+        {
+          "id": "u28l3b1",
+          "type": "build",
+          "uz": "Biz birga yashaymiz.",
+          "en": "We live together.",
+          "accept": [],
+          "distractors": [
+            "lives",
+            "both"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u28l4",
+      "words": [
+        "each-other",
+        "really",
+        "still",
+        "introduce"
+      ],
+      "grammar": "mine-yours",
+      "extra": [
+        {
+          "id": "u28l4b1",
+          "type": "build",
+          "uz": "Ular hali ham bir-birini sevadi.",
+          "en": "They still love each other.",
+          "accept": [],
+          "distractors": [
+            "loves",
+            "really"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u28l5",
+      "words": [
+        "talk",
+        "use",
+        "smile",
+        "laugh"
+      ],
+      "grammar": "present-two"
+    },
+    {
+      "id": "u28r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "draft",
+        "lines": [
+          {
+            "en": "Hello! My first name is Sara. My last name is Brown.",
+            "uz": "Salom! Ismim Sara. Familiyam Braun."
+          },
+          {
+            "en": "I am thirty years old and I am married.",
+            "uz": "Men oʻttiz yoshdaman va turmush qurganman."
+          },
+          {
+            "en": "My husband and I live in London, but it is not our hometown.",
+            "uz": "Erim bilan Londonda yashaymiz, lekin bu bizning ona shahrimiz emas."
+          },
+          {
+            "en": "We are both doctors, and we work together in a big hospital.",
+            "uz": "Ikkalamiz ham shifokormiz va katta kasalxonada birga ishlaymiz."
+          },
+          {
+            "en": "Our neighbor Mary is very kind. She often helps us.",
+            "uz": "Qoʻshnimiz Meri juda mehribon. U bizga tez-tez yordam beradi."
+          },
+          {
+            "en": "We like life in this city.",
+            "uz": "Bizga bu shahardagi hayot yoqadi."
+          },
+          {
+            "en": "Now I am learning a foreign language.",
+            "uz": "Hozir men chet tilini oʻrganyapman."
+          },
+          {
+            "en": "My teacher and I talk on the computer every Monday.",
+            "uz": "Oʻqituvchim bilan har dushanba kompyuterda gaplashamiz."
+          },
+          {
+            "en": "I am still slow, but I really like it!",
+            "uz": "Hali ham sekinman, lekin bu menga rostdan ham yoqadi!"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Sara necha yoshda?",
+            "answer": "30 yoshda",
+            "wrong": [
+              "13 yoshda",
+              "20 yoshda",
+              "40 yoshda"
+            ]
+          },
+          {
+            "uz": "Sara va uning eri kim boʻlib ishlaydi?",
+            "answer": "Shifokor",
+            "wrong": [
+              "Oʻqituvchi",
+              "Haydovchi",
+              "Muhandis"
+            ]
+          },
+          {
+            "uz": "Meri kim?",
+            "answer": "Qoʻshnisi",
+            "wrong": [
+              "Opasi",
+              "Oʻqituvchisi",
+              "Qizi"
+            ]
+          },
+          {
+            "uz": "Sara dushanba kunlari nima qiladi?",
+            "answer": "Oʻqituvchisi bilan gaplashadi",
+            "wrong": [
+              "Kasalxonada uxlaydi",
+              "Merinikiga boradi",
+              "Ona shahriga boradi"
+            ]
+          }
+        ],
+        "note": ""
+      }
+    }
+  ]
+}

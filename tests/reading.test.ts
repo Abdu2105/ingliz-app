@@ -9,7 +9,7 @@ import { emptyProgress } from '../src/engine/progress';
 import { commitLesson, SessionLog } from '../src/engine/results';
 import { seededRng } from '../src/engine/rng';
 import { clone, validRaw, type Loose } from './fixtures/content';
-import { formsByGrammar, functionWords } from './fixtures/taughtForms';
+import { formsByGrammar, functionWords, isTaught } from './fixtures/taughtForms';
 
 const reading = (status = 'approved') => ({
   status,
@@ -137,7 +137,7 @@ describe('shipped texts', () => {
       for (const l of u.lessons) {
         if (!l.reading) continue;
         texts++;
-        const words = l.reading.lines.flatMap((x: Loose) => courseTokens(x.en)).filter((t: string) => !known.has(t) && !known.has(t.replace(/s$/, '')));
+        const words = l.reading.lines.flatMap((x: Loose) => courseTokens(x.en)).filter((t: string) => !isTaught(t, known, u.order));
         if (words.length) unknown[l.id] = words;
       }
     }

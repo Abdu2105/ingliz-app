@@ -5,7 +5,7 @@ import { loadCourse } from '../src/content/loader';
 import { validateContent } from '../src/content/validate';
 import { courseTokens } from '../src/engine/lesson';
 import { clone, validRaw, type Loose } from './fixtures/content';
-import { formsByGrammar, functionWords } from './fixtures/taughtForms';
+import { formsByGrammar, functionWords, isTaught } from './fixtures/taughtForms';
 
 const FILE = '01-salomlashish.json';
 const exercise = (status?: string) => ({
@@ -66,7 +66,7 @@ describe('shipped lesson exercises', () => {
         for (const w of l.words ?? []) for (const t of courseTokens(en.get(w)!)) known.add(t);
         if (l.grammar) for (const t of formsByGrammar[u.order] ?? []) known.add(t);
         for (const e of l.extra ?? []) {
-          const words = [e.en, ...(e.distractors ?? [])].flatMap(courseTokens).filter((t: string) => !known.has(t) && !known.has(t.replace(/s$/, '')) && !known.has(t.replace(/ies$/, 'y')));
+          const words = [e.en, ...(e.distractors ?? [])].flatMap(courseTokens).filter((t: string) => !isTaught(t, known, u.order));
           if (words.length) unknown[e.id] = words;
         }
       }

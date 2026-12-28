@@ -1,0 +1,65 @@
+{
+  "id": "a-the",
+  "title": "a book, the book",
+  "status": "draft",
+  "explanation": "Narsa birinchi marta tilga olinsa yoki qaysi biri ekani muhim boʻlmasa, “a / an” ishlatiladi: I have a cat (mening mushugim bor). Suhbatdosh qaysi narsa haqida gap ketayotganini bilsa, “the” ishlatiladi: The cat is black (oʻsha mushuk qora). Dunyoda bitta boʻlgan narsalar ham “the” bilan keladi: the sun. Oʻzbekchada bunday soʻz yoʻq, lekin “bitta” va “oʻsha” maʼnosi yordam beradi. Ismlar, shaharlar, “my, your” oldidan artikl qoʻyilmaydi: Ali, London, my book.",
+  "examples": [
+    {
+      "en": "I have a dog. The dog is big.",
+      "uz": "Mening itim bor. It katta."
+    },
+    {
+      "en": "There is a cup on the table.",
+      "uz": "Stol ustida piyola bor."
+    },
+    {
+      "en": "Wash the cup, please.",
+      "uz": "Iltimos, piyolani yuving."
+    },
+    {
+      "en": "The sun is hot today.",
+      "uz": "Bugun quyosh issiq."
+    },
+    {
+      "en": "She lives in London.",
+      "uz": "U Londonda yashaydi."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a-the-e1",
+      "type": "build",
+      "uz": "Menda ruchka bor. Ruchka koʻk.",
+      "en": "I have a pen. The pen is blue.",
+      "accept": [],
+      "distractors": [
+        "an"
+      ]
+    },
+    {
+      "id": "a-the-e2",
+      "type": "build",
+      "uz": "Bogʻda qush bor.",
+      "en": "There is a bird in the garden.",
+      "accept": [
+        "In the garden there is a bird."
+      ],
+      "distractors": [
+        "an",
+        "are"
+      ]
+    },
+    {
+      "id": "a-the-e3",
+      "type": "build",
+      "uz": "Kitob stol ustida.",
+      "en": "The book is on the table.",
+      "accept": [],
+      "distractors": [
+        "a",
+        "an"
+      ]
+    }
+  ],
+  "note": ""
+}

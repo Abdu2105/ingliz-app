@@ -1,0 +1,66 @@
+{
+  "id": "mine-yours",
+  "title": "It's mine. Whose is it?",
+  "status": "draft",
+  "explanation": "“my, your” soʻzlaridan keyin doim narsaning nomi keladi: my book (mening kitobim). Nomni qaytarmaslik uchun boshqa shakl ishlatiladi: Itʼs mine (u meniki). my → mine, your → yours, his → his, her → hers, our → ours, their → theirs. Bu oʻzbekchadagi “-niki” ga toʻgʻri keladi: meniki, sizniki, bizniki. “Kimniki?” deb soʻrash uchun “whose” ishlatiladi: Whose bag is this?",
+  "examples": [
+    {
+      "en": "This bag is mine.",
+      "uz": "Bu sumka meniki."
+    },
+    {
+      "en": "Is this pen yours?",
+      "uz": "Bu ruchka siznikimi?"
+    },
+    {
+      "en": "The red car is hers.",
+      "uz": "Qizil mashina uniki."
+    },
+    {
+      "en": "That house is ours.",
+      "uz": "Anavi uy bizniki."
+    },
+    {
+      "en": "Whose phone is this?",
+      "uz": "Bu kimning telefoni?"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "mine-yours-e1",
+      "type": "build",
+      "uz": "Bu kitob meniki.",
+      "en": "This book is mine.",
+      "accept": [],
+      "distractors": [
+        "my",
+        "me"
+      ]
+    },
+    {
+      "id": "mine-yours-e2",
+      "type": "build",
+      "uz": "Bu kimning sumkasi?",
+      "en": "Whose bag is this?",
+      "accept": [
+        "Whose is this bag?"
+      ],
+      "distractors": [
+        "who",
+        "who's"
+      ]
+    },
+    {
+      "id": "mine-yours-e3",
+      "type": "build",
+      "uz": "Bu telefon siznikimi?",
+      "en": "Is this phone yours?",
+      "accept": [],
+      "distractors": [
+        "your",
+        "you"
+      ]
+    }
+  ],
+  "note": ""
+}

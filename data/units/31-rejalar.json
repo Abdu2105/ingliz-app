@@ -1,0 +1,201 @@
+{
+  "id": "u31",
+  "title": "Rejalar va orzular",
+  "order": 31,
+  "cefr": "A2",
+  "grammar": [
+    "going-to"
+  ],
+  "lessons": [
+    {
+      "id": "u31l1",
+      "words": [
+        "plan",
+        "dream",
+        "idea",
+        "future",
+        "wish"
+      ],
+      "extra": [
+        {
+          "id": "u31l1b1",
+          "type": "build",
+          "uz": "Bu yaxshi fikr.",
+          "en": "This is a good idea.",
+          "accept": [
+            "That is a good idea.",
+            "It is a good idea.",
+            "That's a good idea.",
+            "It's a good idea."
+          ],
+          "distractors": [
+            "an",
+            "dream"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u31l2",
+      "words": [
+        "maybe",
+        "decide",
+        "hope",
+        "try",
+        "change"
+      ],
+      "extra": [
+        {
+          "id": "u31l2b1",
+          "type": "build",
+          "uz": "Biz uy sotib olishga qaror qildik.",
+          "en": "We decided to buy a house.",
+          "accept": [
+            "We decided to buy the house."
+          ],
+          "distractors": [
+            "buying",
+            "decide"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u31l3",
+      "words": [
+        "need",
+        "wedding",
+        "bride",
+        "guest",
+        "invite"
+      ],
+      "extra": [
+        {
+          "id": "u31l3b1",
+          "type": "build",
+          "uz": "Menga yangi palto kerak.",
+          "en": "I need a new coat.",
+          "accept": [],
+          "distractors": [
+            "needs",
+            "an"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u31l4",
+      "words": [
+        "join",
+        "enjoy",
+        "spend",
+        "show"
+      ],
+      "grammar": "going-to"
+    },
+    {
+      "id": "u31r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "draft",
+        "lines": [
+          {
+            "who": "Mary",
+            "en": "Sam, my sister is going to have a wedding in June!",
+            "uz": "Sem, iyunda opamning toʻyi boʻladi!"
+          },
+          {
+            "who": "Sam",
+            "en": "That's nice! Is it going to be a big party?",
+            "uz": "Zoʻr-ku! Katta ziyofat boʻladimi?"
+          },
+          {
+            "who": "Mary",
+            "en": "Yes. They invited a hundred guests.",
+            "uz": "Ha. Ular yuzta mehmon taklif qilishdi."
+          },
+          {
+            "who": "Mary",
+            "en": "The bride needs a dress, and we are going to buy it on Saturday.",
+            "uz": "Kelinga koʻylak kerak, uni shanba kuni sotib olmoqchimiz."
+          },
+          {
+            "who": "Sam",
+            "en": "And what are you going to give them?",
+            "uz": "Siz ularga nima sovgʻa qilmoqchisiz?"
+          },
+          {
+            "who": "Mary",
+            "en": "I don't know. Do you have an idea?",
+            "uz": "Bilmayman. Biror fikringiz bormi?"
+          },
+          {
+            "who": "Sam",
+            "en": "Maybe a trip? They love the sea.",
+            "uz": "Balki sayohatdir? Ular dengizni juda yaxshi koʻrishadi-ku."
+          },
+          {
+            "who": "Mary",
+            "en": "That's a good plan, but I can't spend much money.",
+            "uz": "Yaxshi reja, lekin koʻp pul sarflay olmayman."
+          },
+          {
+            "who": "Sam",
+            "en": "I can join you. We can buy the tickets together.",
+            "uz": "Men sizga qoʻshilaman. Chiptalarni birga olamiz."
+          },
+          {
+            "who": "Mary",
+            "en": "Thank you, Sam! I hope they enjoy it.",
+            "uz": "Rahmat, Sem! Ularga yoqadi deb umid qilaman."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Toʻy qachon boʻladi?",
+            "answer": "Iyunda",
+            "wrong": [
+              "Iyulda",
+              "Yanvarda",
+              "Shanba kuni"
+            ]
+          },
+          {
+            "uz": "Nechta mehmon taklif qilingan?",
+            "answer": "100 ta",
+            "wrong": [
+              "50 ta",
+              "80 ta",
+              "20 ta"
+            ]
+          },
+          {
+            "uz": "Ular shanba kuni nima sotib olmoqchi?",
+            "answer": "Kelin koʻylagini",
+            "wrong": [
+              "Chiptalarni",
+              "Tort",
+              "Palto"
+            ]
+          },
+          {
+            "uz": "Sem qanday sovgʻa taklif qildi?",
+            "answer": "Dengizga sayohat",
+            "wrong": [
+              "Yangi telefon",
+              "Pul",
+              "Kitob"
+            ]
+          }
+        ],
+        "note": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "going-to",
+  "title": "I am going to travel",
+  "status": "draft",
+  "explanation": "Oldindan rejalashtirilgan ish uchun “am / is / are going to” va feʼlning oddiy shakli ishlatiladi: I am going to buy a car (mashina sotib olmoqchiman). Oʻzbekchadagi “-moqchi” ga oʻxshaydi: ol-moqchi-man. Savolda “am / is / are” oldinga chiqadi: Are you going to come? Inkorda “not” qoʻshiladi: Iʼm not going to work tomorrow. “going” bu yerda “borish” degani emas, u faqat reja borligini bildiradi.",
+  "examples": [
+    {
+      "en": "I am going to visit my grandmother.",
+      "uz": "Men buvimni borib koʻrmoqchiman."
+    },
+    {
+      "en": "We are going to buy a new house.",
+      "uz": "Biz yangi uy sotib olmoqchimiz."
+    },
+    {
+      "en": "She isn't going to come.",
+      "uz": "U kelmoqchi emas."
+    },
+    {
+      "en": "Are you going to travel this summer?",
+      "uz": "Bu yoz sayohat qilmoqchimisiz?"
+    },
+    {
+      "en": "What are you going to do?",
+      "uz": "Nima qilmoqchisiz?"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "going-to-e1",
+      "type": "build",
+      "uz": "Men ertaga uyda ishlamoqchiman.",
+      "en": "I am going to work at home tomorrow.",
+      "accept": [
+        "I'm going to work at home tomorrow.",
+        "Tomorrow I am going to work at home.",
+        "Tomorrow I'm going to work at home.",
+        "I am going to work from home tomorrow."
+      ],
+      "distractors": [
+        "working",
+        "went"
+      ]
+    },
+    {
+      "id": "going-to-e2",
+      "type": "build",
+      "uz": "Siz nima qilmoqchisiz?",
+      "en": "What are you going to do?",
+      "accept": [],
+      "distractors": [
+        "doing",
+        "did"
+      ]
+    },
+    {
+      "id": "going-to-e3",
+      "type": "build",
+      "uz": "U mashina sotib olmoqchi emas.",
+      "en": "He is not going to buy a car.",
+      "accept": [
+        "She is not going to buy a car.",
+        "He isn't going to buy a car.",
+        "She isn't going to buy a car."
+      ],
+      "distractors": [
+        "buys",
+        "does"
+      ]
+    }
+  ],
+  "note": ""
+}

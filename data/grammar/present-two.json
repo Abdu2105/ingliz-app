@@ -1,0 +1,71 @@
+{
+  "id": "present-two",
+  "title": "I work. I am working now",
+  "status": "draft",
+  "explanation": "Ingliz tilida ikkita hozirgi zamon bor. Doimiy yoki har kungi ish uchun oddiy shakl: I work in a bank (bankda ishlayman). Ayni hozir boʻlayotgan ish uchun “am / is / are” + “-ing”: I am working now (hozir ishlayapman). Oʻzbekchada ham shunday farq bor: ishlay-man va ishla-yap-man. “every day, usually, often” soʻzlari oddiy shakl bilan, “now” esa “-ing” bilan keladi. know, like, want, need feʼllari odatda “-ing” olmaydi: I know him.",
+  "examples": [
+    {
+      "en": "I work in a bank.",
+      "uz": "Men bankda ishlayman."
+    },
+    {
+      "en": "I am working now.",
+      "uz": "Men hozir ishlayapman."
+    },
+    {
+      "en": "She often reads books.",
+      "uz": "U tez-tez kitob oʻqiydi."
+    },
+    {
+      "en": "She is reading a book now.",
+      "uz": "U hozir kitob oʻqiyapti."
+    },
+    {
+      "en": "What are you doing?",
+      "uz": "Nima qilyapsiz?"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "present-two-e1",
+      "type": "build",
+      "uz": "Men har kuni choy ichaman.",
+      "en": "I drink tea every day.",
+      "accept": [
+        "Every day I drink tea."
+      ],
+      "distractors": [
+        "drinking",
+        "am"
+      ]
+    },
+    {
+      "id": "present-two-e2",
+      "type": "build",
+      "uz": "U hozir telefonda gaplashyapti.",
+      "en": "She is talking on the phone now.",
+      "accept": [
+        "He is talking on the phone now.",
+        "She is now talking on the phone.",
+        "He is now talking on the phone.",
+        "Now she is talking on the phone.",
+        "Now he is talking on the phone."
+      ],
+      "distractors": [
+        "talks"
+      ]
+    },
+    {
+      "id": "present-two-e3",
+      "type": "build",
+      "uz": "Siz nima qilyapsiz?",
+      "en": "What are you doing?",
+      "accept": [],
+      "distractors": [
+        "do",
+        "does"
+      ]
+    }
+  ],
+  "note": ""
+}

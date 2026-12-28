@@ -15134,5 +15134,2796 @@
     ],
     "status": "approved",
     "note": ""
+  },
+  {
+    "id": "age",
+    "en": "age",
+    "pos": "noun",
+    "ipa": {
+      "us": "eɪdʒ",
+      "gb": "eɪdʒ"
+    },
+    "uzRead": "eyj",
+    "uz": [
+      "yosh (necha yosh)"
+    ],
+    "acceptEn": [
+      "age"
+    ],
+    "examples": [
+      {
+        "en": "What is your age?",
+        "uz": "Yoshingiz nechada?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "address",
+    "en": "address",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈædres",
+      "gb": "əˈdres"
+    },
+    "uzRead": "ædres",
+    "uz": [
+      "manzil"
+    ],
+    "acceptEn": [
+      "address"
+    ],
+    "examples": [
+      {
+        "en": "Write your name and address.",
+        "uz": "Ismingiz va manzilingizni yozing.",
+        "source": {
+          "tatoeba": 70366
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "first-name",
+    "en": "first name",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈfɜːrst neɪm",
+      "gb": "ˈfɜːst neɪm"
+    },
+    "uzRead": "fərst neym",
+    "uz": [
+      "ism (familiyasiz)"
+    ],
+    "acceptEn": [
+      "first name",
+      "name"
+    ],
+    "examples": [
+      {
+        "en": "My first name is Ali.",
+        "uz": "Mening ismim Ali.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "last-name",
+    "en": "last name",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈlæst neɪm",
+      "gb": "ˈlɑːst neɪm"
+    },
+    "uzRead": "læst neym",
+    "uz": [
+      "familiya"
+    ],
+    "acceptEn": [
+      "last name"
+    ],
+    "examples": [
+      {
+        "en": "What is your last name?",
+        "uz": "Familiyangiz nima?",
+        "source": {
+          "tatoeba": 2247012
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "hometown",
+    "en": "hometown",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈhoʊmtaʊn",
+      "gb": "ˈhəʊmtaʊn"
+    },
+    "uzRead": "houmtaun",
+    "uz": [
+      "ona shahar"
+    ],
+    "acceptEn": [
+      "hometown"
+    ],
+    "examples": [
+      {
+        "en": "My hometown is small but beautiful.",
+        "uz": "Ona shahrim kichkina, lekin chiroyli.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "nationality",
+    "en": "nationality",
+    "pos": "noun",
+    "ipa": {
+      "us": "næʃəˈnæləti",
+      "gb": "ˌnæʃəˈnælɪti"
+    },
+    "uzRead": "næshənæləti",
+    "uz": [
+      "millat",
+      "fuqarolik"
+    ],
+    "acceptEn": [
+      "nationality"
+    ],
+    "examples": [
+      {
+        "en": "What is your nationality?",
+        "uz": "Millatingiz nima?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "life",
+    "en": "life",
+    "pos": "noun",
+    "ipa": {
+      "us": "laɪf",
+      "gb": "laɪf"
+    },
+    "uzRead": "layf",
+    "uz": [
+      "hayot"
+    ],
+    "acceptEn": [
+      "life"
+    ],
+    "examples": [
+      {
+        "en": "I like my life in this city.",
+        "uz": "Menga bu shahardagi hayotim yoqadi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "number",
+    "en": "number",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈnʌmbər",
+      "gb": "ˈnʌmə"
+    },
+    "uzRead": "nambər",
+    "uz": [
+      "raqam",
+      "son"
+    ],
+    "acceptEn": [
+      "number"
+    ],
+    "examples": [
+      {
+        "en": "What is your phone number?",
+        "uz": "Telefon raqamingiz nechchi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "neighbor",
+    "en": "neighbor",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈneɪbər",
+      "gb": "ˈneɪbə"
+    },
+    "uzRead": "neybər",
+    "uz": [
+      "qoʻshni"
+    ],
+    "acceptEn": [
+      "neighbor",
+      "neighbour"
+    ],
+    "examples": [
+      {
+        "en": "Our neighbor is a teacher.",
+        "uz": "Qoʻshnimiz oʻqituvchi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "kind",
+    "en": "kind",
+    "pos": "adj",
+    "ipa": {
+      "us": "kaɪnd",
+      "gb": "kaɪnd"
+    },
+    "uzRead": "kaynd",
+    "uz": [
+      "mehribon"
+    ],
+    "acceptEn": [
+      "kind"
+    ],
+    "examples": [
+      {
+        "en": "My grandmother is very kind.",
+        "uz": "Buvim juda mehribon.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "married",
+    "en": "married",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈmɛrid",
+      "gb": "ˈmærɪd"
+    },
+    "uzRead": "merid",
+    "uz": [
+      "turmush qurgan",
+      "uylangan"
+    ],
+    "acceptEn": [
+      "married"
+    ],
+    "examples": [
+      {
+        "en": "My sister is married.",
+        "uz": "Opam turmush qurgan.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "foreign",
+    "en": "foreign",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈfɔːrən",
+      "gb": "ˈfɒrɪn"
+    },
+    "uzRead": "forən",
+    "uz": [
+      "chet el (chet elga oid)",
+      "xorijiy"
+    ],
+    "acceptEn": [
+      "foreign"
+    ],
+    "examples": [
+      {
+        "en": "He knows two foreign languages.",
+        "uz": "U ikkita chet tilini biladi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "personal",
+    "en": "personal",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈpɜːrsɪnəl",
+      "gb": "ˈpɜːsənəl"
+    },
+    "uzRead": "pərsinəl",
+    "uz": [
+      "shaxsiy"
+    ],
+    "acceptEn": [
+      "personal"
+    ],
+    "examples": [
+      {
+        "en": "This is a personal question.",
+        "uz": "Bu shaxsiy savol.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "together",
+    "en": "together",
+    "pos": "adv",
+    "ipa": {
+      "us": "təˈɡeðər",
+      "gb": "təˈɡeðə"
+    },
+    "uzRead": "təgeðər",
+    "uz": [
+      "birga",
+      "birgalikda"
+    ],
+    "acceptEn": [
+      "together"
+    ],
+    "examples": [
+      {
+        "en": "We eat dinner together.",
+        "uz": "Biz kechki ovqatni birga yeymiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "both",
+    "en": "both",
+    "pos": "pron",
+    "ipa": {
+      "us": "boʊθ",
+      "gb": "boʊθ"
+    },
+    "uzRead": "bouθ",
+    "uz": [
+      "ikkalasi",
+      "ikkovi"
+    ],
+    "acceptEn": [
+      "both"
+    ],
+    "examples": [
+      {
+        "en": "I have two brothers. Both are students.",
+        "uz": "Ikkita akam bor. Ikkalasi ham talaba.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "each-other",
+    "en": "each other",
+    "pos": "pron",
+    "ipa": {
+      "us": "iːtʃ ˈʌðər",
+      "gb": "iːtʃ ˈʌðə"
+    },
+    "uzRead": "iich aðər",
+    "uz": [
+      "bir-birini",
+      "bir-biriga"
+    ],
+    "acceptEn": [
+      "each other"
+    ],
+    "examples": [
+      {
+        "en": "They know each other.",
+        "uz": "Ular bir-birini taniydi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "really",
+    "en": "really",
+    "pos": "adv",
+    "ipa": {
+      "us": "ˈrɪli",
+      "gb": "ˈrɪəli"
+    },
+    "uzRead": "rili",
+    "uz": [
+      "haqiqatan",
+      "rostdan ham"
+    ],
+    "acceptEn": [
+      "really"
+    ],
+    "examples": [
+      {
+        "en": "Do you really like it?",
+        "uz": "Bu sizga rostdan ham yoqadimi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "still",
+    "en": "still",
+    "pos": "adv",
+    "ipa": {
+      "us": "stɪl",
+      "gb": "stɪl"
+    },
+    "uzRead": "stil",
+    "uz": [
+      "hali ham",
+      "haligacha"
+    ],
+    "acceptEn": [
+      "still"
+    ],
+    "examples": [
+      {
+        "en": "He is still at work.",
+        "uz": "U hali ham ishda.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "introduce",
+    "en": "introduce",
+    "pos": "verb",
+    "ipa": {
+      "us": "ɪntrəˈduːs",
+      "gb": "ˌɪntrəˈdʒuːs"
+    },
+    "uzRead": "intrəduus",
+    "uz": [
+      "tanishtirmoq"
+    ],
+    "acceptEn": [
+      "introduce"
+    ],
+    "examples": [
+      {
+        "en": "Can you introduce me to your friend?",
+        "uz": "Meni doʻstingiz bilan tanishtira olasizmi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "talk",
+    "en": "talk",
+    "pos": "verb",
+    "ipa": {
+      "us": "tɔːk",
+      "gb": "tɔːk"
+    },
+    "uzRead": "tok",
+    "uz": [
+      "gaplashmoq",
+      "suhbatlashmoq"
+    ],
+    "acceptEn": [
+      "talk",
+      "speak"
+    ],
+    "examples": [
+      {
+        "en": "We often talk on the phone.",
+        "uz": "Biz tez-tez telefonda gaplashamiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "use",
+    "en": "use",
+    "pos": "verb",
+    "ipa": {
+      "us": "juːs",
+      "gb": "juːs"
+    },
+    "uzRead": "yuus",
+    "uz": [
+      "foydalanmoq",
+      "ishlatmoq"
+    ],
+    "acceptEn": [
+      "use"
+    ],
+    "examples": [
+      {
+        "en": "Can I use your pen?",
+        "uz": "Ruchkangizdan foydalansam boʻladimi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "smile",
+    "en": "smile",
+    "pos": "verb",
+    "ipa": {
+      "us": "smaɪl",
+      "gb": "smaɪl"
+    },
+    "uzRead": "smayl",
+    "uz": [
+      "jilmaymoq",
+      "tabassum qilmoq"
+    ],
+    "acceptEn": [
+      "smile"
+    ],
+    "examples": [
+      {
+        "en": "She always smiles at me.",
+        "uz": "U menga doim jilmayadi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "laugh",
+    "en": "laugh",
+    "pos": "verb",
+    "ipa": {
+      "us": "læf",
+      "gb": "lɑːf"
+    },
+    "uzRead": "læf",
+    "uz": [
+      "kulmoq"
+    ],
+    "acceptEn": [
+      "laugh"
+    ],
+    "examples": [
+      {
+        "en": "Why are you laughing?",
+        "uz": "Nega kulyapsiz?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "wake",
+    "en": "wake up",
+    "pos": "verb",
+    "ipa": {
+      "us": "weɪk ʌp",
+      "gb": "weɪk ʌp"
+    },
+    "uzRead": "weyk ap",
+    "uz": [
+      "uygʻonmoq",
+      "uygʻotmoq"
+    ],
+    "acceptEn": [
+      "wake up",
+      "wake"
+    ],
+    "examples": [
+      {
+        "en": "I wake up at six o'clock.",
+        "uz": "Men soat oltida uygʻonaman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "brush",
+    "en": "brush",
+    "pos": "verb",
+    "ipa": {
+      "us": "brʌʃ",
+      "gb": "brʌʃ"
+    },
+    "uzRead": "brash",
+    "uz": [
+      "choʻtka bilan tozalamoq",
+      "taramoq (soch)"
+    ],
+    "acceptEn": [
+      "brush"
+    ],
+    "examples": [
+      {
+        "en": "Brush your teeth every morning.",
+        "uz": "Har kuni ertalab tishingizni tozalang.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "shower",
+    "en": "shower",
+    "pos": "noun",
+    "ipa": {
+      "us": "ʃaʊər",
+      "gb": "ʃəʊər"
+    },
+    "uzRead": "shauər",
+    "uz": [
+      "dush"
+    ],
+    "acceptEn": [
+      "shower"
+    ],
+    "examples": [
+      {
+        "en": "I take a shower in the morning.",
+        "uz": "Men ertalab dush qabul qilaman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "bath",
+    "en": "bath",
+    "pos": "noun",
+    "ipa": {
+      "us": "bæθ",
+      "gb": "bɑːθ"
+    },
+    "uzRead": "bæθ",
+    "uz": [
+      "vanna"
+    ],
+    "acceptEn": [
+      "bath"
+    ],
+    "examples": [
+      {
+        "en": "The baby is in the bath.",
+        "uz": "Chaqaloq vannada.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "towel",
+    "en": "towel",
+    "pos": "noun",
+    "ipa": {
+      "us": "taʊəl",
+      "gb": "taʊəl"
+    },
+    "uzRead": "tauəl",
+    "uz": [
+      "sochiq"
+    ],
+    "acceptEn": [
+      "towel"
+    ],
+    "examples": [
+      {
+        "en": "Where is my towel?",
+        "uz": "Sochigʻim qayerda?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "soap",
+    "en": "soap",
+    "pos": "noun",
+    "ipa": {
+      "us": "soʊp",
+      "gb": "səʊp"
+    },
+    "uzRead": "soup",
+    "uz": [
+      "sovun"
+    ],
+    "acceptEn": [
+      "soap"
+    ],
+    "examples": [
+      {
+        "en": "Wash your hands with soap.",
+        "uz": "Qoʻlingizni sovun bilan yuving.",
+        "source": {
+          "tatoeba": 272213
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "begin",
+    "en": "begin",
+    "pos": "verb",
+    "ipa": {
+      "us": "bɪˈɡɪn",
+      "gb": "bɪˈɡɪn"
+    },
+    "uzRead": "bigin",
+    "uz": [
+      "boshlanmoq",
+      "boshlamoq"
+    ],
+    "acceptEn": [
+      "begin",
+      "start"
+    ],
+    "examples": [
+      {
+        "en": "The lesson begins at nine.",
+        "uz": "Dars soat toʻqqizda boshlanadi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "end",
+    "en": "end",
+    "pos": "noun",
+    "ipa": {
+      "us": "ɛnd",
+      "gb": "ɛnd"
+    },
+    "uzRead": "end",
+    "uz": [
+      "oxir",
+      "tugash"
+    ],
+    "acceptEn": [
+      "end"
+    ],
+    "examples": [
+      {
+        "en": "We went home at the end of the day.",
+        "uz": "Kun oxirida uyga ketdik.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "hurry",
+    "en": "hurry",
+    "pos": "verb",
+    "ipa": {
+      "us": "ˈhɜːri",
+      "gb": "ˈhʌri"
+    },
+    "uzRead": "həri",
+    "uz": [
+      "shoshilmoq"
+    ],
+    "acceptEn": [
+      "hurry"
+    ],
+    "examples": [
+      {
+        "en": "Hurry! The bus is here.",
+        "uz": "Shoshiling! Avtobus keldi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "busy",
+    "en": "busy",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈbɪzi",
+      "gb": "ˈbɪzi"
+    },
+    "uzRead": "bizi",
+    "uz": [
+      "band",
+      "gavjum (joy)"
+    ],
+    "acceptEn": [
+      "busy"
+    ],
+    "examples": [
+      {
+        "en": "Sorry, I am busy now.",
+        "uz": "Kechirasiz, hozir bandman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "ready",
+    "en": "ready",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈrɛdi",
+      "gb": "ˈrɛdi"
+    },
+    "uzRead": "redi",
+    "uz": [
+      "tayyor"
+    ],
+    "acceptEn": [
+      "ready"
+    ],
+    "examples": [
+      {
+        "en": "Dinner is ready.",
+        "uz": "Kechki ovqat tayyor.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "daily",
+    "en": "daily",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈdeɪli",
+      "gb": "ˈdeɪli"
+    },
+    "uzRead": "deyli",
+    "uz": [
+      "kundalik",
+      "har kungi"
+    ],
+    "acceptEn": [
+      "daily"
+    ],
+    "examples": [
+      {
+        "en": "My daily work begins at eight.",
+        "uz": "Kundalik ishim soat sakkizda boshlanadi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "clean",
+    "en": "clean",
+    "pos": "verb",
+    "ipa": {
+      "us": "kliːn",
+      "gb": "kliːn"
+    },
+    "uzRead": "kliin",
+    "uz": [
+      "tozalamoq"
+    ],
+    "acceptEn": [
+      "clean"
+    ],
+    "examples": [
+      {
+        "en": "I clean my room on Saturday.",
+        "uz": "Men shanba kuni xonamni tozalayman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "put",
+    "en": "put",
+    "pos": "verb",
+    "ipa": {
+      "us": "pʊt",
+      "gb": "pʊt"
+    },
+    "uzRead": "put",
+    "uz": [
+      "qoʻymoq",
+      "solmoq"
+    ],
+    "acceptEn": [
+      "put"
+    ],
+    "examples": [
+      {
+        "en": "Put the book on the table.",
+        "uz": "Kitobni stol ustiga qoʻying.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "keep",
+    "en": "keep",
+    "pos": "verb",
+    "ipa": {
+      "us": "kiːp",
+      "gb": "kiːp"
+    },
+    "uzRead": "kiip",
+    "uz": [
+      "saqlamoq",
+      "olib qolmoq"
+    ],
+    "acceptEn": [
+      "keep"
+    ],
+    "examples": [
+      {
+        "en": "I keep my money in the bank.",
+        "uz": "Men pulimni bankda saqlayman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "until",
+    "en": "until",
+    "pos": "prep",
+    "ipa": {
+      "us": "ənˈtɪl",
+      "gb": "ʌnˈtɪl"
+    },
+    "uzRead": "əntil",
+    "uz": [
+      "-gacha (vaqt)"
+    ],
+    "acceptEn": [
+      "until"
+    ],
+    "examples": [
+      {
+        "en": "I work until six o'clock.",
+        "uz": "Men soat oltigacha ishlayman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "during",
+    "en": "during",
+    "pos": "prep",
+    "ipa": {
+      "us": "ˈdʊrɪŋ",
+      "gb": "ˈdjʊərɪŋ"
+    },
+    "uzRead": "during",
+    "uz": [
+      "davomida",
+      "paytida"
+    ],
+    "acceptEn": [
+      "during"
+    ],
+    "examples": [
+      {
+        "en": "Don't talk during the lesson.",
+        "uz": "Dars paytida gaplashmang.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "again",
+    "en": "again",
+    "pos": "adv",
+    "ipa": {
+      "us": "əˈɡɛn",
+      "gb": "əˈɡɛn"
+    },
+    "uzRead": "əgen",
+    "uz": [
+      "yana",
+      "qayta"
+    ],
+    "acceptEn": [
+      "again"
+    ],
+    "examples": [
+      {
+        "en": "Read the text again.",
+        "uz": "Matnni yana oʻqing.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "once",
+    "en": "once",
+    "pos": "adv",
+    "ipa": {
+      "us": "wʌns",
+      "gb": "wʌns"
+    },
+    "uzRead": "wans",
+    "uz": [
+      "bir marta"
+    ],
+    "acceptEn": [
+      "once"
+    ],
+    "examples": [
+      {
+        "en": "I swim once a week.",
+        "uz": "Men haftada bir marta suzaman.",
+        "source": {
+          "tatoeba": 28958
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "twice",
+    "en": "twice",
+    "pos": "adv",
+    "ipa": {
+      "us": "twaɪs",
+      "gb": "twaɪs"
+    },
+    "uzRead": "tways",
+    "uz": [
+      "ikki marta"
+    ],
+    "acceptEn": [
+      "twice"
+    ],
+    "examples": [
+      {
+        "en": "He called me twice.",
+        "uz": "U menga ikki marta qoʻngʻiroq qildi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "almost",
+    "en": "almost",
+    "pos": "adv",
+    "ipa": {
+      "us": "ˈɔːlmoʊst",
+      "gb": "ˈɔːlməʊst"
+    },
+    "uzRead": "olmoust",
+    "uz": [
+      "deyarli",
+      "sal kam"
+    ],
+    "acceptEn": [
+      "almost"
+    ],
+    "examples": [
+      {
+        "en": "It is almost ten o'clock.",
+        "uz": "Soat deyarli oʻn boʻldi.",
+        "source": {
+          "tatoeba": 31660
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "soon",
+    "en": "soon",
+    "pos": "adv",
+    "ipa": {
+      "us": "suːn",
+      "gb": "suːn"
+    },
+    "uzRead": "suun",
+    "uz": [
+      "tez orada",
+      "yaqinda"
+    ],
+    "acceptEn": [
+      "soon"
+    ],
+    "examples": [
+      {
+        "en": "My birthday is coming soon.",
+        "uz": "Tez orada tugʻilgan kunim.",
+        "source": {
+          "tatoeba": 31606
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "childhood",
+    "en": "childhood",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈtʃaɪldhʊd",
+      "gb": "ˈtʃaɪldhʊd"
+    },
+    "uzRead": "chayldhud",
+    "uz": [
+      "bolalik"
+    ],
+    "acceptEn": [
+      "childhood"
+    ],
+    "examples": [
+      {
+        "en": "I had a happy childhood.",
+        "uz": "Bolaligim baxtli oʻtgan.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "story",
+    "en": "story",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈstɔːri",
+      "gb": "ˈstɔːri"
+    },
+    "uzRead": "stori",
+    "uz": [
+      "hikoya",
+      "ertak"
+    ],
+    "acceptEn": [
+      "story"
+    ],
+    "examples": [
+      {
+        "en": "My grandfather told us a story.",
+        "uz": "Bobom bizga hikoya aytib berdi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "past",
+    "en": "past",
+    "pos": "noun",
+    "ipa": {
+      "us": "pæst",
+      "gb": "pɑːst"
+    },
+    "uzRead": "pæst",
+    "uz": [
+      "oʻtmish"
+    ],
+    "acceptEn": [
+      "past"
+    ],
+    "examples": [
+      {
+        "en": "We can learn from the past.",
+        "uz": "Oʻtmishdan oʻrgana olamiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "tree",
+    "en": "tree",
+    "pos": "noun",
+    "ipa": {
+      "us": "triː",
+      "gb": "triː"
+    },
+    "uzRead": "trii",
+    "uz": [
+      "daraxt"
+    ],
+    "acceptEn": [
+      "tree"
+    ],
+    "examples": [
+      {
+        "en": "There is an old tree in the garden.",
+        "uz": "Bogʻda eski daraxt bor.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "toy",
+    "en": "toy",
+    "pos": "noun",
+    "ipa": {
+      "us": "tɔɪ",
+      "gb": "tɔɪ"
+    },
+    "uzRead": "toy",
+    "uz": [
+      "oʻyinchoq"
+    ],
+    "acceptEn": [
+      "toy"
+    ],
+    "examples": [
+      {
+        "en": "The child has many toys.",
+        "uz": "Bolaning oʻyinchoqlari koʻp.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "doll",
+    "en": "doll",
+    "pos": "noun",
+    "ipa": {
+      "us": "dɑːl",
+      "gb": "dɒl"
+    },
+    "uzRead": "dol",
+    "uz": [
+      "qoʻgʻirchoq"
+    ],
+    "acceptEn": [
+      "doll"
+    ],
+    "examples": [
+      {
+        "en": "The girl is playing with a doll.",
+        "uz": "Qizcha qoʻgʻirchoq oʻynayapti.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "little",
+    "en": "little",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈlɪtəl",
+      "gb": "ˈlɪtəl"
+    },
+    "uzRead": "litəl",
+    "uz": [
+      "kichkina",
+      "jajji"
+    ],
+    "acceptEn": [
+      "little",
+      "small"
+    ],
+    "examples": [
+      {
+        "en": "I have a little brother.",
+        "uz": "Mening kichkina ukam bor.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "remember",
+    "en": "remember",
+    "pos": "verb",
+    "ipa": {
+      "us": "rɪˈmɛmbər",
+      "gb": "rɪˈmɛmbə"
+    },
+    "uzRead": "rimembər",
+    "uz": [
+      "eslamoq",
+      "yodda tutmoq"
+    ],
+    "acceptEn": [
+      "remember"
+    ],
+    "examples": [
+      {
+        "en": "I don't remember his name.",
+        "uz": "Uning ismini eslay olmayman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "grow",
+    "en": "grow",
+    "pos": "verb",
+    "ipa": {
+      "us": "ɡroʊ",
+      "gb": "ɡrəʊ"
+    },
+    "uzRead": "grou",
+    "uz": [
+      "oʻsmoq",
+      "oʻstirmoq"
+    ],
+    "acceptEn": [
+      "grow"
+    ],
+    "examples": [
+      {
+        "en": "Apples grow on trees.",
+        "uz": "Olma daraxtda oʻsadi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "become",
+    "en": "become",
+    "pos": "verb",
+    "ipa": {
+      "us": "bɪˈkʌm",
+      "gb": "bɪˈkʌm"
+    },
+    "uzRead": "bikam",
+    "uz": [
+      "boʻlmoq (… boʻlib yetishmoq)"
+    ],
+    "acceptEn": [
+      "become"
+    ],
+    "examples": [
+      {
+        "en": "She became a doctor.",
+        "uz": "U shifokor boʻldi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "die",
+    "en": "die",
+    "pos": "verb",
+    "ipa": {
+      "us": "daɪ",
+      "gb": "daɪ"
+    },
+    "uzRead": "day",
+    "uz": [
+      "oʻlmoq",
+      "vafot etmoq"
+    ],
+    "acceptEn": [
+      "die"
+    ],
+    "examples": [
+      {
+        "en": "The old tree died last year.",
+        "uz": "Eski daraxt oʻtgan yili qurib qoldi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "move",
+    "en": "move",
+    "pos": "verb",
+    "ipa": {
+      "us": "muːv",
+      "gb": "muːv"
+    },
+    "uzRead": "muuv",
+    "uz": [
+      "koʻchmoq",
+      "qimirlamoq"
+    ],
+    "acceptEn": [
+      "move"
+    ],
+    "examples": [
+      {
+        "en": "We moved to a new house.",
+        "uz": "Biz yangi uyga koʻchdik.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "build",
+    "en": "build",
+    "pos": "verb",
+    "ipa": {
+      "us": "bɪld",
+      "gb": "bɪld"
+    },
+    "uzRead": "bild",
+    "uz": [
+      "qurmoq"
+    ],
+    "acceptEn": [
+      "build"
+    ],
+    "examples": [
+      {
+        "en": "My father built this house.",
+        "uz": "Bu uyni otam qurgan.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "break",
+    "en": "break",
+    "pos": "verb",
+    "ipa": {
+      "us": "breɪk",
+      "gb": "breɪk"
+    },
+    "uzRead": "breyk",
+    "uz": [
+      "sindirmoq",
+      "sinmoq"
+    ],
+    "acceptEn": [
+      "break"
+    ],
+    "examples": [
+      {
+        "en": "Who broke the window?",
+        "uz": "Derazani kim sindirdi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "catch",
+    "en": "catch",
+    "pos": "verb",
+    "ipa": {
+      "us": "kætʃ",
+      "gb": "kætʃ"
+    },
+    "uzRead": "kæch",
+    "uz": [
+      "tutmoq",
+      "ushlab olmoq"
+    ],
+    "acceptEn": [
+      "catch"
+    ],
+    "examples": [
+      {
+        "en": "The cat caught a mouse.",
+        "uz": "Mushuk sichqonni tutdi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "hide",
+    "en": "hide",
+    "pos": "verb",
+    "ipa": {
+      "us": "haɪd",
+      "gb": "haɪd"
+    },
+    "uzRead": "hayd",
+    "uz": [
+      "yashirmoq",
+      "yashirinmoq"
+    ],
+    "acceptEn": [
+      "hide"
+    ],
+    "examples": [
+      {
+        "en": "He hid the key under the box.",
+        "uz": "U kalitni quti ostiga yashirdi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "jump",
+    "en": "jump",
+    "pos": "verb",
+    "ipa": {
+      "us": "dʒʌmp",
+      "gb": "dʒʌmp"
+    },
+    "uzRead": "jamp",
+    "uz": [
+      "sakramoq"
+    ],
+    "acceptEn": [
+      "jump"
+    ],
+    "examples": [
+      {
+        "en": "Don't jump on the bed!",
+        "uz": "Karavotda sakramang!",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "climb",
+    "en": "climb",
+    "pos": "verb",
+    "ipa": {
+      "us": "klaɪm",
+      "gb": "klaɪm"
+    },
+    "uzRead": "klaym",
+    "uz": [
+      "chiqmoq (daraxtga, toqqa)",
+      "tirmashmoq"
+    ],
+    "acceptEn": [
+      "climb"
+    ],
+    "examples": [
+      {
+        "en": "Cats can climb trees.",
+        "uz": "Mushuklar daraxtga chiqa oladi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "fight",
+    "en": "fight",
+    "pos": "verb",
+    "ipa": {
+      "us": "faɪt",
+      "gb": "faɪt"
+    },
+    "uzRead": "fayt",
+    "uz": [
+      "urishmoq",
+      "jang qilmoq"
+    ],
+    "acceptEn": [
+      "fight"
+    ],
+    "examples": [
+      {
+        "en": "The boys are fighting again.",
+        "uz": "Bolalar yana urishyapti.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "cry",
+    "en": "cry",
+    "pos": "verb",
+    "ipa": {
+      "us": "kraɪ",
+      "gb": "kraɪ"
+    },
+    "uzRead": "kray",
+    "uz": [
+      "yigʻlamoq"
+    ],
+    "acceptEn": [
+      "cry"
+    ],
+    "examples": [
+      {
+        "en": "Why is the baby crying?",
+        "uz": "Chaqaloq nega yigʻlayapti?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "hold",
+    "en": "hold",
+    "pos": "verb",
+    "ipa": {
+      "us": "hoʊld",
+      "gb": "həʊld"
+    },
+    "uzRead": "hould",
+    "uz": [
+      "ushlab turmoq"
+    ],
+    "acceptEn": [
+      "hold"
+    ],
+    "examples": [
+      {
+        "en": "Hold my hand, please.",
+        "uz": "Iltimos, qoʻlimni ushlab turing.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "let",
+    "en": "let",
+    "pos": "verb",
+    "ipa": {
+      "us": "lɛt",
+      "gb": "lɛt"
+    },
+    "uzRead": "let",
+    "uz": [
+      "ruxsat bermoq",
+      "qoʻyib bermoq"
+    ],
+    "acceptEn": [
+      "let"
+    ],
+    "examples": [
+      {
+        "en": "My mother let me go to the party.",
+        "uz": "Onam ziyofatga borishimga ruxsat berdi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "plan",
+    "en": "plan",
+    "pos": "noun",
+    "ipa": {
+      "us": "plæn",
+      "gb": "plæn"
+    },
+    "uzRead": "plæn",
+    "uz": [
+      "reja"
+    ],
+    "acceptEn": [
+      "plan"
+    ],
+    "examples": [
+      {
+        "en": "We have a plan for the weekend.",
+        "uz": "Dam olish kunlariga rejamiz bor.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "dream",
+    "en": "dream",
+    "pos": "noun",
+    "ipa": {
+      "us": "driːm",
+      "gb": "driːm"
+    },
+    "uzRead": "driim",
+    "uz": [
+      "orzu",
+      "tush (uyquda)"
+    ],
+    "acceptEn": [
+      "dream"
+    ],
+    "examples": [
+      {
+        "en": "My dream is to visit London.",
+        "uz": "Orzuim — Londonga borish.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "idea",
+    "en": "idea",
+    "pos": "noun",
+    "ipa": {
+      "us": "aɪˈdiːə",
+      "gb": "aɪˈdɪə"
+    },
+    "uzRead": "aydiiə",
+    "uz": [
+      "gʻoya",
+      "fikr"
+    ],
+    "acceptEn": [
+      "idea"
+    ],
+    "examples": [
+      {
+        "en": "That is a good idea!",
+        "uz": "Bu yaxshi fikr!",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "future",
+    "en": "future",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈfjuːtʃər",
+      "gb": "ˈfjuːtʃə"
+    },
+    "uzRead": "fyuuchər",
+    "uz": [
+      "kelajak"
+    ],
+    "acceptEn": [
+      "future"
+    ],
+    "examples": [
+      {
+        "en": "Children are our future.",
+        "uz": "Bolalar — kelajagimiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "wish",
+    "en": "wish",
+    "pos": "noun",
+    "ipa": {
+      "us": "wɪʃ",
+      "gb": "wɪʃ"
+    },
+    "uzRead": "wish",
+    "uz": [
+      "tilak",
+      "istak"
+    ],
+    "acceptEn": [
+      "wish"
+    ],
+    "examples": [
+      {
+        "en": "What is your birthday wish?",
+        "uz": "Tugʻilgan kuningizdagi tilagingiz nima?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "maybe",
+    "en": "maybe",
+    "pos": "adv",
+    "ipa": {
+      "us": "ˈmeɪbi",
+      "gb": "ˈmeɪbi"
+    },
+    "uzRead": "meybi",
+    "uz": [
+      "balki",
+      "ehtimol"
+    ],
+    "acceptEn": [
+      "maybe"
+    ],
+    "examples": [
+      {
+        "en": "Maybe he is at home.",
+        "uz": "Balki u uydadir.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "decide",
+    "en": "decide",
+    "pos": "verb",
+    "ipa": {
+      "us": "dɪˈsaɪd",
+      "gb": "dɪˈsaɪd"
+    },
+    "uzRead": "disayd",
+    "uz": [
+      "qaror qilmoq"
+    ],
+    "acceptEn": [
+      "decide"
+    ],
+    "examples": [
+      {
+        "en": "We decided to travel in June.",
+        "uz": "Iyunda sayohat qilishga qaror qildik.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "hope",
+    "en": "hope",
+    "pos": "verb",
+    "ipa": {
+      "us": "hoʊp",
+      "gb": "həʊp"
+    },
+    "uzRead": "houp",
+    "uz": [
+      "umid qilmoq"
+    ],
+    "acceptEn": [
+      "hope"
+    ],
+    "examples": [
+      {
+        "en": "I hope you like the gift.",
+        "uz": "Sovgʻa sizga yoqadi deb umid qilaman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "try",
+    "en": "try",
+    "pos": "verb",
+    "ipa": {
+      "us": "traɪ",
+      "gb": "traɪ"
+    },
+    "uzRead": "tray",
+    "uz": [
+      "harakat qilmoq",
+      "tatib koʻrmoq"
+    ],
+    "acceptEn": [
+      "try"
+    ],
+    "examples": [
+      {
+        "en": "Try this cake. It is very good.",
+        "uz": "Bu tortni tatib koʻring. Juda yaxshi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "change",
+    "en": "change",
+    "pos": "verb",
+    "ipa": {
+      "us": "tʃeɪndʒ",
+      "gb": "tʃeɪndʒ"
+    },
+    "uzRead": "cheynj",
+    "uz": [
+      "oʻzgartirmoq",
+      "almashtirmoq"
+    ],
+    "acceptEn": [
+      "change"
+    ],
+    "examples": [
+      {
+        "en": "I want to change my job.",
+        "uz": "Men ishimni almashtirmoqchiman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "need",
+    "en": "need",
+    "pos": "verb",
+    "ipa": {
+      "us": "niːd",
+      "gb": "niːd"
+    },
+    "uzRead": "niid",
+    "uz": [
+      "kerak boʻlmoq",
+      "muhtoj boʻlmoq"
+    ],
+    "acceptEn": [
+      "need"
+    ],
+    "examples": [
+      {
+        "en": "I need your help.",
+        "uz": "Menga yordamingiz kerak.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "wedding",
+    "en": "wedding",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈwɛdɪŋ",
+      "gb": "ˈwɛdɪŋ"
+    },
+    "uzRead": "weding",
+    "uz": [
+      "toʻy (nikoh toʻyi)"
+    ],
+    "acceptEn": [
+      "wedding"
+    ],
+    "examples": [
+      {
+        "en": "Their wedding is in June.",
+        "uz": "Ularning toʻyi iyunda.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "bride",
+    "en": "bride",
+    "pos": "noun",
+    "ipa": {
+      "us": "braɪd",
+      "gb": "braɪd"
+    },
+    "uzRead": "brayd",
+    "uz": [
+      "kelin"
+    ],
+    "acceptEn": [
+      "bride"
+    ],
+    "examples": [
+      {
+        "en": "The bride is wearing a white dress.",
+        "uz": "Kelin oq koʻylak kiyib olgan.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "guest",
+    "en": "guest",
+    "pos": "noun",
+    "ipa": {
+      "us": "ɡɛst",
+      "gb": "ɡɛst"
+    },
+    "uzRead": "gest",
+    "uz": [
+      "mehmon"
+    ],
+    "acceptEn": [
+      "guest"
+    ],
+    "examples": [
+      {
+        "en": "We have guests today.",
+        "uz": "Bugun bizda mehmonlar bor.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "invite",
+    "en": "invite",
+    "pos": "verb",
+    "ipa": {
+      "us": "ɪnˈvaɪt",
+      "gb": "ɪnˈvaɪt"
+    },
+    "uzRead": "invayt",
+    "uz": [
+      "taklif qilmoq"
+    ],
+    "acceptEn": [
+      "invite"
+    ],
+    "examples": [
+      {
+        "en": "They invited us to their wedding.",
+        "uz": "Ular bizni toʻyiga taklif qilishdi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "join",
+    "en": "join",
+    "pos": "verb",
+    "ipa": {
+      "us": "dʒɔɪn",
+      "gb": "dʒɔɪn"
+    },
+    "uzRead": "joyn",
+    "uz": [
+      "qoʻshilmoq"
+    ],
+    "acceptEn": [
+      "join"
+    ],
+    "examples": [
+      {
+        "en": "Can I join your game?",
+        "uz": "Oʻyiningizga qoʻshilsam boʻladimi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "enjoy",
+    "en": "enjoy",
+    "pos": "verb",
+    "ipa": {
+      "us": "ɛnˈdʒɔɪ",
+      "gb": "ɛnˈdʒɔɪ"
+    },
+    "uzRead": "enjoy",
+    "uz": [
+      "zavqlanmoq",
+      "rohatlanmoq"
+    ],
+    "acceptEn": [
+      "enjoy"
+    ],
+    "examples": [
+      {
+        "en": "I enjoyed the party.",
+        "uz": "Ziyofat menga juda yoqdi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "spend",
+    "en": "spend",
+    "pos": "verb",
+    "ipa": {
+      "us": "spɛnd",
+      "gb": "spɛnd"
+    },
+    "uzRead": "spend",
+    "uz": [
+      "sarflamoq",
+      "oʻtkazmoq (vaqt)"
+    ],
+    "acceptEn": [
+      "spend"
+    ],
+    "examples": [
+      {
+        "en": "He spends much time on his phone.",
+        "uz": "U telefonida koʻp vaqt oʻtkazadi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "show",
+    "en": "show",
+    "pos": "verb",
+    "ipa": {
+      "us": "ʃoʊ",
+      "gb": "ʃəʊ"
+    },
+    "uzRead": "shou",
+    "uz": [
+      "koʻrsatmoq"
+    ],
+    "acceptEn": [
+      "show"
+    ],
+    "examples": [
+      {
+        "en": "Show me your photos, please.",
+        "uz": "Iltimos, menga rasmlaringizni koʻrsating.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
   }
 ]
