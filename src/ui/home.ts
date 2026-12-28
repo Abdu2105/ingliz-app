@@ -87,7 +87,10 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
   const next = nextStep(app.course, progress, opts);
   const currentUnit = next ? (next.kind === 'test' ? next.unitId : app.course.lessons.get(next.lessonId)?.unitId) : undefined;
   const skipLeft = app.skipBudgetLeft();
+  let level: string | undefined;
   for (const unit of app.course.units) {
+    if (level !== undefined && unit.cefr !== level) el.append(h('h2', { class: 'level-head', text: uz.home.level(unit.cefr) }));
+    level = unit.cefr;
     const state = unitState(app.course, progress, unit.id, opts);
     const section = h(
       'details',

@@ -32,7 +32,7 @@ for (const [f, g] of Object.entries(raw.grammar)) if (!existsSync(join(DATA_DIR,
 
 const list = (label: string, xs: string[]) => console.log(`  ${label}: ${xs.length}${xs.length ? ` — ${xs.slice(0, 40).join(', ')}${xs.length > 40 ? ', …' : ''}` : ''}`);
 list('new words', report.newWords);
-list('not A1 in CEFR-J', report.notA1);
+list('not at the unit level in CEFR-J', report.notA1);
 list('several parts of speech — add :pos in the plan', report.ambiguous);
 list('missing IPA', report.noIpa);
 list('uzRead to write by hand', report.noUzRead);

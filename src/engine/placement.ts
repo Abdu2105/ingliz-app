@@ -36,7 +36,7 @@ export interface PlacementResult {
   /** Stages passed, out of `total`. */
   passed: number;
   total: number;
-  /** The unit to start from; null when the whole course is known. */
+  /** The unit to start from; null when no unit after the passed stages is ready yet. */
   startUnitId: string | null;
   /** Skills that were asked, in SKILLS order. */
   skills: { skill: Skill; correct: number; asked: number }[];
@@ -48,16 +48,22 @@ function stageRange(course: Course, stage: number): { from: number; to: number }
   return { from: stage === 0 ? 1 : orderOf(stage - 1) + 1, to: orderOf(stage) };
 }
 
-/** The unit to start from after passing this many stages; null when the whole course is known. */
+/** The unit to start from after passing this many stages; null when no unit after them is ready yet. */
 export function placementStart(course: Course, passed: number): string | null {
-  if (passed >= course.placement.length) return null;
+  const stages = course.placement.length;
+  if (passed >= stages) {
+    const next = stageRange(course, stages - 1).to + 1;
+    return course.units.find((u) => u.order === next && u.playable)?.id ?? null;
+  }
   const from = passed === 0 ? 0 : stageRange(course, passed).from;
   return course.units.find((u) => u.order >= from)!.id;
 }
 
-/** Levels can only be measured when every unit can be played. */
+/** Levels can only be measured when every unit the stages cover can be played. */
 export function placementAvailable(course: Course): boolean {
-  return course.placement.length > 0 && course.units.every((u) => u.playable);
+  if (!course.placement.length) return false;
+  const { to } = stageRange(course, course.placement.length - 1);
+  return course.units.every((u) => u.playable || u.order > to);
 }
 
 export function composeStage(course: Course, stage: number, { rng, audio }: PlacementOptions): PlacementQuestion[] {
@@ -157,7 +163,7 @@ export class PlacementRun {
 /** Units before the starting unit that are not passed yet: what "skip" would mark as learned. */
 export function placementUnits(course: Course, p: Progress, startUnitId: string | null): string[] {
   const start = startUnitId === null ? Infinity : course.units.find((u) => u.id === startUnitId)!.order;
-  return course.units.filter((u) => u.order < start && p.units.get(u.id)?.passedAt === undefined).map((u) => u.id);
+  return course.units.filter((u) => u.playable && u.order < start && p.units.get(u.id)?.passedAt === undefined).map((u) => u.id);
 }
 
 /** Days over which the first reviews of `cards` skipped items are spread. */

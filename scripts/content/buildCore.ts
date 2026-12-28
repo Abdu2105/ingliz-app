@@ -3,7 +3,7 @@
  * can be tested. New entries are `draft`; approved entries are never touched, and draft/fix
  * entries only get fields that are still empty. See docs/CONTENT.md "Pipeline".
  */
-import type { RawContent } from '../../src/content/schema';
+import type { Cefr, RawContent } from '../../src/content/schema';
 import { normalizeUzApostrophes } from '../../src/content/uzText';
 import { parsePlanWord, type Plan } from './plan';
 import { uzReadFromIpa } from './uzRead';
@@ -23,7 +23,7 @@ export interface BuildSources {
 
 export interface BuildReport {
   newWords: string[];
-  /** Plan words CEFR-J does not list as A1 (kept, flagged for the owner). */
+  /** Plan words CEFR-J does not list at A1 or at the unit's level (kept, flagged for the owner). */
   notA1: string[];
   /** A1 headwords listed under several parts of speech where the plan did not pick one. */
   ambiguous: string[];
@@ -169,7 +169,7 @@ export function buildContent(plan: Plan, sources: BuildSources, raw: RawContent)
   const findExamples = exampleFinder(sources.sentences, vocabulary);
 
   /** Plan word → word id, creating or completing the entry. */
-  const ensureWord = (planWord: string): string => {
+  const ensureWord = (planWord: string, level: Cefr): string => {
     const { head, pos: wantPos } = parsePlanWord(planWord);
     const entry = pickCefrj(sources, head, wantPos);
     if (!wantPos) {
@@ -179,13 +179,14 @@ export function buildContent(plan: Plan, sources: BuildSources, raw: RawContent)
     const pos = (wantPos && (POS[wantPos] ?? wantPos)) || (entry ? POS[entry.pos] : undefined) || (head.includes(' ') ? 'phrase' : 'noun');
     const en = entry?.variants.find((v) => v.toLowerCase() === head.toLowerCase()) ?? head;
     let w = byEn.get(`${en.toLowerCase()}|${pos}`) ?? (wantPos ? undefined : byEnAnyPos.get(en.toLowerCase()));
-    if (!entry || entry.cefr !== 'A1') report.notA1.push(planWord);
+    const cefr = entry?.cefr === 'A1' ? 'A1' : level;
+    if (entry?.cefr !== cefr) report.notA1.push(planWord);
 
     if (!w) {
       let id = slug(en);
       if (ids.has(id)) id = `${id}-${pos}`;
       ids.add(id);
-      w = { id, en, pos, ipa: { us: '', gb: '' }, uzRead: '', uz: [], acceptEn: [...new Set([en, ...(entry?.variants ?? [])])], examples: [], cefr: 'A1', lists: [], status: 'draft', note: '' };
+      w = { id, en, pos, ipa: { us: '', gb: '' }, uzRead: '', uz: [], acceptEn: [...new Set([en, ...(entry?.variants ?? [])])], examples: [], cefr, lists: [], status: 'draft', note: '' };
       words.push(w);
       byEn.set(`${en.toLowerCase()}|${pos}`, w);
       byEnAnyPos.set(en.toLowerCase(), w);
@@ -222,12 +223,12 @@ export function buildContent(plan: Plan, sources: BuildSources, raw: RawContent)
   for (const pu of plan.units) {
     const file = `${pad(pu.order)}-${pu.slug}.json`;
     const oldFile = unitFiles.get(pu.order);
-    const unit: Json = (oldFile ? raw.units[oldFile] : undefined) ?? { id: `u${pad(pu.order)}`, title: pu.title, order: pu.order, cefr: 'A1', grammar: [], lessons: [] };
+    const unit: Json = (oldFile ? raw.units[oldFile] : undefined) ?? { id: `u${pad(pu.order)}`, title: pu.title, order: pu.order, cefr: pu.cefr, grammar: [], lessons: [] };
     if (oldFile && oldFile !== file) delete raw.units[oldFile];
     unit.title = pu.title;
     unit.grammar = [...pu.grammar];
 
-    const wordIds = pu.words.map(ensureWord);
+    const wordIds = pu.words.map((w) => ensureWord(w, pu.cefr));
     const placed = new Set((unit.lessons as Json[]).flatMap((l) => l.words ?? []));
     // Drop planned-out words from draft lessons; keep lessons that still teach something.
     const planned = new Set(wordIds);

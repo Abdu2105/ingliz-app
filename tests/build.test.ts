@@ -120,6 +120,16 @@ describe('content:build', () => {
     expect(r.notA1).toEqual(['abandon', 'zebra']);
   });
 
+  it('gives an A2 unit its level, and its words the level CEFR-J lists', () => {
+    const raw: Loose = validRaw();
+    const s = sources();
+    s.cefrj.set('zebra', [entry(['zebra'], 'noun', 'A2')]);
+    const r = buildContent(plan([{ order: 28, slug: 'x', title: 'X', topic: 'X', cefr: 'A2', words: ['cat', 'zebra', 'abandon'] }]), s, raw);
+    expect(raw.units['28-x.json'].cefr).toBe('A2');
+    expect(['cat', 'zebra', 'abandon'].map((id) => raw.words.find((w: Loose) => w.id === id).cefr)).toEqual(['A1', 'A2', 'A2']);
+    expect(r.notA1).toEqual(['abandon']);
+  });
+
   it('rejects a plan with a word in two units', () => {
     expect(() =>
       plan([

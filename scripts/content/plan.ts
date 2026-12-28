@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { Id } from '../../src/content/schema';
+import { Cefr, Id } from '../../src/content/schema';
 
 export const PLAN_PATH = join(import.meta.dirname, 'plan.json');
 
@@ -21,6 +21,7 @@ export const PlanUnit = z
     title: z.string().trim().min(1),
     /** English topic, for the owner's overview. */
     topic: z.string().trim().min(1),
+    cefr: Cefr.default('A1'),
     grammar: z.array(Id).max(2).default([]),
     words: z.array(PlanWord),
   })

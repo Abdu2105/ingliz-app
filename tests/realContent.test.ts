@@ -17,7 +17,10 @@ function allApproved(r: RawContent): RawContent {
   for (const g of Object.values(c.grammar) as any[]) g.status = 'approved';
   for (const l of c.sounds.letters) l.status = 'approved';
   for (const s of c.sounds.sounds) s.status = 'approved';
-  for (const u of Object.values(c.units) as any[]) for (const l of u.lessons) if (l.reading) l.reading.status = 'approved';
+  for (const u of Object.values(c.units) as any[]) for (const l of u.lessons) {
+    if (l.reading) l.reading.status = 'approved';
+    for (const e of l.extra ?? []) e.status = 'approved';
+  }
   return c;
 }
 const full = loadCourse(allApproved(raw));
@@ -43,8 +46,10 @@ describe('shipped content (data/)', () => {
     }
   });
 
-  it('the plan is fully built: units 0–27 in order', () => {
-    expect(full.units.map((u) => u.order)).toEqual(Array.from({ length: 28 }, (_, i) => i));
+  it('has no gap: units 0–27 are A1, the ones after them A2', () => {
+    expect(full.units.length).toBeGreaterThanOrEqual(28);
+    expect(full.units.map((u) => u.order)).toEqual(full.units.map((_, i) => i));
+    expect(full.units.map((u) => u.cefr)).toEqual(full.units.map((u) => (u.order <= 27 ? 'A1' : 'A2')));
     expect(full.units.every((u) => u.playable)).toBe(true);
   });
 

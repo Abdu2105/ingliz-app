@@ -75,7 +75,7 @@ Conventions the validator enforces:
 
 **Translations, uzRead and Uzbek explanations** are written by Claude Code during the working session, directly into the data files as `draft`. No script calls an LLM API.
 
-**Course plan.** `scripts/content/plan.json` (schema in `scripts/content/plan.ts`) is the plan the owner approved at checkpoint A: units in order (`order`, `slug`, Uzbek `title`, English `topic`, `grammar` ids, `words`) and the grammar topics. A plan word is a headword, or `headword:pos` (CEFR-J pos such as `verb`) when CEFR-J lists it under several parts of speech. A word may appear in only one unit. Unit 0 is not in the plan.
+**Course plan.** `scripts/content/plan.json` (schema in `scripts/content/plan.ts`) is the plan the owner approved at checkpoint A: units in order (`order`, `slug`, Uzbek `title`, English `topic`, `grammar` ids, `words`) and the grammar topics. A plan word is a headword, or `headword:pos` (CEFR-J pos such as `verb`) when CEFR-J lists it under several parts of speech. A word may appear in only one unit. Unit 0 is not in the plan. A unit's `cefr` is `A1` unless the plan says otherwise. A2 (units 28–51, `docs/superpowers/specs/2026-12-28-a2-course-design.md`) enters `plan.json` in batches of 4 units, each reviewed and shipped before the next.
 
 **content:fetch** keeps everything in `sources/` and skips files already there (`--force` re-downloads). CEFR-J comes as an `.xlsx` inside a zip and Tatoeba as `.bz2`; both are unpacked by the script itself. kaikki.org entries are fetched one per headword (plan + `words.json`), with a pause between requests.
 
@@ -84,7 +84,7 @@ Conventions the validator enforces:
 - **Examples**: up to 2 Tatoeba candidates per word, each sentence used once in the course. A candidate is 3–10 words long, has no digits, and has at most one word outside the course vocabulary (a few function words and Tatoeba's stock names always count as known). Sentences with an Uzbek Latin translation come first; the translation is kept with normalised apostrophes unless it is written in old or Turkish-style Latin (`ş ç ğ ı`), in which case only the English is kept and the Uzbek is drafted by hand. Cyrillic Uzbek is never used.
 - **Units**: one file per plan unit (`NN-slug.json`; a file whose slug changed is renamed). Existing lessons are kept; new words are appended as lessons of at most 6 (about 5) words, in plan order. Each grammar topic is attached to the last lesson without one, or gets a grammar-only lesson.
 - **Grammar**: a `draft` stub per new topic (explanation and examples are drafted by hand).
-- **Report**: new words, words CEFR-J does not list as A1, headwords with several A1 parts of speech, missing IPA, words with no Tatoeba candidate.
+- **Report**: new words, words CEFR-J lists neither at A1 nor at the unit's level, headwords with several A1 parts of speech, missing IPA, words with no Tatoeba candidate.
 
 **review.csv**
 - Columns: `kind` (word | example | grammar | sentence | text), `id`, `en`, `uz`, `uzRead`, `ipa_us`, `example_en`, `example_uz`, `status`, `comment`.

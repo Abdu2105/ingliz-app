@@ -422,6 +422,11 @@ input.text:focus {
   z-index: 5;
 }
 
+.level-head {
+  margin: 24px 0 8px;
+  font-size: 1.1rem;
+}
+
 .unit {
   margin-top: 12px;
 }

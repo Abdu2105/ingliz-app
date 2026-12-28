@@ -33,6 +33,17 @@ const draftRaw = (() => {
   return c;
 })();
 
+/** The A1 course, optionally followed by one A2 unit. */
+const withA2 = (state: 'none' | 'draft' | 'approved') => {
+  const c = structuredClone(approvedRaw) as Loose;
+  for (const [f, u] of Object.entries(c.units) as [string, Loose][]) if (u.cefr !== 'A1') delete c.units[f];
+  if (state !== 'none') {
+    c.words.push({ ...structuredClone(c.words[0]), id: 'zz-a2', en: 'zz a2', status: state });
+    c.units['28-a2.json'] = { id: 'u28', title: 'A2', order: 28, cefr: 'A2', grammar: [], lessons: [{ id: 'u28l1', words: ['zz-a2'] }] };
+  }
+  return loadCourse(c);
+};
+const a1Only = withA2('none');
 const count = (qs: PlacementQuestion[]) => {
   const n = { words: 0, listening: 0, grammar: 0, reading: 0 };
   for (const q of qs) n[q.skill]++;
@@ -110,8 +121,8 @@ describe('PlacementRun', () => {
     expect(run.result().skills).toEqual([{ skill: 'words', correct: 1, asked: 3 }, { skill: 'listening', correct: 0, asked: 1 }]);
   });
 
-  it('has no unit left to start from when every stage is passed', () => {
-    const run = start();
+  it('has no unit left to start from when every stage is passed and nothing follows', () => {
+    const run = new PlacementRun(a1Only, { rng: seededRng(1), audio: true });
     for (let i = 0; i < 5; i++) answer(run, pass);
     expect(run.current).toBeNull();
     expect(run.result()).toMatchObject({ passed: 5, total: 5, startUnitId: null });
@@ -126,7 +137,12 @@ describe('PlacementRun', () => {
 
 describe('placementStart', () => {
   it('gives the starting unit for a number of passed stages', () => {
-    expect([0, 1, 2, 5].map((n) => placementStart(course, n))).toEqual(['u00', 'u06', 'u12', null]);
+    expect([0, 1, 2, 5].map((n) => placementStart(a1Only, n))).toEqual(['u00', 'u06', 'u12', null]);
+  });
+
+  it('goes on to the first unit after the last stage once that unit is ready', () => {
+    expect(placementStart(withA2('approved'), 5)).toBe('u28');
+    expect(placementStart(withA2('draft'), 5)).toBeNull();
   });
 });
 
@@ -138,7 +154,12 @@ describe('placementUnits', () => {
   });
 
   it('lists every unit when the whole course is known', () => {
-    expect(placementUnits(course, emptyProgress(), null)).toHaveLength(28);
+    expect(placementUnits(a1Only, emptyProgress(), null)).toHaveLength(28);
+  });
+
+  it('never lists a unit that is still being prepared', () => {
+    expect(placementUnits(withA2('draft'), emptyProgress(), null)).toHaveLength(28);
+    expect(placementUnits(withA2('approved'), emptyProgress(), 'u28')).toHaveLength(28);
   });
 });
 
@@ -150,6 +171,10 @@ describe('placementSpreadDays', () => {
 });
 
 describe('placementAvailable', () => {
+  it('does not depend on units after the last stage', () => {
+    expect(placementAvailable(withA2('draft'))).toBe(true);
+  });
+
   it('needs stages and fully approved units', () => {
     expect(placementAvailable(course)).toBe(true);
     expect(placementAvailable(loadCourse(validRaw()))).toBe(false);

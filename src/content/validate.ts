@@ -162,7 +162,9 @@ export function validateContent(raw: RawContent): ValidationResult {
         if (new Set([q.answer, ...q.wrong]).size !== 4) errors.push(`placement.json ${s.id}: repeated options in "${q.uz}"`);
       }
     }
-    if (last !== Math.max(...units.map((u) => u.unit.order))) errors.push('placement.json: the last stage must end at the last unit');
+    // A new level's units come in batches, before the test has stages for them.
+    const at = (order: number) => units.find((u) => u.unit.order === order)?.unit.cefr;
+    if (at(last + 1) !== undefined && at(last + 1) === at(last)) errors.push('placement.json: the last stage must end at the last unit of its level');
   }
 
   const bundle =
