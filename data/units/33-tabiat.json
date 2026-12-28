@@ -29,7 +29,7 @@
             "are",
             "hill"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -66,7 +66,7 @@
             "is",
             "much"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -86,7 +86,7 @@
       "id": "u33r",
       "title": "Oʻqish va tinglash",
       "reading": {
-        "status": "draft",
+        "status": "approved",
         "lines": [
           {
             "en": "Last summer we visited a small island.",

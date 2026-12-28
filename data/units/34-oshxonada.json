@@ -27,7 +27,7 @@
             "need",
             "oil"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -75,7 +75,7 @@
             "cut",
             "at"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -94,7 +94,7 @@
       "id": "u34r",
       "title": "Oʻqish va tinglash",
       "reading": {
-        "status": "draft",
+        "status": "approved",
         "lines": [
           {
             "who": "Mary",

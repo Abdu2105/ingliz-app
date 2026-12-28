@@ -29,7 +29,7 @@
           "distractors": [
             "same"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -65,7 +65,7 @@
             "light",
             "are"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -85,7 +85,7 @@
       "id": "u32r",
       "title": "Oʻqish va tinglash",
       "reading": {
-        "status": "draft",
+        "status": "approved",
         "lines": [
           {
             "who": "Anna",
