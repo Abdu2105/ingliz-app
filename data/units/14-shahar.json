@@ -45,6 +45,84 @@
         "between"
       ],
       "grammar": "place-prepositions"
+    },
+    {
+      "id": "u14r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Man",
+            "en": "Excuse me, where is the library?",
+            "uz": "Kechirasiz, kutubxona qayerda?"
+          },
+          {
+            "who": "Anna",
+            "en": "It is between the bank and the cinema.",
+            "uz": "U bank bilan kinoteatr orasida."
+          },
+          {
+            "who": "Man",
+            "en": "Is there a cafe near the library?",
+            "uz": "Kutubxona yaqinida kafe bormi?"
+          },
+          {
+            "who": "Anna",
+            "en": "Yes, there is a cafe behind the cinema.",
+            "uz": "Ha, kinoteatr orqasida kafe bor."
+          },
+          {
+            "who": "Man",
+            "en": "And where is the station?",
+            "uz": "Vokzal-chi, qayerda?"
+          },
+          {
+            "who": "Anna",
+            "en": "The station is near the river.",
+            "uz": "Vokzal daryo yaqinida."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Erkak avval qaysi joyni soʻradi?",
+            "answer": "Kutubxonani",
+            "wrong": [
+              "Kinoteatrni",
+              "Bankni",
+              "Vokzalni"
+            ]
+          },
+          {
+            "uz": "Kafe qayerda?",
+            "answer": "Kinoteatr orqasida",
+            "wrong": [
+              "Bank orqasida",
+              "Daryo yaqinida",
+              "Vokzal ichida"
+            ]
+          },
+          {
+            "uz": "Kutubxona qayerda?",
+            "answer": "Bank bilan kinoteatr orasida",
+            "wrong": [
+              "Kafe bilan bank orasida",
+              "Vokzal yaqinida",
+              "Kinoteatr orqasida"
+            ]
+          },
+          {
+            "uz": "Daryo yaqinida nima bor?",
+            "answer": "Vokzal",
+            "wrong": [
+              "Kafe",
+              "Bank",
+              "Kutubxona"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

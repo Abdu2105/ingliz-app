@@ -45,6 +45,89 @@
         "tired"
       ],
       "grammar": "have-has"
+    },
+    {
+      "id": "u17r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Doctor",
+            "en": "Good morning, Sam. Are you sick?",
+            "uz": "Xayrli tong, Sem. Kasalmisiz?"
+          },
+          {
+            "who": "Sam",
+            "en": "Yes. I have a headache and my ear hurts.",
+            "uz": "Ha. Boshim ogʻriyapti, qulogʻim ham ogʻriyapti."
+          },
+          {
+            "who": "Doctor",
+            "en": "Are you tired?",
+            "uz": "Charchaganmisiz?"
+          },
+          {
+            "who": "Sam",
+            "en": "Yes, I am always tired now.",
+            "uz": "Ha, hozir doim charchab yuraman."
+          },
+          {
+            "who": "Doctor",
+            "en": "This medicine is for you. Drink it every morning.",
+            "uz": "Bu dori sizga. Uni har kuni ertalab iching."
+          },
+          {
+            "who": "Sam",
+            "en": "Thank you, doctor.",
+            "uz": "Rahmat, doktor."
+          },
+          {
+            "who": "Doctor",
+            "en": "Go home and sleep. Don't play football today.",
+            "uz": "Uyga borib uxlang. Bugun futbol oʻynamang."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Semning boshidan tashqari qayeri ogʻriyapti?",
+            "answer": "Qulogʻi",
+            "wrong": [
+              "Tishi",
+              "Qoʻli",
+              "Oyogʻi"
+            ]
+          },
+          {
+            "uz": "Dorini qachon ichish kerak?",
+            "answer": "Har kuni ertalab",
+            "wrong": [
+              "Har kuni kechqurun",
+              "Faqat bugun",
+              "Har yakshanba"
+            ]
+          },
+          {
+            "uz": "Shifokor bugun nima qilmaslikni aytdi?",
+            "answer": "Futbol oʻynamaslikni",
+            "wrong": [
+              "Uxlamaslikni",
+              "Qahva ichmaslikni",
+              "Uyga bormaslikni"
+            ]
+          },
+          {
+            "uz": "Shifokor Semga qayerga borishni aytdi?",
+            "answer": "Uyga",
+            "wrong": [
+              "Ishga",
+              "Kasalxonaga",
+              "Maktabga"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

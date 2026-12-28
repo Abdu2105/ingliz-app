@@ -39,6 +39,89 @@
         "turn"
       ],
       "grammar": "imperatives"
+    },
+    {
+      "id": "u15r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Woman",
+            "en": "Excuse me, where is the station?",
+            "uz": "Kechirasiz, vokzal qayerda?"
+          },
+          {
+            "who": "Ali",
+            "en": "Go straight and turn left at the bank.",
+            "uz": "Toʻgʻriga yuring va bank oldida chapga buriling."
+          },
+          {
+            "who": "Woman",
+            "en": "Is the station on the left?",
+            "uz": "Vokzal chap tomondami?"
+          },
+          {
+            "who": "Ali",
+            "en": "No, it is on the right, near the bridge.",
+            "uz": "Yoʻq, oʻng tomonda, koʻprik yaqinida."
+          },
+          {
+            "who": "Woman",
+            "en": "Is there a bus?",
+            "uz": "Avtobus bormi?"
+          },
+          {
+            "who": "Ali",
+            "en": "Yes, but it is often late.",
+            "uz": "Ha, lekin u koʻpincha kechikadi."
+          },
+          {
+            "who": "Woman",
+            "en": "Thank you! I want to walk.",
+            "uz": "Rahmat! Men piyoda bormoqchiman."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Ayol qayerga bormoqchi?",
+            "answer": "Vokzalga",
+            "wrong": [
+              "Bankka",
+              "Aeroportga",
+              "Kasalxonaga"
+            ]
+          },
+          {
+            "uz": "Bank oldida qayerga burilish kerak?",
+            "answer": "Chapga",
+            "wrong": [
+              "Oʻngga",
+              "Orqaga",
+              "Burilish kerak emas"
+            ]
+          },
+          {
+            "uz": "Avtobus haqida Ali nima dedi?",
+            "answer": "Koʻpincha kechikadi",
+            "wrong": [
+              "Bugun yoʻq",
+              "Hozir keladi",
+              "Juda qimmat"
+            ]
+          },
+          {
+            "uz": "Ayol qanday bormoqchi?",
+            "answer": "Piyoda",
+            "wrong": [
+              "Avtobusda",
+              "Taksida",
+              "Velosipedda"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

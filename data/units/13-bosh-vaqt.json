@@ -45,6 +45,84 @@
         "ball"
       ],
       "grammar": "like-ing"
+    },
+    {
+      "id": "u13r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Tom",
+            "en": "Do you like sport, Sara?",
+            "uz": "Sportni yoqtirasizmi, Sara?"
+          },
+          {
+            "who": "Sara",
+            "en": "Yes! I love swimming. And you?",
+            "uz": "Ha! Suzishni juda yaxshi koʻraman. Siz-chi?"
+          },
+          {
+            "who": "Tom",
+            "en": "I like football. I play every Saturday.",
+            "uz": "Men futbolni yoqtiraman. Har shanba oʻynayman."
+          },
+          {
+            "who": "Sara",
+            "en": "Do you like music?",
+            "uz": "Musiqani yoqtirasizmi?"
+          },
+          {
+            "who": "Tom",
+            "en": "Yes, I often listen to music at home.",
+            "uz": "Ha, uyda koʻpincha musiqa tinglayman."
+          },
+          {
+            "who": "Sara",
+            "en": "My friends and I sing on Sunday. Come and sing with us!",
+            "uz": "Doʻstlarim bilan yakshanba kuni qoʻshiq aytamiz. Keling, biz bilan kuylang!"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Sara qaysi sportni yaxshi koʻradi?",
+            "answer": "Suzishni",
+            "wrong": [
+              "Futbolni",
+              "Yugurishni",
+              "Tennisni"
+            ]
+          },
+          {
+            "uz": "Tom futbolni qachon oʻynaydi?",
+            "answer": "Har shanba",
+            "wrong": [
+              "Har yakshanba",
+              "Har juma",
+              "Har kuni"
+            ]
+          },
+          {
+            "uz": "Tom musiqani qayerda tinglaydi?",
+            "answer": "Uyda",
+            "wrong": [
+              "Ishda",
+              "Kafeda",
+              "Maktabda"
+            ]
+          },
+          {
+            "uz": "Sara Tomni nimaga taklif qildi?",
+            "answer": "Birga qoʻshiq aytishga",
+            "wrong": [
+              "Birga suzishga",
+              "Birga futbol oʻynashga",
+              "Birga kino koʻrishga"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

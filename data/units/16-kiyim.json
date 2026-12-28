@@ -35,6 +35,89 @@
         "new"
       ],
       "grammar": "present-continuous"
+    },
+    {
+      "id": "u16r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Sara",
+            "en": "Who is that man near the door?",
+            "uz": "Eshik yaqinidagi anavi erkak kim?"
+          },
+          {
+            "who": "Tom",
+            "en": "The man in the black coat?",
+            "uz": "Qora paltodagi erkakmi?"
+          },
+          {
+            "who": "Sara",
+            "en": "No, he is wearing a blue jacket and a hat.",
+            "uz": "Yoʻq, u koʻk kurtka va shlyapa kiygan."
+          },
+          {
+            "who": "Tom",
+            "en": "That is my uncle.",
+            "uz": "U mening amakim."
+          },
+          {
+            "who": "Sara",
+            "en": "And who is the girl in the red dress?",
+            "uz": "Qizil koʻylakdagi qiz-chi, u kim?"
+          },
+          {
+            "who": "Tom",
+            "en": "She is my sister. She is dancing with her friend.",
+            "uz": "U mening singlim. U dugonasi bilan raqsga tushyapti."
+          },
+          {
+            "who": "Sara",
+            "en": "I like her new shoes!",
+            "uz": "Uning yangi tuflisi menga yoqdi!"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Tomning amakisi nima kiygan?",
+            "answer": "Koʻk kurtka va shlyapa",
+            "wrong": [
+              "Qora palto",
+              "Oq koʻylak va shim",
+              "Yashil kurtka va jinsi"
+            ]
+          },
+          {
+            "uz": "Tomning singlisi nima qilyapti?",
+            "answer": "Raqsga tushyapti",
+            "wrong": [
+              "Qoʻshiq aytyapti",
+              "Ovqat yeyapti",
+              "Kitob oʻqiyapti"
+            ]
+          },
+          {
+            "uz": "Qizning koʻylagi qanday rangda?",
+            "answer": "Qizil",
+            "wrong": [
+              "Koʻk",
+              "Qora",
+              "Oq"
+            ]
+          },
+          {
+            "uz": "Saraga nima yoqdi?",
+            "answer": "Qizning tuflisi",
+            "wrong": [
+              "Qizning koʻylagi",
+              "Erkakning shlyapasi",
+              "Erkakning paltosi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

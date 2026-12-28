@@ -51,6 +51,78 @@
         "so",
         "too"
       ]
+    },
+    {
+      "id": "u18r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "My friend Ali is tall and strong.",
+            "uz": "Doʻstim Ali baland boʻyli va kuchli."
+          },
+          {
+            "en": "He has short black hair and brown eyes.",
+            "uz": "Uning sochi kalta va qora, koʻzlari jigarrang."
+          },
+          {
+            "en": "He likes books because he wants to be a teacher.",
+            "uz": "U kitoblarni yoqtiradi, chunki oʻqituvchi boʻlmoqchi."
+          },
+          {
+            "en": "His sister is small, but she is very fast.",
+            "uz": "Uning singlisi kichkina, lekin juda tez."
+          },
+          {
+            "en": "She loves football, so she plays every day.",
+            "uz": "U futbolni juda yaxshi koʻradi, shuning uchun har kuni oʻynaydi."
+          },
+          {
+            "en": "She is a good friend, too.",
+            "uz": "U ham yaxshi doʻst."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Ali qanday koʻrinishda?",
+            "answer": "Baland boʻyli va kuchli",
+            "wrong": [
+              "Past boʻyli va kuchli",
+              "Baland boʻyli va keksa",
+              "Kichkina va tez"
+            ]
+          },
+          {
+            "uz": "Ali nega kitoblarni yoqtiradi?",
+            "answer": "Oʻqituvchi boʻlmoqchi",
+            "wrong": [
+              "Shifokor boʻlmoqchi",
+              "Kutubxonada ishlaydi",
+              "Singlisiga oʻqib beradi"
+            ]
+          },
+          {
+            "uz": "Alining sochi qanday?",
+            "answer": "Kalta va qora",
+            "wrong": [
+              "Uzun va qora",
+              "Kalta va jigarrang",
+              "Uzun va sariq"
+            ]
+          },
+          {
+            "uz": "Alining singlisi har kuni nima qiladi?",
+            "answer": "Futbol oʻynaydi",
+            "wrong": [
+              "Kitob oʻqiydi",
+              "Raqsga tushadi",
+              "Suzadi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

@@ -36,6 +36,89 @@
         "at"
       ],
       "grammar": "time-prepositions"
+    },
+    {
+      "id": "u10r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Mother",
+            "en": "Good morning, Sam! It is seven o'clock.",
+            "uz": "Xayrli tong, Sem! Soat yetti boʻldi."
+          },
+          {
+            "who": "Sam",
+            "en": "Is it late?",
+            "uz": "Kech boʻldimi?"
+          },
+          {
+            "who": "Mother",
+            "en": "No, it is early.",
+            "uz": "Yoʻq, hali erta."
+          },
+          {
+            "who": "Sam",
+            "en": "When is breakfast?",
+            "uz": "Nonushta qachon?"
+          },
+          {
+            "who": "Mother",
+            "en": "At eight o'clock. We eat eggs and bread today.",
+            "uz": "Soat sakkizda. Bugun tuxum va non yeymiz."
+          },
+          {
+            "who": "Sam",
+            "en": "And when is dinner?",
+            "uz": "Kechki ovqat qachon?"
+          },
+          {
+            "who": "Mother",
+            "en": "At seven in the evening.",
+            "uz": "Kechqurun soat yettida."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Hozir soat necha?",
+            "answer": "7",
+            "wrong": [
+              "8",
+              "6",
+              "9"
+            ]
+          },
+          {
+            "uz": "Nonushta soat nechada?",
+            "answer": "8 da",
+            "wrong": [
+              "7 da",
+              "9 da",
+              "10 da"
+            ]
+          },
+          {
+            "uz": "Nonushtaga nima bor?",
+            "answer": "Tuxum va non",
+            "wrong": [
+              "Guruch va goʻsht",
+              "Shoʻrva va non",
+              "Baliq va kartoshka"
+            ]
+          },
+          {
+            "uz": "Kechki ovqat qachon?",
+            "answer": "Kechqurun soat 7 da",
+            "wrong": [
+              "Kechqurun soat 8 da",
+              "Kechqurun soat 6 da",
+              "Kechqurun soat 9 da"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

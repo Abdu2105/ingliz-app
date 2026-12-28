@@ -38,6 +38,78 @@
         "never"
       ],
       "grammar": "present-simple-1"
+    },
+    {
+      "id": "u11r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "My name is Tom. I work at night.",
+            "uz": "Mening ismim Tom. Men tunda ishlayman."
+          },
+          {
+            "en": "I start at ten o'clock and finish at six.",
+            "uz": "Soat oʻnda boshlayman va oltida tugataman."
+          },
+          {
+            "en": "I come home early in the morning and eat breakfast.",
+            "uz": "Ertalab erta uyga kelaman va nonushta qilaman."
+          },
+          {
+            "en": "I sleep in the morning.",
+            "uz": "Ertalab uxlayman."
+          },
+          {
+            "en": "I often read in the evening.",
+            "uz": "Kechqurun koʻpincha kitob oʻqiyman."
+          },
+          {
+            "en": "I never work on Sunday.",
+            "uz": "Yakshanba kuni hech qachon ishlamayman."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Tom qachon ishlaydi?",
+            "answer": "Tunda",
+            "wrong": [
+              "Ertalab",
+              "Tushdan keyin",
+              "Faqat yakshanbada"
+            ]
+          },
+          {
+            "uz": "Tom ishni soat nechada tugatadi?",
+            "answer": "6 da",
+            "wrong": [
+              "10 da",
+              "8 da",
+              "9 da"
+            ]
+          },
+          {
+            "uz": "Tom ertalab nonushtadan tashqari nima qiladi?",
+            "answer": "Uxlaydi",
+            "wrong": [
+              "Kitob oʻqiydi",
+              "Ishlaydi",
+              "Xat yozadi"
+            ]
+          },
+          {
+            "uz": "Tom qaysi kuni ishlamaydi?",
+            "answer": "Yakshanba",
+            "wrong": [
+              "Shanba",
+              "Juma",
+              "Dushanba"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

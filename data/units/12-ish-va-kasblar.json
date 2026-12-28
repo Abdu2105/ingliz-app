@@ -46,6 +46,78 @@
         "us",
         "them"
       ]
+    },
+    {
+      "id": "u12r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "My aunt is a nurse. She works in a hospital.",
+            "uz": "Xolam hamshira. U kasalxonada ishlaydi."
+          },
+          {
+            "en": "She helps the doctors every day.",
+            "uz": "U har kuni shifokorlarga yordam beradi."
+          },
+          {
+            "en": "My uncle is a cook. He starts work early.",
+            "uz": "Amakim oshpaz. U ishni erta boshlaydi."
+          },
+          {
+            "en": "Every Sunday he makes dinner for us.",
+            "uz": "Har yakshanba u bizga kechki ovqat tayyorlaydi."
+          },
+          {
+            "en": "I often help him in the kitchen.",
+            "uz": "Men koʻpincha oshxonada unga yordam beraman."
+          },
+          {
+            "en": "But I want to be a doctor.",
+            "uz": "Lekin men shifokor boʻlmoqchiman."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Xolasi qayerda ishlaydi?",
+            "answer": "Kasalxonada",
+            "wrong": [
+              "Fabrikada",
+              "Ofisda",
+              "Kafeda"
+            ]
+          },
+          {
+            "uz": "Amakisi kim boʻlib ishlaydi?",
+            "answer": "Oshpaz",
+            "wrong": [
+              "Haydovchi",
+              "Fermer",
+              "Shifokor"
+            ]
+          },
+          {
+            "uz": "Amakisi yakshanba kuni nima qiladi?",
+            "answer": "Kechki ovqat tayyorlaydi",
+            "wrong": [
+              "Kasalxonada ishlaydi",
+              "Bogʻda ishlaydi",
+              "Kun boʻyi uxlaydi"
+            ]
+          },
+          {
+            "uz": "Hikoya qiluvchi kim boʻlmoqchi?",
+            "answer": "Shifokor",
+            "wrong": [
+              "Oshpaz",
+              "Hamshira",
+              "Oʻqituvchi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }
