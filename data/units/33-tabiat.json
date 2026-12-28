@@ -1,0 +1,174 @@
+{
+  "id": "u33",
+  "title": "Tabiat",
+  "order": 33,
+  "cefr": "A2",
+  "grammar": [
+    "superlatives"
+  ],
+  "lessons": [
+    {
+      "id": "u33l1",
+      "words": [
+        "nature",
+        "hill",
+        "lake",
+        "forest",
+        "island"
+      ],
+      "extra": [
+        {
+          "id": "u33l1b1",
+          "type": "build",
+          "uz": "Koʻl yaqinida oʻrmon bor.",
+          "en": "There is a forest near the lake.",
+          "accept": [
+            "Near the lake there is a forest."
+          ],
+          "distractors": [
+            "are",
+            "hill"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u33l2",
+      "words": [
+        "coast",
+        "desert",
+        "field",
+        "land",
+        "stone"
+      ]
+    },
+    {
+      "id": "u33l3",
+      "words": [
+        "flower",
+        "grass",
+        "leaf",
+        "sky",
+        "star"
+      ],
+      "extra": [
+        {
+          "id": "u33l3b1",
+          "type": "build",
+          "uz": "Osmonda yulduzlar koʻp.",
+          "en": "There are many stars in the sky.",
+          "accept": [
+            "In the sky there are many stars."
+          ],
+          "distractors": [
+            "is",
+            "much"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u33l4",
+      "words": [
+        "moon",
+        "earth",
+        "best",
+        "worst",
+        "most"
+      ],
+      "grammar": "superlatives"
+    },
+    {
+      "id": "u33r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "draft",
+        "lines": [
+          {
+            "en": "Last summer we visited a small island.",
+            "uz": "Oʻtgan yozda biz kichkina orolga bordik."
+          },
+          {
+            "en": "It is the most beautiful island in our country.",
+            "uz": "Bu mamlakatimizdagi eng chiroyli orol."
+          },
+          {
+            "en": "There is an old forest, and the trees there are very tall.",
+            "uz": "U yerda eski oʻrmon bor, daraxtlari juda baland."
+          },
+          {
+            "en": "The highest hill is on the coast.",
+            "uz": "Eng baland tepalik dengiz boʻyida."
+          },
+          {
+            "en": "We climbed it early in the morning.",
+            "uz": "Biz unga erta tongda chiqdik."
+          },
+          {
+            "en": "The sky was blue, and the sea was blue, too.",
+            "uz": "Osmon ham, dengiz ham koʻm-koʻk edi."
+          },
+          {
+            "en": "Then we walked in the grass near the lake.",
+            "uz": "Keyin koʻl yaqinida maysalar ustida yurdik."
+          },
+          {
+            "en": "At night we watched the moon and the stars.",
+            "uz": "Kechasi oy va yulduzlarni tomosha qildik."
+          },
+          {
+            "en": "The best day was Sunday. We played on the beach until the evening.",
+            "uz": "Eng yaxshi kun yakshanba boʻldi. Kechgacha plyajda oʻynadik."
+          },
+          {
+            "en": "I want to go there again!",
+            "uz": "U yerga yana borgim keladi!"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Ular oʻtgan yozda qayerga borishdi?",
+            "answer": "Orolga",
+            "wrong": [
+              "Choʻlga",
+              "Katta shaharga",
+              "Fermaga"
+            ]
+          },
+          {
+            "uz": "Eng baland tepalik qayerda?",
+            "answer": "Dengiz boʻyida",
+            "wrong": [
+              "Koʻl yaqinida",
+              "Oʻrmon ichida",
+              "Shahar yaqinida"
+            ]
+          },
+          {
+            "uz": "Kechasi ular nima qilishdi?",
+            "answer": "Oy va yulduzlarni tomosha qilishdi",
+            "wrong": [
+              "Tepalikka chiqishdi",
+              "Koʻlda suzishdi",
+              "Plyajda oʻynashdi"
+            ]
+          },
+          {
+            "uz": "Eng yaxshi kun qaysi boʻldi?",
+            "answer": "Yakshanba",
+            "wrong": [
+              "Shanba",
+              "Juma",
+              "Dushanba"
+            ]
+          }
+        ],
+        "note": ""
+      }
+    }
+  ]
+}

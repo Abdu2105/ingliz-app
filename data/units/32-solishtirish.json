@@ -1,0 +1,183 @@
+{
+  "id": "u32",
+  "title": "Solishtirish",
+  "order": 32,
+  "cefr": "A2",
+  "grammar": [
+    "comparatives"
+  ],
+  "lessons": [
+    {
+      "id": "u32l1",
+      "words": [
+        "easy",
+        "difficult",
+        "hard",
+        "different",
+        "same",
+        "similar"
+      ],
+      "extra": [
+        {
+          "id": "u32l1b1",
+          "type": "build",
+          "uz": "Bu savol oson, lekin anavi savol qiyin.",
+          "en": "This question is easy, but that question is difficult.",
+          "accept": [
+            "This question is easy, but that question is hard."
+          ],
+          "distractors": [
+            "same"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u32l2",
+      "words": [
+        "high",
+        "low",
+        "wide",
+        "deep",
+        "thick",
+        "thin"
+      ]
+    },
+    {
+      "id": "u32l3",
+      "words": [
+        "light",
+        "heavy",
+        "weak",
+        "dangerous",
+        "safe"
+      ],
+      "extra": [
+        {
+          "id": "u32l3b1",
+          "type": "build",
+          "uz": "Bu quti juda ogʻir.",
+          "en": "This box is very heavy.",
+          "accept": [],
+          "distractors": [
+            "light",
+            "are"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u32l4",
+      "words": [
+        "better",
+        "worse",
+        "more",
+        "less",
+        "than"
+      ],
+      "grammar": "comparatives"
+    },
+    {
+      "id": "u32r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "draft",
+        "lines": [
+          {
+            "who": "Anna",
+            "en": "There are two houses: one in the city and one near the river.",
+            "uz": "Ikkita uy bor: biri shaharda, biri daryo yaqinida."
+          },
+          {
+            "who": "Sam",
+            "en": "Is the city house bigger?",
+            "uz": "Shahardagi uy kattaroqmi?"
+          },
+          {
+            "who": "Anna",
+            "en": "No, it is smaller, but it is near your work.",
+            "uz": "Yoʻq, u kichikroq, lekin ishingizga yaqin."
+          },
+          {
+            "who": "Sam",
+            "en": "And the house near the river?",
+            "uz": "Daryo yaqinidagi uy-chi?"
+          },
+          {
+            "who": "Anna",
+            "en": "It has a big garden. It is older, but it is cheaper than the city house.",
+            "uz": "Uning katta bogʻi bor. U eskiroq, lekin shahardagi uydan arzon."
+          },
+          {
+            "who": "Sam",
+            "en": "Is the river deep? It can be dangerous for our son.",
+            "uz": "Daryo chuqurmi? Oʻgʻlimiz uchun xavfli boʻlishi mumkin."
+          },
+          {
+            "who": "Anna",
+            "en": "No, it is not. The streets in the city are more dangerous.",
+            "uz": "Yoʻq. Shahar koʻchalari xavfliroq."
+          },
+          {
+            "who": "Sam",
+            "en": "But my way to work is longer.",
+            "uz": "Lekin ishga boradigan yoʻlim uzoqroq boʻladi."
+          },
+          {
+            "who": "Anna",
+            "en": "You can take the train. It is faster than your car.",
+            "uz": "Poyezdda borishingiz mumkin. U mashinangizdan tez."
+          },
+          {
+            "who": "Sam",
+            "en": "Good idea! We can visit the house on Sunday.",
+            "uz": "Yaxshi fikr! Yakshanba kuni oʻsha uyni borib koʻramiz."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Shahardagi uy qanday?",
+            "answer": "Kichikroq, lekin ishga yaqin",
+            "wrong": [
+              "Kattaroq va arzonroq",
+              "Eskiroq, bogʻi bor",
+              "Yangi, lekin ishdan uzoq"
+            ]
+          },
+          {
+            "uz": "Daryo yaqinidagi uyda nima bor?",
+            "answer": "Katta bogʻ",
+            "wrong": [
+              "Ikkita oshxona",
+              "Katta garaj",
+              "Yangi mebel"
+            ]
+          },
+          {
+            "uz": "Anna nimani xavfliroq deb hisoblaydi?",
+            "answer": "Shahar koʻchalarini",
+            "wrong": [
+              "Daryoni",
+              "Poyezdni",
+              "Bogʻni"
+            ]
+          },
+          {
+            "uz": "Sem ishga nimada borishi mumkin?",
+            "answer": "Poyezdda",
+            "wrong": [
+              "Avtobusda",
+              "Velosipedda",
+              "Taksida"
+            ]
+          }
+        ],
+        "note": ""
+      }
+    }
+  ]
+}

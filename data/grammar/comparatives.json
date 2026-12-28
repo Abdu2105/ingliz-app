@@ -1,0 +1,67 @@
+{
+  "id": "comparatives",
+  "title": "bigger than, more difficult than",
+  "status": "draft",
+  "explanation": "Ikki narsa solishtirilganda qisqa sifatga “-er” qoʻshiladi: small → smaller, old → older. Bu oʻzbekchadagi “-roq” ga oʻxshaydi: kichikroq. “-dan” oʻrnida “than” ishlatiladi: My house is smaller than yours. Uzun sifat oldiga esa “more” qoʻyiladi: more difficult, more expensive. Yozuvga eʼtibor bering: big → bigger, easy → easier. Ikkita soʻz butunlay oʻzgaradi: good → better, bad → worse.",
+  "examples": [
+    {
+      "en": "My car is older than yours.",
+      "uz": "Mening mashinam siznikidan eski."
+    },
+    {
+      "en": "This box is bigger.",
+      "uz": "Bu quti kattaroq."
+    },
+    {
+      "en": "Trains are faster than buses.",
+      "uz": "Poyezdlar avtobuslardan tez."
+    },
+    {
+      "en": "This lesson is more difficult.",
+      "uz": "Bu dars qiyinroq."
+    },
+    {
+      "en": "Tea is better than coffee.",
+      "uz": "Choy qahvadan yaxshi."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "comparatives-e1",
+      "type": "build",
+      "uz": "Mening uyim siznikidan kichik.",
+      "en": "My house is smaller than yours.",
+      "accept": [],
+      "distractors": [
+        "small",
+        "more"
+      ]
+    },
+    {
+      "id": "comparatives-e2",
+      "type": "build",
+      "uz": "Bu sumka qimmatroq.",
+      "en": "This bag is more expensive.",
+      "accept": [],
+      "distractors": [
+        "than",
+        "cheap"
+      ]
+    },
+    {
+      "id": "comparatives-e3",
+      "type": "build",
+      "uz": "Bugun ob-havo kechagidan yaxshiroq.",
+      "en": "The weather is better today than yesterday.",
+      "accept": [
+        "Today the weather is better than yesterday.",
+        "The weather today is better than yesterday."
+      ],
+      "distractors": [
+        "good",
+        "more"
+      ]
+    }
+  ],
+  "note": ""
+}

@@ -61,7 +61,15 @@
     { "order": 30, "slug": "bolalik", "title": "Bolalik xotiralari", "topic": "Childhood", "cefr": "A2", "grammar": ["past-questions"],
       "words": ["childhood", "story", "past:noun", "tree", "toy", "doll", "little:adjective", "remember", "grow", "become", "die", "move:verb", "build", "break:verb", "catch:verb", "hide", "jump:verb", "climb:verb", "fight:verb", "cry:verb", "hold:verb", "let"] },
     { "order": 31, "slug": "rejalar", "title": "Rejalar va orzular", "topic": "Plans and dreams", "cefr": "A2", "grammar": ["going-to"],
-      "words": ["plan:noun", "dream:noun", "idea", "future:noun", "wish:noun", "maybe", "decide", "hope:verb", "try:verb", "change:verb", "need:verb", "wedding", "bride", "guest", "invite", "join", "enjoy", "spend", "show:verb"] }
+      "words": ["plan:noun", "dream:noun", "idea", "future:noun", "wish:noun", "maybe", "decide", "hope:verb", "try:verb", "change:verb", "need:verb", "wedding", "bride", "guest", "invite", "join", "enjoy", "spend", "show:verb"] },
+    { "order": 32, "slug": "solishtirish", "title": "Solishtirish", "topic": "Comparing things", "cefr": "A2", "grammar": ["comparatives"],
+      "words": ["easy", "difficult", "hard:adjective", "different", "same", "similar", "high:adjective", "low", "wide", "deep", "thick", "thin", "light:adjective", "heavy", "weak", "dangerous", "safe", "better", "worse", "more", "less", "than"] },
+    { "order": 33, "slug": "tabiat", "title": "Tabiat", "topic": "Nature", "cefr": "A2", "grammar": ["superlatives"],
+      "words": ["nature", "hill", "lake", "forest", "island", "coast", "desert", "field", "land:noun", "stone:noun", "flower", "grass", "leaf", "sky", "star:noun", "moon", "earth", "best:adjective", "worst:adjective", "most"] },
+    { "order": 34, "slug": "oshxonada", "title": "Oshxonada", "topic": "Cooking", "cefr": "A2", "grammar": ["some-any"],
+      "words": ["butter", "cheese", "oil", "salt:noun", "pepper", "honey", "onion", "carrot", "garlic", "lemon", "grape", "knife", "fork", "spoon", "plate", "bowl", "cut:verb", "add", "mix:verb", "boil", "fry:verb", "bake", "some", "any"] },
+    { "order": 35, "slug": "restoranda", "title": "Restoranda", "topic": "At a restaurant", "cefr": "A2", "grammar": ["polite-requests"],
+      "words": ["restaurant", "waiter", "menu", "meal", "dish", "bill", "order:verb", "choose", "share:verb", "salad", "pizza", "ice cream", "dessert", "snack", "delicious", "fresh", "sweet:adjective", "thirsty", "full", "empty", "else", "instead"] }
   ],
   "grammar": [
     { "id": "to-be-1", "title": "I am, you are" },
@@ -88,6 +96,10 @@
     { "id": "mine-yours", "title": "It's mine. Whose is it?" },
     { "id": "a-the", "title": "a book, the book" },
     { "id": "past-questions", "title": "Where did you go?" },
-    { "id": "going-to", "title": "I am going to travel" }
+    { "id": "going-to", "title": "I am going to travel" },
+    { "id": "comparatives", "title": "bigger than, more difficult than" },
+    { "id": "superlatives", "title": "the biggest, the most beautiful" },
+    { "id": "some-any", "title": "some milk, any milk" },
+    { "id": "polite-requests", "title": "Could I have …? Would you like …?" }
   ]
 }

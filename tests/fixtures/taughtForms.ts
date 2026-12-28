@@ -19,6 +19,8 @@ export const formsByGrammar: Record<number, string[]> = {
   27: ['went', 'took', 'gave', 'said', 'told', 'did', 'had'],
   28: ['mine', 'yours', 'hers', 'ours', 'theirs', 'whose', "that's"],
   30: ['became', 'broke', 'built', 'caught', 'fought', 'grew', 'held', 'hid'],
+  33: ['leaves'],
+  35: ['could'],
 };
 
 /** Unit whose grammar teaches the regular ending. */
@@ -27,6 +29,8 @@ const ENDINGS: readonly [ending: string, unit: number][] = [
   ['es', 12],
   ['ing', 16],
   ['ed', 27],
+  ['er', 32],
+  ['est', 33],
 ];
 
 /** True when the token, or the word it regularly comes from, is known by this unit. */

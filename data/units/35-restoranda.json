@@ -1,0 +1,189 @@
+{
+  "id": "u35",
+  "title": "Restoranda",
+  "order": 35,
+  "cefr": "A2",
+  "grammar": [
+    "polite-requests"
+  ],
+  "lessons": [
+    {
+      "id": "u35l1",
+      "words": [
+        "restaurant",
+        "waiter",
+        "menu",
+        "meal",
+        "dish",
+        "bill"
+      ],
+      "extra": [
+        {
+          "id": "u35l1b1",
+          "type": "build",
+          "uz": "Mehmonxona yaqinida restoran bor.",
+          "en": "There is a restaurant near the hotel.",
+          "accept": [
+            "Near the hotel there is a restaurant."
+          ],
+          "distractors": [
+            "are",
+            "menu"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u35l2",
+      "words": [
+        "order",
+        "choose",
+        "share",
+        "salad",
+        "pizza",
+        "ice-cream"
+      ]
+    },
+    {
+      "id": "u35l3",
+      "words": [
+        "dessert",
+        "snack",
+        "delicious",
+        "fresh",
+        "sweet"
+      ],
+      "extra": [
+        {
+          "id": "u35l3b1",
+          "type": "build",
+          "uz": "Bu tort juda shirin.",
+          "en": "This cake is very sweet.",
+          "accept": [],
+          "distractors": [
+            "fresh",
+            "are"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u35l4",
+      "words": [
+        "thirsty",
+        "full",
+        "empty",
+        "else",
+        "instead"
+      ],
+      "grammar": "polite-requests"
+    },
+    {
+      "id": "u35r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "draft",
+        "lines": [
+          {
+            "who": "Waiter",
+            "en": "Good evening! Here is the menu.",
+            "uz": "Xayrli kech! Mana menyu."
+          },
+          {
+            "who": "Sara",
+            "en": "Thank you. Could I have some water, please? I am very thirsty.",
+            "uz": "Rahmat. Suv keltira olasizmi? Juda chanqadim."
+          },
+          {
+            "who": "Waiter",
+            "en": "Yes! And what would you like to eat?",
+            "uz": "Xoʻp! Nima yeysizlar?"
+          },
+          {
+            "who": "Sara",
+            "en": "I would like a salad and the chicken soup, please.",
+            "uz": "Menga salat va tovuqli shoʻrva bersangiz."
+          },
+          {
+            "who": "Ali",
+            "en": "Could I have a pizza?",
+            "uz": "Menga pitsa bera olasizmi?"
+          },
+          {
+            "who": "Waiter",
+            "en": "Sorry, we don't have any pizza today. But the fish is fresh.",
+            "uz": "Kechirasiz, bugun pitsa yoʻq. Lekin baligʻimiz yangi."
+          },
+          {
+            "who": "Ali",
+            "en": "Good, I would like the fish instead.",
+            "uz": "Yaxshi, unda oʻrniga baliq olaman."
+          },
+          {
+            "who": "Waiter",
+            "en": "What else would you like?",
+            "uz": "Yana nima xohlaysizlar?"
+          },
+          {
+            "who": "Sara",
+            "en": "Some ice cream for dessert, please. We can share it.",
+            "uz": "Shirinlikka muzqaymoq keltirsangiz. Boʻlishib yeymiz."
+          },
+          {
+            "who": "Ali",
+            "en": "The fish was delicious! Now I am full.",
+            "uz": "Baliq juda mazali ekan! Endi toʻydim."
+          },
+          {
+            "who": "Sara",
+            "en": "Could we have the bill, please?",
+            "uz": "Hisobni keltira olasizmi?"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Sara avval nima soʻradi?",
+            "answer": "Suv",
+            "wrong": [
+              "Choy",
+              "Salat",
+              "Hisob"
+            ]
+          },
+          {
+            "uz": "Restoranda bugun nima yoʻq?",
+            "answer": "Pitsa",
+            "wrong": [
+              "Baliq",
+              "Shoʻrva",
+              "Salat"
+            ]
+          },
+          {
+            "uz": "Ali pitsa oʻrniga nima oldi?",
+            "answer": "Baliq",
+            "wrong": [
+              "Tovuq",
+              "Goʻsht",
+              "Shirinlik"
+            ]
+          },
+          {
+            "uz": "Ular nimani boʻlishib yeyishmoqchi?",
+            "answer": "Muzqaymoqni",
+            "wrong": [
+              "Tortni",
+              "Salatni",
+              "Baliqni"
+            ]
+          }
+        ],
+        "note": ""
+      }
+    }
+  ]
+}

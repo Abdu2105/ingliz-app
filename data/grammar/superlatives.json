@@ -1,0 +1,72 @@
+{
+  "id": "superlatives",
+  "title": "the biggest, the most beautiful",
+  "status": "draft",
+  "explanation": "“Eng” maʼnosini berish uchun qisqa sifatga “-est” qoʻshiladi va oldiga “the” qoʻyiladi: big → the biggest (eng katta), old → the oldest. Uzun sifat oldiga “the most” qoʻyiladi: the most beautiful (eng chiroyli). good → the best, bad → the worst. Oʻzbekchada “eng” alohida soʻz, ingliz tilida esa koʻpincha qoʻshimcha. Solishtirib eslab qoling: bigger — kattaroq, the biggest — eng katta.",
+  "examples": [
+    {
+      "en": "This is the biggest lake in our country.",
+      "uz": "Bu mamlakatimizdagi eng katta koʻl."
+    },
+    {
+      "en": "July is the hottest month.",
+      "uz": "Iyul — eng issiq oy."
+    },
+    {
+      "en": "She is the most beautiful bride.",
+      "uz": "U eng chiroyli kelin."
+    },
+    {
+      "en": "He is the best student in the class.",
+      "uz": "U sinfdagi eng yaxshi oʻquvchi."
+    },
+    {
+      "en": "It was the worst day.",
+      "uz": "Bu eng yomon kun edi."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "superlatives-e1",
+      "type": "build",
+      "uz": "Bu shahardagi eng baland bino.",
+      "en": "This is the tallest building in the city.",
+      "accept": [
+        "This is the highest building in the city.",
+        "It is the tallest building in the city.",
+        "This is the tallest building in the town."
+      ],
+      "distractors": [
+        "taller",
+        "most"
+      ]
+    },
+    {
+      "id": "superlatives-e2",
+      "type": "build",
+      "uz": "Bu eng qimmat mashina.",
+      "en": "This is the most expensive car.",
+      "accept": [
+        "It is the most expensive car."
+      ],
+      "distractors": [
+        "more",
+        "best"
+      ]
+    },
+    {
+      "id": "superlatives-e3",
+      "type": "build",
+      "uz": "Siz mening eng yaxshi doʻstimsiz.",
+      "en": "You are my best friend.",
+      "accept": [
+        "You're my best friend."
+      ],
+      "distractors": [
+        "better",
+        "most"
+      ]
+    }
+  ],
+  "note": ""
+}

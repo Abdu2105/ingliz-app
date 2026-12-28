@@ -1,0 +1,197 @@
+{
+  "id": "u34",
+  "title": "Oshxonada",
+  "order": 34,
+  "cefr": "A2",
+  "grammar": [
+    "some-any"
+  ],
+  "lessons": [
+    {
+      "id": "u34l1",
+      "words": [
+        "butter",
+        "cheese",
+        "oil",
+        "salt",
+        "pepper"
+      ],
+      "extra": [
+        {
+          "id": "u34l1b1",
+          "type": "build",
+          "uz": "Shoʻrvaga tuz kerak.",
+          "en": "The soup needs salt.",
+          "accept": [],
+          "distractors": [
+            "need",
+            "oil"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u34l2",
+      "words": [
+        "honey",
+        "onion",
+        "carrot",
+        "garlic",
+        "lemon"
+      ]
+    },
+    {
+      "id": "u34l3",
+      "words": [
+        "grape",
+        "knife",
+        "fork",
+        "spoon",
+        "plate"
+      ]
+    },
+    {
+      "id": "u34l4",
+      "words": [
+        "bowl",
+        "cut",
+        "add",
+        "mix",
+        "boil"
+      ],
+      "extra": [
+        {
+          "id": "u34l4b1",
+          "type": "build",
+          "uz": "Avval suvni qaynating.",
+          "en": "Boil the water first.",
+          "accept": [
+            "First boil the water.",
+            "First, boil the water."
+          ],
+          "distractors": [
+            "cut",
+            "at"
+          ],
+          "status": "draft",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "u34l5",
+      "words": [
+        "fry",
+        "bake",
+        "some",
+        "any"
+      ],
+      "grammar": "some-any"
+    },
+    {
+      "id": "u34r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "draft",
+        "lines": [
+          {
+            "who": "Mary",
+            "en": "Tom, can you help me? I want to make soup.",
+            "uz": "Tom, menga yordam bera olasizmi? Shoʻrva pishirmoqchiman."
+          },
+          {
+            "who": "Tom",
+            "en": "Yes! What do we need?",
+            "uz": "Ha! Bizga nima kerak?"
+          },
+          {
+            "who": "Mary",
+            "en": "We need some meat, two carrots and an onion.",
+            "uz": "Bir oz goʻsht, ikkita sabzi va bitta piyoz kerak."
+          },
+          {
+            "who": "Tom",
+            "en": "We have some carrots, but we don't have any onions.",
+            "uz": "Sabzi bor, lekin piyoz yoʻq."
+          },
+          {
+            "who": "Mary",
+            "en": "Can you go to the shop? We need some garlic, too.",
+            "uz": "Doʻkonga borib kela olasizmi? Bizga sarimsoq ham kerak."
+          },
+          {
+            "who": "Tom",
+            "en": "Do we have any bread?",
+            "uz": "Non bormi?"
+          },
+          {
+            "who": "Mary",
+            "en": "Yes, I baked some this morning.",
+            "uz": "Ha, bugun ertalab yopdim."
+          },
+          {
+            "who": "Tom",
+            "en": "Here are the onions. What now?",
+            "uz": "Mana piyoz. Endi nima qilamiz?"
+          },
+          {
+            "who": "Mary",
+            "en": "Cut them, please. The knife is near the plate.",
+            "uz": "Iltimos, toʻgʻrang. Pichoq likop yonida."
+          },
+          {
+            "who": "Tom",
+            "en": "I always cry when I cut onions!",
+            "uz": "Piyoz toʻgʻrasam, doim yigʻlayman!"
+          },
+          {
+            "who": "Mary",
+            "en": "Now we fry the meat and add water. Then the soup boils for an hour.",
+            "uz": "Endi goʻshtni qovurib, suv qoʻshamiz. Keyin shoʻrva bir soat qaynaydi."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Uyda nima yoʻq edi?",
+            "answer": "Piyoz",
+            "wrong": [
+              "Sabzi",
+              "Non",
+              "Goʻsht"
+            ]
+          },
+          {
+            "uz": "Meri bugun ertalab nima qildi?",
+            "answer": "Non yopdi",
+            "wrong": [
+              "Doʻkonga bordi",
+              "Goʻsht qovurdi",
+              "Tort pishirdi"
+            ]
+          },
+          {
+            "uz": "Pichoq qayerda?",
+            "answer": "Likop yonida",
+            "wrong": [
+              "Kosa ichida",
+              "Sumkada",
+              "Stol ostida"
+            ]
+          },
+          {
+            "uz": "Shoʻrva qancha qaynaydi?",
+            "answer": "Bir soat",
+            "wrong": [
+              "Yarim soat",
+              "Ikki soat",
+              "Oʻn daqiqa"
+            ]
+          }
+        ],
+        "note": ""
+      }
+    }
+  ]
+}

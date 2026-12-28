@@ -1,0 +1,71 @@
+{
+  "id": "polite-requests",
+  "title": "Could I have …? Would you like …?",
+  "status": "draft",
+  "explanation": "Muloyim soʻrash uchun “could” ishlatiladi: Could I have some water? (suv bera olasizmi?). U “can” dan muloyimroq, shuning uchun restoran va doʻkonda yaxshi eshitiladi. Birovdan yordam soʻrashda: Could you help me? (yordam bera olasizmi?). Birovga taklif qilishda “Would you like …?” deyiladi: Would you like some tea? (choy ichasizmi?). Javob: Yes, please yoki No, thank you. Oʻzbekchada muloyimlikni “-sangiz” va “iltimos” bildiradi.",
+  "examples": [
+    {
+      "en": "Could I have the menu, please?",
+      "uz": "Menyuni bersangiz."
+    },
+    {
+      "en": "Could you help me, please?",
+      "uz": "Iltimos, yordam bera olasizmi?"
+    },
+    {
+      "en": "Could we have the bill?",
+      "uz": "Hisobni keltirsangiz."
+    },
+    {
+      "en": "Would you like some tea?",
+      "uz": "Choy ichasizmi?"
+    },
+    {
+      "en": "What would you like to drink?",
+      "uz": "Nima ichasiz?"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "polite-requests-e1",
+      "type": "build",
+      "uz": "Iltimos, menyuni bera olasizmi?",
+      "en": "Could I have the menu, please?",
+      "accept": [
+        "Can I have the menu, please?",
+        "Could you give me the menu, please?"
+      ],
+      "distractors": [
+        "would",
+        "am"
+      ]
+    },
+    {
+      "id": "polite-requests-e2",
+      "type": "build",
+      "uz": "Menga yordam bera olasizmi?",
+      "en": "Could you help me?",
+      "accept": [
+        "Can you help me?"
+      ],
+      "distractors": [
+        "would",
+        "my"
+      ]
+    },
+    {
+      "id": "polite-requests-e3",
+      "type": "build",
+      "uz": "Salat yeysizmi?",
+      "en": "Would you like some salad?",
+      "accept": [
+        "Would you like a salad?"
+      ],
+      "distractors": [
+        "could",
+        "do"
+      ]
+    }
+  ],
+  "note": ""
+}

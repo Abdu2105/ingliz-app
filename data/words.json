@@ -17925,5 +17925,2834 @@
     ],
     "status": "approved",
     "note": ""
+  },
+  {
+    "id": "easy",
+    "en": "easy",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈiːzi",
+      "gb": "ˈiːzi"
+    },
+    "uzRead": "iizi",
+    "uz": [
+      "oson"
+    ],
+    "acceptEn": [
+      "easy"
+    ],
+    "examples": [
+      {
+        "en": "This question is easy.",
+        "uz": "Bu savol oson.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "difficult",
+    "en": "difficult",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈdɪfəkəlt",
+      "gb": "ˈdɪfɪkəlt"
+    },
+    "uzRead": "difəkəlt",
+    "uz": [
+      "qiyin",
+      "murakkab"
+    ],
+    "acceptEn": [
+      "difficult",
+      "hard"
+    ],
+    "examples": [
+      {
+        "en": "English is not difficult.",
+        "uz": "Ingliz tili qiyin emas.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "hard",
+    "en": "hard",
+    "pos": "adj",
+    "ipa": {
+      "us": "hɑːrd",
+      "gb": "hɑːd"
+    },
+    "uzRead": "hord",
+    "uz": [
+      "qiyin",
+      "qattiq"
+    ],
+    "acceptEn": [
+      "hard",
+      "difficult"
+    ],
+    "examples": [
+      {
+        "en": "My bed is very hard.",
+        "uz": "Karavotim juda qattiq.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "different",
+    "en": "different",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈdɪfərənt",
+      "gb": "ˈdɪfərənt"
+    },
+    "uzRead": "difərənt",
+    "uz": [
+      "boshqa",
+      "har xil"
+    ],
+    "acceptEn": [
+      "different"
+    ],
+    "examples": [
+      {
+        "en": "My brother and I are very different.",
+        "uz": "Akam bilan men juda har xilmiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "same",
+    "en": "same",
+    "pos": "adj",
+    "ipa": {
+      "us": "seɪm",
+      "gb": "seɪm"
+    },
+    "uzRead": "seym",
+    "uz": [
+      "bir xil",
+      "oʻsha"
+    ],
+    "acceptEn": [
+      "same"
+    ],
+    "examples": [
+      {
+        "en": "We live in the same street.",
+        "uz": "Biz bitta koʻchada yashaymiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "similar",
+    "en": "similar",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈsɪmələr",
+      "gb": "ˈsɪmɪlə"
+    },
+    "uzRead": "simələr",
+    "uz": [
+      "oʻxshash"
+    ],
+    "acceptEn": [
+      "similar"
+    ],
+    "examples": [
+      {
+        "en": "Your bag is similar to mine.",
+        "uz": "Sumkangiz menikiga oʻxshash.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "high",
+    "en": "high",
+    "pos": "adj",
+    "ipa": {
+      "us": "haɪ",
+      "gb": "haɪ"
+    },
+    "uzRead": "hay",
+    "uz": [
+      "baland (togʻ, narx)"
+    ],
+    "acceptEn": [
+      "high",
+      "tall"
+    ],
+    "examples": [
+      {
+        "en": "The mountain is very high.",
+        "uz": "Togʻ juda baland.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "low",
+    "en": "low",
+    "pos": "adj",
+    "ipa": {
+      "us": "loʊ",
+      "gb": "ləʊ"
+    },
+    "uzRead": "lou",
+    "uz": [
+      "past",
+      "pastak"
+    ],
+    "acceptEn": [
+      "low"
+    ],
+    "examples": [
+      {
+        "en": "The prices are low in this shop.",
+        "uz": "Bu doʻkonda narxlar past.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "wide",
+    "en": "wide",
+    "pos": "adj",
+    "ipa": {
+      "us": "waɪd",
+      "gb": "waɪd"
+    },
+    "uzRead": "wayd",
+    "uz": [
+      "keng"
+    ],
+    "acceptEn": [
+      "wide"
+    ],
+    "examples": [
+      {
+        "en": "The river is wide here.",
+        "uz": "Bu yerda daryo keng.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "deep",
+    "en": "deep",
+    "pos": "adj",
+    "ipa": {
+      "us": "diːp",
+      "gb": "diːp"
+    },
+    "uzRead": "diip",
+    "uz": [
+      "chuqur"
+    ],
+    "acceptEn": [
+      "deep"
+    ],
+    "examples": [
+      {
+        "en": "The sea is very deep here.",
+        "uz": "Bu yerda dengiz juda chuqur.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "thick",
+    "en": "thick",
+    "pos": "adj",
+    "ipa": {
+      "us": "θɪk",
+      "gb": "θɪk"
+    },
+    "uzRead": "θik",
+    "uz": [
+      "qalin"
+    ],
+    "acceptEn": [
+      "thick"
+    ],
+    "examples": [
+      {
+        "en": "This is a very thick book.",
+        "uz": "Bu juda qalin kitob.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "thin",
+    "en": "thin",
+    "pos": "adj",
+    "ipa": {
+      "us": "θɪn",
+      "gb": "θɪn"
+    },
+    "uzRead": "θin",
+    "uz": [
+      "yupqa",
+      "ingichka",
+      "ozgʻin"
+    ],
+    "acceptEn": [
+      "thin"
+    ],
+    "examples": [
+      {
+        "en": "Your coat is too thin for winter.",
+        "uz": "Paltongiz qish uchun juda yupqa.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "light",
+    "en": "light",
+    "pos": "adj",
+    "ipa": {
+      "us": "laɪt",
+      "gb": "laɪt"
+    },
+    "uzRead": "layt",
+    "uz": [
+      "yengil",
+      "yorugʻ"
+    ],
+    "acceptEn": [
+      "light"
+    ],
+    "examples": [
+      {
+        "en": "My bag is small and light.",
+        "uz": "Sumkam kichkina va yengil.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "heavy",
+    "en": "heavy",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈhɛvi",
+      "gb": "ˈhɛvi"
+    },
+    "uzRead": "hevi",
+    "uz": [
+      "ogʻir"
+    ],
+    "acceptEn": [
+      "heavy"
+    ],
+    "examples": [
+      {
+        "en": "This box is very heavy.",
+        "uz": "Bu quti juda ogʻir.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "weak",
+    "en": "weak",
+    "pos": "adj",
+    "ipa": {
+      "us": "wiːk",
+      "gb": "wiːk"
+    },
+    "uzRead": "wiik",
+    "uz": [
+      "kuchsiz",
+      "zaif"
+    ],
+    "acceptEn": [
+      "weak"
+    ],
+    "examples": [
+      {
+        "en": "I was sick, and I am still weak.",
+        "uz": "Kasal edim, hali ham kuchsizman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "dangerous",
+    "en": "dangerous",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈdeɪndʒərəs",
+      "gb": "ˈdeɪndʒərəs"
+    },
+    "uzRead": "deynjərəs",
+    "uz": [
+      "xavfli"
+    ],
+    "acceptEn": [
+      "dangerous"
+    ],
+    "examples": [
+      {
+        "en": "This street is dangerous at night.",
+        "uz": "Bu koʻcha kechasi xavfli.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "safe",
+    "en": "safe",
+    "pos": "adj",
+    "ipa": {
+      "us": "seɪf",
+      "gb": "seɪf"
+    },
+    "uzRead": "seyf",
+    "uz": [
+      "xavfsiz"
+    ],
+    "acceptEn": [
+      "safe"
+    ],
+    "examples": [
+      {
+        "en": "Our town is very safe.",
+        "uz": "Shaharchamiz juda xavfsiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "better",
+    "en": "better",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈbɛtər",
+      "gb": "ˈbɛtə"
+    },
+    "uzRead": "betər",
+    "uz": [
+      "yaxshiroq"
+    ],
+    "acceptEn": [
+      "better"
+    ],
+    "examples": [
+      {
+        "en": "This hotel is better.",
+        "uz": "Bu mehmonxona yaxshiroq.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "worse",
+    "en": "worse",
+    "pos": "adj",
+    "ipa": {
+      "us": "wɜːrs",
+      "gb": "wɜːs"
+    },
+    "uzRead": "wərs",
+    "uz": [
+      "yomonroq"
+    ],
+    "acceptEn": [
+      "worse"
+    ],
+    "examples": [
+      {
+        "en": "The weather is worse today.",
+        "uz": "Bugun ob-havo yomonroq.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "more",
+    "en": "more",
+    "pos": "det",
+    "ipa": {
+      "us": "mɔːr",
+      "gb": "mɔː"
+    },
+    "uzRead": "mor",
+    "uz": [
+      "koʻproq",
+      "yana"
+    ],
+    "acceptEn": [
+      "more"
+    ],
+    "examples": [
+      {
+        "en": "I need more time.",
+        "uz": "Menga koʻproq vaqt kerak.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "less",
+    "en": "less",
+    "pos": "adv",
+    "ipa": {
+      "us": "lɛs",
+      "gb": "lɛs"
+    },
+    "uzRead": "les",
+    "uz": [
+      "kamroq"
+    ],
+    "acceptEn": [
+      "less"
+    ],
+    "examples": [
+      {
+        "en": "I drink less coffee now.",
+        "uz": "Men endi kamroq qahva ichaman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "than",
+    "en": "than",
+    "pos": "conj",
+    "ipa": {
+      "us": "ðæn",
+      "gb": "ðæn"
+    },
+    "uzRead": "ðæn",
+    "uz": [
+      "-dan koʻra",
+      "-dan (qiyoslashda)"
+    ],
+    "acceptEn": [
+      "than"
+    ],
+    "examples": [
+      {
+        "en": "My sister is older than me.",
+        "uz": "Opam mendan katta.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "nature",
+    "en": "nature",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈneɪtʃər",
+      "gb": "ˈneɪtʃə"
+    },
+    "uzRead": "neychər",
+    "uz": [
+      "tabiat"
+    ],
+    "acceptEn": [
+      "nature"
+    ],
+    "examples": [
+      {
+        "en": "We love nature.",
+        "uz": "Biz tabiatni sevamiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "hill",
+    "en": "hill",
+    "pos": "noun",
+    "ipa": {
+      "us": "hɪl",
+      "gb": "hɪl"
+    },
+    "uzRead": "hil",
+    "uz": [
+      "tepalik",
+      "qir"
+    ],
+    "acceptEn": [
+      "hill"
+    ],
+    "examples": [
+      {
+        "en": "Our house is on a hill.",
+        "uz": "Uyimiz tepalikda.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "lake",
+    "en": "lake",
+    "pos": "noun",
+    "ipa": {
+      "us": "leɪk",
+      "gb": "leɪk"
+    },
+    "uzRead": "leyk",
+    "uz": [
+      "koʻl"
+    ],
+    "acceptEn": [
+      "lake"
+    ],
+    "examples": [
+      {
+        "en": "We swim in the lake every summer.",
+        "uz": "Biz har yozda koʻlda suzamiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "forest",
+    "en": "forest",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈfɔːrəst",
+      "gb": "ˈfɒrɪst"
+    },
+    "uzRead": "forəst",
+    "uz": [
+      "oʻrmon"
+    ],
+    "acceptEn": [
+      "forest"
+    ],
+    "examples": [
+      {
+        "en": "Many animals live in the forest.",
+        "uz": "Oʻrmonda koʻp hayvonlar yashaydi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "island",
+    "en": "island",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈaɪlənd",
+      "gb": "ˈaɪlənd"
+    },
+    "uzRead": "aylənd",
+    "uz": [
+      "orol"
+    ],
+    "acceptEn": [
+      "island"
+    ],
+    "examples": [
+      {
+        "en": "They live on a small island.",
+        "uz": "Ular kichkina orolda yashaydi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "coast",
+    "en": "coast",
+    "pos": "noun",
+    "ipa": {
+      "us": "koʊst",
+      "gb": "kəʊst"
+    },
+    "uzRead": "koust",
+    "uz": [
+      "dengiz boʻyi",
+      "qirgʻoq"
+    ],
+    "acceptEn": [
+      "coast"
+    ],
+    "examples": [
+      {
+        "en": "This city is on the coast.",
+        "uz": "Bu shahar dengiz boʻyida.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "desert",
+    "en": "desert",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈdɛzərt",
+      "gb": "ˈdɛzət"
+    },
+    "uzRead": "dezərt",
+    "uz": [
+      "choʻl",
+      "sahro"
+    ],
+    "acceptEn": [
+      "desert"
+    ],
+    "examples": [
+      {
+        "en": "It is very hot in the desert.",
+        "uz": "Choʻlda juda issiq.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "field",
+    "en": "field",
+    "pos": "noun",
+    "ipa": {
+      "us": "fiːld",
+      "gb": "fiːld"
+    },
+    "uzRead": "fiild",
+    "uz": [
+      "dala"
+    ],
+    "acceptEn": [
+      "field"
+    ],
+    "examples": [
+      {
+        "en": "The horses are in the field.",
+        "uz": "Otlar dalada.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "land",
+    "en": "land",
+    "pos": "noun",
+    "ipa": {
+      "us": "lænd",
+      "gb": "lænd"
+    },
+    "uzRead": "lænd",
+    "uz": [
+      "yer",
+      "quruqlik"
+    ],
+    "acceptEn": [
+      "land"
+    ],
+    "examples": [
+      {
+        "en": "The farmer has much land.",
+        "uz": "Fermerning yeri koʻp.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "stone",
+    "en": "stone",
+    "pos": "noun",
+    "ipa": {
+      "us": "stoʊn",
+      "gb": "stəʊn"
+    },
+    "uzRead": "stoun",
+    "uz": [
+      "tosh"
+    ],
+    "acceptEn": [
+      "stone"
+    ],
+    "examples": [
+      {
+        "en": "The old house has stone walls.",
+        "uz": "Eski uyning devorlari toshdan.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "flower",
+    "en": "flower",
+    "pos": "noun",
+    "ipa": {
+      "us": "flaʊər",
+      "gb": "flaʊə"
+    },
+    "uzRead": "flauər",
+    "uz": [
+      "gul"
+    ],
+    "acceptEn": [
+      "flower"
+    ],
+    "examples": [
+      {
+        "en": "He gave her flowers.",
+        "uz": "U unga gul berdi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "grass",
+    "en": "grass",
+    "pos": "noun",
+    "ipa": {
+      "us": "ɡræs",
+      "gb": "ɡrɑːs"
+    },
+    "uzRead": "græs",
+    "uz": [
+      "oʻt",
+      "maysa"
+    ],
+    "acceptEn": [
+      "grass"
+    ],
+    "examples": [
+      {
+        "en": "The sheep are eating grass.",
+        "uz": "Qoʻylar oʻt yeyapti.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "leaf",
+    "en": "leaf",
+    "pos": "noun",
+    "ipa": {
+      "us": "liːf",
+      "gb": "liːf"
+    },
+    "uzRead": "liif",
+    "uz": [
+      "barg"
+    ],
+    "acceptEn": [
+      "leaf"
+    ],
+    "examples": [
+      {
+        "en": "A yellow leaf is on the table.",
+        "uz": "Stol ustida sariq barg turibdi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "sky",
+    "en": "sky",
+    "pos": "noun",
+    "ipa": {
+      "us": "skaɪ",
+      "gb": "skaɪ"
+    },
+    "uzRead": "skay",
+    "uz": [
+      "osmon"
+    ],
+    "acceptEn": [
+      "sky"
+    ],
+    "examples": [
+      {
+        "en": "The sky is blue today.",
+        "uz": "Bugun osmon koʻm-koʻk.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "star",
+    "en": "star",
+    "pos": "noun",
+    "ipa": {
+      "us": "stɑːr",
+      "gb": "stɑːr"
+    },
+    "uzRead": "stor",
+    "uz": [
+      "yulduz"
+    ],
+    "acceptEn": [
+      "star"
+    ],
+    "examples": [
+      {
+        "en": "There are many stars in the sky.",
+        "uz": "Osmonda yulduzlar koʻp.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "moon",
+    "en": "moon",
+    "pos": "noun",
+    "ipa": {
+      "us": "muːn",
+      "gb": "muːn"
+    },
+    "uzRead": "muun",
+    "uz": [
+      "oy (osmondagi)"
+    ],
+    "acceptEn": [
+      "moon"
+    ],
+    "examples": [
+      {
+        "en": "The moon is very big today.",
+        "uz": "Bugun oy juda katta.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "earth",
+    "en": "earth",
+    "pos": "noun",
+    "ipa": {
+      "us": "ɜːrθ",
+      "gb": "ɜːθ"
+    },
+    "uzRead": "ərθ",
+    "uz": [
+      "Yer (sayyora)"
+    ],
+    "acceptEn": [
+      "earth"
+    ],
+    "examples": [
+      {
+        "en": "The moon is smaller than the Earth.",
+        "uz": "Oy Yerdan kichik.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "best",
+    "en": "best",
+    "pos": "adj",
+    "ipa": {
+      "us": "bɛst",
+      "gb": "bɛst"
+    },
+    "uzRead": "best",
+    "uz": [
+      "eng yaxshi"
+    ],
+    "acceptEn": [
+      "best"
+    ],
+    "examples": [
+      {
+        "en": "You are my best friend.",
+        "uz": "Siz mening eng yaxshi doʻstimsiz.",
+        "source": {
+          "tatoeba": 20116
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "worst",
+    "en": "worst",
+    "pos": "adj",
+    "ipa": {
+      "us": "wɜːrst",
+      "gb": "wɜːst"
+    },
+    "uzRead": "wərst",
+    "uz": [
+      "eng yomon"
+    ],
+    "acceptEn": [
+      "worst"
+    ],
+    "examples": [
+      {
+        "en": "It was the worst day of my life.",
+        "uz": "Bu hayotimdagi eng yomon kun edi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "most",
+    "en": "most",
+    "pos": "det",
+    "ipa": {
+      "us": "moʊst",
+      "gb": "məʊst"
+    },
+    "uzRead": "moust",
+    "uz": [
+      "eng",
+      "koʻpchilik"
+    ],
+    "acceptEn": [
+      "most"
+    ],
+    "examples": [
+      {
+        "en": "This is the most expensive car.",
+        "uz": "Bu eng qimmat mashina.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "butter",
+    "en": "butter",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈbʌtər",
+      "gb": "ˈbʌtə"
+    },
+    "uzRead": "batər",
+    "uz": [
+      "sariyogʻ"
+    ],
+    "acceptEn": [
+      "butter"
+    ],
+    "examples": [
+      {
+        "en": "I eat bread and butter for breakfast.",
+        "uz": "Nonushtaga non va sariyogʻ yeyman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "cheese",
+    "en": "cheese",
+    "pos": "noun",
+    "ipa": {
+      "us": "tʃiːz",
+      "gb": "tʃiːz"
+    },
+    "uzRead": "chiiz",
+    "uz": [
+      "pishloq"
+    ],
+    "acceptEn": [
+      "cheese"
+    ],
+    "examples": [
+      {
+        "en": "Do you like cheese?",
+        "uz": "Pishloqni yoqtirasizmi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "oil",
+    "en": "oil",
+    "pos": "noun",
+    "ipa": {
+      "us": "ɔɪl",
+      "gb": "ɔɪl"
+    },
+    "uzRead": "oyl",
+    "uz": [
+      "yogʻ (oʻsimlik yogʻi)",
+      "moy"
+    ],
+    "acceptEn": [
+      "oil"
+    ],
+    "examples": [
+      {
+        "en": "We need a bottle of oil.",
+        "uz": "Bizga bir shisha yogʻ kerak.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "salt",
+    "en": "salt",
+    "pos": "noun",
+    "ipa": {
+      "us": "sɔːlt",
+      "gb": "sɒlt"
+    },
+    "uzRead": "solt",
+    "uz": [
+      "tuz"
+    ],
+    "acceptEn": [
+      "salt"
+    ],
+    "examples": [
+      {
+        "en": "There is too much salt in the soup.",
+        "uz": "Shoʻrvaning tuzi haddan tashqari koʻp.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "pepper",
+    "en": "pepper",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈpɛpər",
+      "gb": "ˈpɛpə"
+    },
+    "uzRead": "pepər",
+    "uz": [
+      "murch",
+      "qalampir"
+    ],
+    "acceptEn": [
+      "pepper"
+    ],
+    "examples": [
+      {
+        "en": "I don't like pepper in my food.",
+        "uz": "Ovqatimda murch boʻlishini yoqtirmayman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "honey",
+    "en": "honey",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈhʌni",
+      "gb": "ˈhʌni"
+    },
+    "uzRead": "hani",
+    "uz": [
+      "asal"
+    ],
+    "acceptEn": [
+      "honey"
+    ],
+    "examples": [
+      {
+        "en": "I drink tea with honey.",
+        "uz": "Men choyni asal bilan ichaman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "onion",
+    "en": "onion",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈʌnjən",
+      "gb": "ˈʌnjən"
+    },
+    "uzRead": "anyən",
+    "uz": [
+      "piyoz"
+    ],
+    "acceptEn": [
+      "onion"
+    ],
+    "examples": [
+      {
+        "en": "Cut the onion, please.",
+        "uz": "Iltimos, piyozni toʻgʻrang.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "carrot",
+    "en": "carrot",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈkærət",
+      "gb": "ˈkærət"
+    },
+    "uzRead": "kærət",
+    "uz": [
+      "sabzi"
+    ],
+    "acceptEn": [
+      "carrot"
+    ],
+    "examples": [
+      {
+        "en": "Rabbits like carrots.",
+        "uz": "Quyonlar sabzini yaxshi koʻradi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "garlic",
+    "en": "garlic",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈɡɑːrlɪk",
+      "gb": "ˈɡɑːlɪk"
+    },
+    "uzRead": "gorlik",
+    "uz": [
+      "sarimsoq"
+    ],
+    "acceptEn": [
+      "garlic"
+    ],
+    "examples": [
+      {
+        "en": "My mother puts garlic in the soup.",
+        "uz": "Onam shoʻrvaga sarimsoq soladi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "lemon",
+    "en": "lemon",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈlɛmən",
+      "gb": "ˈlɛmən"
+    },
+    "uzRead": "lemən",
+    "uz": [
+      "limon"
+    ],
+    "acceptEn": [
+      "lemon"
+    ],
+    "examples": [
+      {
+        "en": "Would you like tea with lemon?",
+        "uz": "Limonli choy ichasizmi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "grape",
+    "en": "grape",
+    "pos": "noun",
+    "ipa": {
+      "us": "ɡreɪp",
+      "gb": "ɡreɪp"
+    },
+    "uzRead": "greyp",
+    "uz": [
+      "uzum"
+    ],
+    "acceptEn": [
+      "grape"
+    ],
+    "examples": [
+      {
+        "en": "These grapes are very good.",
+        "uz": "Bu uzum juda yaxshi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "knife",
+    "en": "knife",
+    "pos": "noun",
+    "ipa": {
+      "us": "naɪf",
+      "gb": "naɪf"
+    },
+    "uzRead": "nayf",
+    "uz": [
+      "pichoq"
+    ],
+    "acceptEn": [
+      "knife"
+    ],
+    "examples": [
+      {
+        "en": "Where is the bread knife?",
+        "uz": "Non kesadigan pichoq qayerda?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "fork",
+    "en": "fork",
+    "pos": "noun",
+    "ipa": {
+      "us": "fɔːrk",
+      "gb": "fɔːk"
+    },
+    "uzRead": "fork",
+    "uz": [
+      "sanchqi",
+      "vilka"
+    ],
+    "acceptEn": [
+      "fork"
+    ],
+    "examples": [
+      {
+        "en": "I need a clean fork.",
+        "uz": "Menga toza sanchqi kerak.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "spoon",
+    "en": "spoon",
+    "pos": "noun",
+    "ipa": {
+      "us": "spuːn",
+      "gb": "spuːn"
+    },
+    "uzRead": "spuun",
+    "uz": [
+      "qoshiq"
+    ],
+    "acceptEn": [
+      "spoon"
+    ],
+    "examples": [
+      {
+        "en": "Eat your soup with a spoon.",
+        "uz": "Shoʻrvani qoshiq bilan iching.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "plate",
+    "en": "plate",
+    "pos": "noun",
+    "ipa": {
+      "us": "pleɪt",
+      "gb": "pleɪt"
+    },
+    "uzRead": "pleyt",
+    "uz": [
+      "likop",
+      "tarelka"
+    ],
+    "acceptEn": [
+      "plate"
+    ],
+    "examples": [
+      {
+        "en": "Put the meat on a plate.",
+        "uz": "Goʻshtni likopga soling.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "bowl",
+    "en": "bowl",
+    "pos": "noun",
+    "ipa": {
+      "us": "boʊl",
+      "gb": "bəʊl"
+    },
+    "uzRead": "boul",
+    "uz": [
+      "kosa"
+    ],
+    "acceptEn": [
+      "bowl"
+    ],
+    "examples": [
+      {
+        "en": "I eat a bowl of soup every day.",
+        "uz": "Men har kuni bir kosa shoʻrva ichaman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "cut",
+    "en": "cut",
+    "pos": "verb",
+    "ipa": {
+      "us": "kʌt",
+      "gb": "kʌt"
+    },
+    "uzRead": "kat",
+    "uz": [
+      "kesmoq",
+      "toʻgʻramoq"
+    ],
+    "acceptEn": [
+      "cut"
+    ],
+    "examples": [
+      {
+        "en": "She is cutting the cake.",
+        "uz": "U tortni kesyapti.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "add",
+    "en": "add",
+    "pos": "verb",
+    "ipa": {
+      "us": "æd",
+      "gb": "æd"
+    },
+    "uzRead": "æd",
+    "uz": [
+      "qoʻshmoq",
+      "solmoq"
+    ],
+    "acceptEn": [
+      "add"
+    ],
+    "examples": [
+      {
+        "en": "Add the sugar and the milk.",
+        "uz": "Shakar va sutni qoʻshing.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "mix",
+    "en": "mix",
+    "pos": "verb",
+    "ipa": {
+      "us": "mɪks",
+      "gb": "mɪks"
+    },
+    "uzRead": "miks",
+    "uz": [
+      "aralashtirmoq"
+    ],
+    "acceptEn": [
+      "mix"
+    ],
+    "examples": [
+      {
+        "en": "Mix the eggs and the sugar.",
+        "uz": "Tuxum bilan shakarni aralashtiring.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "boil",
+    "en": "boil",
+    "pos": "verb",
+    "ipa": {
+      "us": "bɔɪl",
+      "gb": "bɔɪl"
+    },
+    "uzRead": "boyl",
+    "uz": [
+      "qaynatmoq",
+      "qaynamoq"
+    ],
+    "acceptEn": [
+      "boil"
+    ],
+    "examples": [
+      {
+        "en": "Boil the water first.",
+        "uz": "Avval suvni qaynating.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "fry",
+    "en": "fry",
+    "pos": "verb",
+    "ipa": {
+      "us": "fraɪ",
+      "gb": "fraɪ"
+    },
+    "uzRead": "fray",
+    "uz": [
+      "qovurmoq"
+    ],
+    "acceptEn": [
+      "fry"
+    ],
+    "examples": [
+      {
+        "en": "Fry the onion in oil.",
+        "uz": "Piyozni yogʻda qovuring.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "bake",
+    "en": "bake",
+    "pos": "verb",
+    "ipa": {
+      "us": "beɪk",
+      "gb": "beɪk"
+    },
+    "uzRead": "beyk",
+    "uz": [
+      "yopmoq",
+      "pishirmoq (pechda)"
+    ],
+    "acceptEn": [
+      "bake"
+    ],
+    "examples": [
+      {
+        "en": "My grandmother bakes bread every day.",
+        "uz": "Buvim har kuni non yopadi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "some",
+    "en": "some",
+    "pos": "det",
+    "ipa": {
+      "us": "sʌm",
+      "gb": "sʌm"
+    },
+    "uzRead": "sam",
+    "uz": [
+      "bir oz",
+      "bir nechta"
+    ],
+    "acceptEn": [
+      "some"
+    ],
+    "examples": [
+      {
+        "en": "There are some apples on the table.",
+        "uz": "Stol ustida bir nechta olma bor.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "any",
+    "en": "any",
+    "pos": "det",
+    "ipa": {
+      "us": "ˈɛni",
+      "gb": "ˈɛni"
+    },
+    "uzRead": "eni",
+    "uz": [
+      "birorta",
+      "hech qanday (inkorda)"
+    ],
+    "acceptEn": [
+      "any"
+    ],
+    "examples": [
+      {
+        "en": "Do you have any questions?",
+        "uz": "Savollaringiz bormi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "restaurant",
+    "en": "restaurant",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈrɛstərɑːnt",
+      "gb": "ˈrɛstərɒnt"
+    },
+    "uzRead": "restəront",
+    "uz": [
+      "restoran"
+    ],
+    "acceptEn": [
+      "restaurant"
+    ],
+    "examples": [
+      {
+        "en": "There is a good restaurant near the hotel.",
+        "uz": "Mehmonxona yaqinida yaxshi restoran bor.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "waiter",
+    "en": "waiter",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈweɪtər",
+      "gb": "ˈweɪtəː"
+    },
+    "uzRead": "weytər",
+    "uz": [
+      "ofitsiant"
+    ],
+    "acceptEn": [
+      "waiter"
+    ],
+    "examples": [
+      {
+        "en": "The waiter brings the food.",
+        "uz": "Ovqatni ofitsiant olib keladi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "menu",
+    "en": "menu",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈmɛnjuː",
+      "gb": "ˈmɛnjuː"
+    },
+    "uzRead": "menyuu",
+    "uz": [
+      "menyu",
+      "taomnoma"
+    ],
+    "acceptEn": [
+      "menu"
+    ],
+    "examples": [
+      {
+        "en": "Can I see the menu, please?",
+        "uz": "Menyuni koʻrsam boʻladimi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "meal",
+    "en": "meal",
+    "pos": "noun",
+    "ipa": {
+      "us": "miːl",
+      "gb": "miːl"
+    },
+    "uzRead": "miil",
+    "uz": [
+      "ovqat (bir mahalgi)"
+    ],
+    "acceptEn": [
+      "meal"
+    ],
+    "examples": [
+      {
+        "en": "Breakfast is the first meal of the day.",
+        "uz": "Nonushta — kunning birinchi ovqati.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "dish",
+    "en": "dish",
+    "pos": "noun",
+    "ipa": {
+      "us": "dɪʃ",
+      "gb": "dɪʃ"
+    },
+    "uzRead": "dish",
+    "uz": [
+      "taom",
+      "idish"
+    ],
+    "acceptEn": [
+      "dish"
+    ],
+    "examples": [
+      {
+        "en": "This is a dish from my country.",
+        "uz": "Bu mening yurtimning taomi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "bill",
+    "en": "bill",
+    "pos": "noun",
+    "ipa": {
+      "us": "bɪl",
+      "gb": "bɪl"
+    },
+    "uzRead": "bil",
+    "uz": [
+      "hisob (restoranda)"
+    ],
+    "acceptEn": [
+      "bill"
+    ],
+    "examples": [
+      {
+        "en": "The bill, please!",
+        "uz": "Iltimos, hisobni keltiring!",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "order",
+    "en": "order",
+    "pos": "verb",
+    "ipa": {
+      "us": "ˈɔːrdər",
+      "gb": "ˈɔːdə"
+    },
+    "uzRead": "ordər",
+    "uz": [
+      "buyurtma bermoq"
+    ],
+    "acceptEn": [
+      "order"
+    ],
+    "examples": [
+      {
+        "en": "We ordered two pizzas.",
+        "uz": "Biz ikkita pitsa buyurtma qildik.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "choose",
+    "en": "choose",
+    "pos": "verb",
+    "ipa": {
+      "us": "tʃuːz",
+      "gb": "tʃuːz"
+    },
+    "uzRead": "chuuz",
+    "uz": [
+      "tanlamoq"
+    ],
+    "acceptEn": [
+      "choose"
+    ],
+    "examples": [
+      {
+        "en": "You can choose a cake.",
+        "uz": "Bitta tort tanlashingiz mumkin.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "share",
+    "en": "share",
+    "pos": "verb",
+    "ipa": {
+      "us": "ʃɛr",
+      "gb": "ʃɛə"
+    },
+    "uzRead": "sher",
+    "uz": [
+      "boʻlishmoq",
+      "baham koʻrmoq"
+    ],
+    "acceptEn": [
+      "share"
+    ],
+    "examples": [
+      {
+        "en": "My sister and I share a room.",
+        "uz": "Singlim bilan bitta xonada turamiz.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "salad",
+    "en": "salad",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈsæləd",
+      "gb": "ˈsæləd"
+    },
+    "uzRead": "sæləd",
+    "uz": [
+      "salat"
+    ],
+    "acceptEn": [
+      "salad"
+    ],
+    "examples": [
+      {
+        "en": "I would like a tomato salad.",
+        "uz": "Men pomidorli salat olmoqchi edim.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "pizza",
+    "en": "pizza",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˈpiːtsə",
+      "gb": "ˈpiːtsə"
+    },
+    "uzRead": "piitsə",
+    "uz": [
+      "pitsa"
+    ],
+    "acceptEn": [
+      "pizza"
+    ],
+    "examples": [
+      {
+        "en": "The pizza is still hot.",
+        "uz": "Pitsa hali ham issiq.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "ice-cream",
+    "en": "ice cream",
+    "pos": "noun",
+    "ipa": {
+      "us": "ˌaɪs ˈkriːm",
+      "gb": "ˌaɪs ˈkriːm"
+    },
+    "uzRead": "ays kriim",
+    "uz": [
+      "muzqaymoq"
+    ],
+    "acceptEn": [
+      "ice cream"
+    ],
+    "examples": [
+      {
+        "en": "Who wants ice cream?",
+        "uz": "Kim muzqaymoq yeydi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "dessert",
+    "en": "dessert",
+    "pos": "noun",
+    "ipa": {
+      "us": "dɪˈzɜːrt",
+      "gb": "dɪˈzɜːt"
+    },
+    "uzRead": "dizərt",
+    "uz": [
+      "shirinlik (ovqatdan keyin)",
+      "desert"
+    ],
+    "acceptEn": [
+      "dessert"
+    ],
+    "examples": [
+      {
+        "en": "I would like ice cream for dessert.",
+        "uz": "Shirinlikka muzqaymoq olmoqchi edim.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "snack",
+    "en": "snack",
+    "pos": "noun",
+    "ipa": {
+      "us": "snæk",
+      "gb": "snæk"
+    },
+    "uzRead": "snæk",
+    "uz": [
+      "yengil taom",
+      "gazak"
+    ],
+    "acceptEn": [
+      "snack"
+    ],
+    "examples": [
+      {
+        "en": "I eat a snack at eleven o'clock.",
+        "uz": "Soat oʻn birda yengil taom yeyman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "delicious",
+    "en": "delicious",
+    "pos": "adj",
+    "ipa": {
+      "us": "dɪˈlɪʃəs",
+      "gb": "dɪˈlɪʃəs"
+    },
+    "uzRead": "dilishəs",
+    "uz": [
+      "juda mazali"
+    ],
+    "acceptEn": [
+      "delicious"
+    ],
+    "examples": [
+      {
+        "en": "Your soup is delicious!",
+        "uz": "Shoʻrvangiz juda mazali!",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "fresh",
+    "en": "fresh",
+    "pos": "adj",
+    "ipa": {
+      "us": "frɛʃ",
+      "gb": "frɛʃ"
+    },
+    "uzRead": "fresh",
+    "uz": [
+      "yangi (uzilgan, pishgan)",
+      "toza"
+    ],
+    "acceptEn": [
+      "fresh"
+    ],
+    "examples": [
+      {
+        "en": "I buy fresh bread every morning.",
+        "uz": "Har kuni ertalab issiq non olaman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "sweet",
+    "en": "sweet",
+    "pos": "adj",
+    "ipa": {
+      "us": "swiːt",
+      "gb": "swiːt"
+    },
+    "uzRead": "swiit",
+    "uz": [
+      "shirin"
+    ],
+    "acceptEn": [
+      "sweet"
+    ],
+    "examples": [
+      {
+        "en": "This apple is very sweet.",
+        "uz": "Bu olma juda shirin.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "thirsty",
+    "en": "thirsty",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈθɜːrsti",
+      "gb": "ˈθɜːsti"
+    },
+    "uzRead": "θərsti",
+    "uz": [
+      "chanqagan"
+    ],
+    "acceptEn": [
+      "thirsty"
+    ],
+    "examples": [
+      {
+        "en": "I am thirsty. Can I have some water?",
+        "uz": "Chanqadim. Suv bera olasizmi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "full",
+    "en": "full",
+    "pos": "adj",
+    "ipa": {
+      "us": "fʊl",
+      "gb": "fʊl"
+    },
+    "uzRead": "ful",
+    "uz": [
+      "toʻla",
+      "toʻq"
+    ],
+    "acceptEn": [
+      "full"
+    ],
+    "examples": [
+      {
+        "en": "No, thank you. I am full.",
+        "uz": "Yoʻq, rahmat. Toʻydim.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "empty",
+    "en": "empty",
+    "pos": "adj",
+    "ipa": {
+      "us": "ˈɛmpti",
+      "gb": "ˈɛmpti"
+    },
+    "uzRead": "empti",
+    "uz": [
+      "boʻsh"
+    ],
+    "acceptEn": [
+      "empty"
+    ],
+    "examples": [
+      {
+        "en": "The bottle is empty.",
+        "uz": "Shisha boʻsh.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "else",
+    "en": "else",
+    "pos": "adv",
+    "ipa": {
+      "us": "ɛls",
+      "gb": "ɛls"
+    },
+    "uzRead": "els",
+    "uz": [
+      "yana",
+      "boshqa"
+    ],
+    "acceptEn": [
+      "else"
+    ],
+    "examples": [
+      {
+        "en": "What else do you need?",
+        "uz": "Sizga yana nima kerak?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "id": "instead",
+    "en": "instead",
+    "pos": "adv",
+    "ipa": {
+      "us": "ɪnˈstɛd",
+      "gb": "ɪnˈstɛd"
+    },
+    "uzRead": "insted",
+    "uz": [
+      "oʻrniga",
+      "buning oʻrniga"
+    ],
+    "acceptEn": [
+      "instead"
+    ],
+    "examples": [
+      {
+        "en": "I don't want coffee. Can I have tea instead?",
+        "uz": "Qahva xohlamayman. Oʻrniga choy bera olasizmi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A2",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "draft",
+    "note": ""
   }
 ]

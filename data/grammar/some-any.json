@@ -1,0 +1,70 @@
+{
+  "id": "some-any",
+  "title": "some milk, any milk",
+  "status": "draft",
+  "explanation": "“Bir oz” yoki “bir nechta” deyish uchun “some” ishlatiladi: some milk (bir oz sut), some apples (bir nechta olma). Savol va inkorda uning oʻrniga “any” keladi: Do you have any milk? We donʼt have any milk (sutimiz yoʻq). Oʻzbekchada bu soʻzlar koʻpincha tushib qoladi: “Sut bormi?” deymiz. Lekin biror narsa soʻralganda yoki taklif qilinganda savolda ham “some” ishlatiladi: Can I have some water? Would you like some tea?",
+  "examples": [
+    {
+      "en": "There is some bread on the table.",
+      "uz": "Stol ustida non bor."
+    },
+    {
+      "en": "We need some eggs.",
+      "uz": "Bizga bir nechta tuxum kerak."
+    },
+    {
+      "en": "Do you have any butter?",
+      "uz": "Sariyogʻ bormi?"
+    },
+    {
+      "en": "I don't have any money.",
+      "uz": "Menda pul yoʻq."
+    },
+    {
+      "en": "Would you like some tea?",
+      "uz": "Choy ichasizmi?"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "some-any-e1",
+      "type": "build",
+      "uz": "Sizda sut bormi?",
+      "en": "Do you have any milk?",
+      "accept": [
+        "Have you any milk?"
+      ],
+      "distractors": [
+        "some",
+        "does"
+      ]
+    },
+    {
+      "id": "some-any-e2",
+      "type": "build",
+      "uz": "Bizda piyoz yoʻq.",
+      "en": "We don't have any onions.",
+      "accept": [
+        "We do not have any onions."
+      ],
+      "distractors": [
+        "some",
+        "not"
+      ]
+    },
+    {
+      "id": "some-any-e3",
+      "type": "build",
+      "uz": "Bir oz suv olsam boʻladimi?",
+      "en": "Can I have some water?",
+      "accept": [
+        "Could I have some water?"
+      ],
+      "distractors": [
+        "any",
+        "am"
+      ]
+    }
+  ],
+  "note": ""
+}
