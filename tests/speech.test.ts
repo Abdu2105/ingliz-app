@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { RATE_NORMAL, RATE_SLOW, waitForVoices, type SynthLike } from '../src/tts/speech';
+import { RATE_NORMAL, RATE_SLOW, speakLimitMs, waitForVoices, type SynthLike } from '../src/tts/speech';
 
 function fakeSynth(initial: SpeechSynthesisVoice[] = []) {
   let voices = initial;
@@ -55,5 +55,12 @@ describe('speech', () => {
     await vi.advanceTimersByTimeAsync(200);
     expect(await p).toEqual([]);
     vi.useRealTimers();
+  });
+});
+
+describe('speakLimitMs', () => {
+  it('leaves a long sentence time to finish, so nothing plays over it', () => {
+    expect(speakLimitMs('Hello!')).toBe(4000);
+    expect(speakLimitMs('My brother likes winter because he loves snow.')).toBeGreaterThan(6000);
   });
 });

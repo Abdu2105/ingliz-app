@@ -20,6 +20,7 @@ Each of units 1–27 ends with one, "Oʻqish va tinglash" (added in batches; `co
 2. The text by ear, with 2 questions.
 3. The text in writing, each line playable, then 2 questions with the text in view.
 4. The text with its translation.
+5. "Endi siz ayting": 3 short lines of the text (`linesToSay`). The learner hears a line, records it, hears the model and themselves one after the other, and judges it: "Oʻxshadi" or "Yana urinaman". It is optional, can be skipped with one tap, and changes neither the score nor XP. The recording stays in memory (`src/audio/recorder.ts`, at most 10 s): never stored, never sent. Without an English voice or recording support the step is left out; when the microphone is refused, the learner just repeats aloud. Speech recognition is not used, because browsers send the sound to a server.
 
 With no English voice the sentences are shown and all 4 questions come with the text. The lesson gives XP and study time like any other, but has no scheduler items: its questions (item kind `t:`) never get a card. A text that is not approved hides only its own lesson. In a unit already passed the lesson is open but optional.
 

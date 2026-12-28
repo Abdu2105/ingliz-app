@@ -6,6 +6,11 @@ export const RATE_SLOW = 0.7;
 /** How long to wait for `voiceschanged` before deciding that the device has no voices. */
 export const VOICE_WAIT_MS = 3000;
 
+/** How long a text may take before speaking counts as over, in case the engine drops it. */
+export function speakLimitMs(text: string): number {
+  return Math.max(4000, 1500 + text.length * 120);
+}
+
 export interface SynthLike {
   getVoices(): SpeechSynthesisVoice[];
   addEventListener(type: 'voiceschanged', fn: () => void): void;
@@ -94,7 +99,7 @@ export class Speaker {
       u.onerror = () => resolve();
       synth.speak(u);
       // Never hang the UI if the engine drops the utterance.
-      setTimeout(resolve, 4000);
+      setTimeout(resolve, speakLimitMs(text));
     });
   }
 }

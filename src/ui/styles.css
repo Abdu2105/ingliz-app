@@ -1084,3 +1084,20 @@ h2.section {
   margin: 0;
   text-align: center;
 }
+
+/* ---------------------------------------------------------------- speaking */
+
+.rec-on {
+  font-weight: 700;
+  text-align: center;
+}
+
+.rec-on::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--bad);
+}

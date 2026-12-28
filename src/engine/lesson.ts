@@ -54,7 +54,9 @@ export type Step =
   | { kind: 'flashcard'; item: ItemKey }
   | { kind: 'exercise'; exercise: Exercise }
   | { kind: 'match'; pairs: MatchPair[] }
-  | { kind: 'text'; lines: TextLine[]; translated: boolean };
+  | { kind: 'text'; lines: TextLine[]; translated: boolean }
+  /** Say these lines aloud and compare; optional and not marked. */
+  | { kind: 'speak'; lines: TextLine[] };
 
 export interface ComposeContext {
   course: Course;
@@ -63,6 +65,8 @@ export interface ComposeContext {
   rng: Rng;
   /** False when the device has no English voice: listening exercises are replaced. */
   audio: boolean;
+  /** True when the browser can record: a reading lesson then ends with lines to say aloud. */
+  record?: boolean;
 }
 
 export const LESSON_EXERCISES = { min: 12, target: 14, max: 16 } as const;
@@ -386,7 +390,17 @@ export function sentenceOptions(word: Word, among: Word[], rng: Rng): string[] {
 
 export const READING_SENTENCES = 5;
 
-/** Sentences → hear the text, 2 questions → read it, 2 questions → the text with its translation. */
+export const LINES_TO_SAY = 3;
+
+/** The shortest lines of 3 words or more (shorter ones only if there are too few), in text order. */
+export function linesToSay(lines: TextLine[]): TextLine[] {
+  const size = (l: TextLine) => courseTokens(l.en).length;
+  const tooShort = (l: TextLine) => Number(size(l) < 3);
+  const picked = new Set([...lines].sort((a, b) => tooShort(a) - tooShort(b) || size(a) - size(b)).slice(0, LINES_TO_SAY));
+  return lines.filter((l) => picked.has(l));
+}
+
+/** Sentences → hear the text, 2 questions → read it, 2 questions → the text with its translation → say 3 lines. */
 function composeReading(lesson: CourseLesson, ctx: ComposeContext): Step[] {
   const { course, rng, audio } = ctx;
   const { lines, questions } = lesson.reading!;
@@ -416,6 +430,7 @@ function composeReading(lesson: CourseLesson, ctx: ComposeContext): Step[] {
     { kind: 'text', lines, translated: false },
     ...asked.slice(byEar),
     { kind: 'text', lines, translated: true },
+    ...(audio && ctx.record ? [{ kind: 'speak', lines: linesToSay(lines) } satisfies Step] : []),
   ];
 }
 
@@ -425,9 +440,8 @@ function withLesson(ctx: ComposeContext, lesson: CourseLesson): ComposeContext {
 
 /** Puts a missed exercise back: before the closing match round or translation, else at the end. */
 export function requeueStep(steps: Step[], step: Step): void {
-  const last = steps[steps.length - 1];
-  const closing = last?.kind === 'match' || (last?.kind === 'text' && last.translated);
-  steps.splice(closing ? steps.length - 1 : steps.length, 0, step);
+  const closing = steps.findIndex((s) => s.kind === 'match' || (s.kind === 'text' && s.translated));
+  steps.splice(closing < 0 ? steps.length : closing, 0, step);
 }
 
 export function composeLesson(lessonId: string, baseCtx: ComposeContext): Step[] {

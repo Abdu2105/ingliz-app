@@ -3,7 +3,7 @@ import { applyReview, exportReview } from '../scripts/content/review';
 import { readRawContent } from '../scripts/content/fsContent';
 import { loadCourse } from '../src/content/loader';
 import { validateContent } from '../src/content/validate';
-import { composeLesson, courseTokens, requeueStep, type Step } from '../src/engine/lesson';
+import { composeLesson, courseTokens, linesToSay, requeueStep, type Step } from '../src/engine/lesson';
 import { lessonState } from '../src/engine/path';
 import { emptyProgress } from '../src/engine/progress';
 import { commitLesson, SessionLog } from '../src/engine/results';
@@ -36,6 +36,22 @@ describe('reading and listening lesson', () => {
     const steps = compose(false);
     expect(types(steps)).toEqual([...Array(5).fill('sentence'), 'text', 'read', 'read', 'read', 'read', 'text']);
     expect(steps.every((s) => s.kind !== 'exercise' || s.exercise.type !== 'sentence' || !s.exercise.audio)).toBe(true);
+  });
+
+  it('ends with three lines to say aloud when the learner can hear and record', () => {
+    const steps = composeLesson('u01r', { course, introduced: new Set(), rng: seededRng(1), audio: true, record: true });
+    expect(types(steps).slice(-2)).toEqual(['text', 'speak']);
+    expect(types(composeLesson('u01r', { course, introduced: new Set(), rng: seededRng(1), audio: false, record: true }))).not.toContain('speak');
+    const missed = steps[5]!;
+    requeueStep(steps, missed);
+    expect(types(steps).slice(-3)).toEqual(['listen', 'text', 'speak']);
+  });
+
+  it('picks short lines that are more than a word or two, in the order of the text', () => {
+    const line = (en: string) => ({ en, uz: en });
+    const lines = ['Hello!', 'I am at home with my family today.', 'I am happy.', 'Yes, I am.', 'We drink tea with milk.'].map(line);
+    expect(linesToSay(lines).map((l) => l.en)).toEqual(['I am happy.', 'Yes, I am.', 'We drink tea with milk.']);
+    expect(linesToSay(lines.slice(0, 2)).map((l) => l.en)).toEqual(['Hello!', 'I am at home with my family today.']);
   });
 
   it('rates no cards but counts the answers', () => {

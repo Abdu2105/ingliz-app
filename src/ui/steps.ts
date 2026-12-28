@@ -7,6 +7,7 @@ import type { Exercise, MatchPair, Step, TextLine } from '../engine/lesson';
 import { shuffle } from '../engine/rng';
 import { uz } from '../i18n/uz';
 import { h } from './dom';
+import { speakView } from './speak';
 import { audioRow, playButton } from './voice';
 
 export interface Answered {
@@ -23,6 +24,8 @@ export interface StepEnv {
   answered(a: Answered): void;
   /** A non-exercise step (flashcard, grammar card, match round) is finished. */
   done(): void;
+  /** Registers what to clean up when the step is left, by finishing it or leaving the lesson. */
+  onLeave?(fn: () => void): void;
 }
 
 const ipaOf = (app: App, w: Word) => `/${app.settings.accent === 'gb' ? w.ipa.gb : w.ipa.us}/`;
@@ -481,6 +484,8 @@ export function renderStep(step: Step, env: StepEnv): HTMLElement {
       return exerciseView(step.exercise, env);
     case 'text':
       return textView(step, env);
+    case 'speak':
+      return speakView(step.lines, env);
     case 'match':
       return matchView(step.pairs, env);
   }

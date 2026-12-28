@@ -1,5 +1,6 @@
 /** Runs a lesson, review, practice or unit test full screen, then shows its results. */
 import type { App, LessonOutcome, TestOutcome } from '../app/state';
+import { canRecord } from '../audio/recorder';
 import { ActiveTimer } from '../engine/daily';
 import type { ItemKey } from '../engine/items';
 import { parseItemKey } from '../engine/items';
@@ -37,7 +38,7 @@ export interface SessionHost {
 }
 
 function composeContext(app: App): ComposeContext {
-  return { course: app.course, introduced: new Set(app.cards.keys()), rng: Math.random, audio: app.speaker.hasVoice };
+  return { course: app.course, introduced: new Set(app.cards.keys()), rng: Math.random, audio: app.speaker.hasVoice, record: canRecord() };
 }
 
 function stepsFor(app: App, spec: SessionSpec): Step[] {
@@ -63,6 +64,8 @@ export async function runSession(app: App, host: SessionHost, spec: SessionSpec,
   let pos = 0;
   let shownAt = app.now();
   let finished = false;
+  /** Lets go of what the step on screen holds (the microphone). */
+  let leaveStep: (() => void) | undefined;
 
   // Active time for the daily goal.
   const timer = new ActiveTimer();
@@ -101,6 +104,7 @@ export async function runSession(app: App, host: SessionHost, spec: SessionSpec,
     if (!ok || finished) return;
     finished = true;
     app.speaker.stop();
+    leaveStep?.();
     await cleanup();
     app.emit();
     host.home();
@@ -173,12 +177,15 @@ export async function runSession(app: App, host: SessionHost, spec: SessionSpec,
       app,
       answered: (a: Answered) => void onAnswered((step as Extract<Step, { kind: 'exercise' }>).exercise)(a),
       done: () => next(),
+      onLeave: (fn: () => void) => (leaveStep = fn),
     };
     body.replaceChildren(renderStep(step, env));
     window.scrollTo({ top: 0 });
   };
 
   const next = () => {
+    leaveStep?.();
+    leaveStep = undefined;
     // A long text may still be playing.
     if (spec.kind === 'lesson' && app.course.lessons.get(spec.lessonId)?.reading) app.speaker.stop();
     pos++;
