@@ -30,7 +30,7 @@ Afterwards, offer "Bosh ekranga qo'shish" using `beforeinstallprompt` when the b
 
 ## Placement test
 
-Bosh offers it on a card until the first lesson is done or the test is taken; Profil always has it, with the last result. It runs full screen: an intro, the questions (the answer is marked right or wrong and the next question follows by itself; "Bilmayman" skips one), then the level, the score per skill, and two buttons: start at the found unit, or study everything. The rules are in `docs/LEARNING.md`.
+Bosh offers it on a card until the first lesson is done or the test is taken; Profil always has it, with the last result and, while that leaves units to skip, a button that shows the result and its choice again. It runs full screen: an intro, the questions (the answer is marked right or wrong and the next question follows by itself; "Bilmayman" skips one), then the level, the score per skill, and two buttons: start at the found unit, or study everything. The rules are in `docs/LEARNING.md`.
 
 ## Gamification
 

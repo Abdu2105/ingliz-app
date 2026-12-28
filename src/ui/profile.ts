@@ -6,6 +6,7 @@ import { BACKUP_MIME, backupFileName, createBackup, daysSince, parseBackup } fro
 import { uz } from '../i18n/uz';
 import { h } from './dom';
 import { confirmDialog, toast } from './feedback';
+import { savedPlacement } from './placement';
 import { renderSettings } from './settings';
 import { renderCredits } from './credits';
 import { checkAppUpdate } from '../app/update';
@@ -107,6 +108,7 @@ export function renderProfile(shell: Shell, el: HTMLElement): void {
   const streak = app.streak().current;
   const minutesToday = Math.floor(app.today().activeMs / 60_000);
   const totalMin = Math.floor(app.totalActiveMs() / 60_000);
+  const saved = savedPlacement(app);
   const lastBackup = app.meta.lastBackupAt === undefined ? null : daysSince(app.meta.lastBackupAt, app.now());
 
   const version = h('div', { class: 'version', role: 'button', tabindex: '0', text: uz.profile.version(__APP_VERSION__) });
@@ -149,6 +151,7 @@ export function renderProfile(shell: Shell, el: HTMLElement): void {
             class: 'small',
             text: app.meta.placement ? uz.placement.last(uz.placement.level(app.meta.placement.passed, app.meta.placement.total)) : uz.placement.offerText,
           }),
+          saved ? h('button', { class: 'btn block', text: uz.placement.showResult, on: { click: () => shell.showPlacementResult(saved) } }) : null,
           h('button', { class: 'btn block', text: uz.placement.offerButton, on: { click: () => shell.startPlacement() } }),
         )
       : '',

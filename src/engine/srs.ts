@@ -7,7 +7,7 @@ import { createEmptyCard, forgetting_curve, fsrs, generatorParameters, Rating, S
 import type { Outcome } from './answer';
 import type { ItemKey } from './items';
 
-export type ExerciseType = 'choiceEnUz' | 'choiceUzEn' | 'listen' | 'typeUzEn' | 'build' | 'sound';
+export type ExerciseType = 'choiceEnUz' | 'choiceUzEn' | 'listen' | 'typeUzEn' | 'build' | 'sound' | 'sentence' | 'passage';
 
 export const SRS_CONFIG = {
   desiredRetention: 0.9,
@@ -21,6 +21,9 @@ export const SRS_CONFIG = {
     choiceUzEn: 3000,
     listen: 3000,
     sound: 3000,
+    // Reading lessons rate no cards.
+    sentence: 0,
+    passage: 0,
     typeUzEn: 6000,
     build: 6000,
   } satisfies Record<ExerciseType, number>,

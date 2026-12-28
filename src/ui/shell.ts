@@ -11,7 +11,8 @@ import { renderWords } from './words';
 import { renderGrammarTab } from './grammarTab';
 import { renderProfile } from './profile';
 import { runSession, type SessionHost, type SessionSpec } from './session';
-import { showPlacementIntro } from './placement';
+import { showPlacementIntro, showPlacementResult } from './placement';
+import type { PlacementResult } from '../engine/placement';
 import { appUpdates } from '../app/update';
 
 export type Tab = 'home' | 'words' | 'grammar' | 'profile';
@@ -159,6 +160,10 @@ export class Shell implements SessionHost {
 
   startPlacement(): void {
     showPlacementIntro(this.app, this);
+  }
+
+  showPlacementResult(result: PlacementResult): void {
+    showPlacementResult(this.app, this, result);
   }
 
   hasNext(): boolean {

@@ -66,7 +66,9 @@ export class App {
 
   private apply(data: AppData): void {
     this.settings = data.settings;
-    this.meta = data.meta;
+    // Data from before skips started the reminder clock may lack this: count from the earliest lesson.
+    const firstLessonAt = data.meta.firstLessonAt ?? (data.lessons.length ? Math.min(...data.lessons.map((l) => l.doneAt)) : undefined);
+    this.meta = firstLessonAt === undefined ? data.meta : { ...data.meta, firstLessonAt };
     this.cards = new Map(data.cards.map((c) => [c.key, c]));
     this.lessons = new Map(data.lessons.map((l) => [l.id, l]));
     this.units = new Map(data.units.map((u) => [u.id, u]));
@@ -277,12 +279,15 @@ export class App {
     const { passed, total } = result;
     const unitIds = skip ? placementUnits(this.course, this.progress(), result.startUnitId) : [];
     // Saved first: if the app closes midway, the skips already written still count as the test's.
-    const skippedAt = unitIds.length ? t : this.meta.placement?.skippedAt;
+    // Skips from a retake on the same day share the first one's moment, so both stay outside the daily limit.
+    const before = this.meta.placement?.skippedAt;
+    const sameDay = before !== undefined && dayKey(before) === dayKey(t);
+    const skippedAt = unitIds.length && !sameDay ? t : before;
     await this.updateMeta({ placement: { at: t, passed, total, ...(skippedAt === undefined ? {} : { skippedAt }) } });
-    if (unitIds.length) {
+    if (unitIds.length && skippedAt !== undefined) {
       const lessonIds = this.lessonsOf(unitIds);
-      const cards = planSkip(this.course, this.progress(), lessonIds, t).cards.length;
-      await this.applyUnitSkips(unitIds, t, placementSpreadDays(cards));
+      const cards = planSkip(this.course, this.progress(), lessonIds, skippedAt).cards.length;
+      await this.applyUnitSkips(unitIds, skippedAt, placementSpreadDays(cards));
     }
     this.emit();
   }

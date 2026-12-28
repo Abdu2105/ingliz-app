@@ -8,6 +8,7 @@ import {
   placementAvailable,
   PlacementRun,
   placementSpreadDays,
+  placementStart,
   placementUnits,
   STAGE_MAX_WRONG,
   STAGE_QUESTIONS,
@@ -17,16 +18,18 @@ import { seededRng } from '../src/engine/rng';
 import { clone, validRaw, type Loose } from './fixtures/content';
 
 const rawReal = readRawContent();
-/** The shipped content with every reading passage approved. */
+/** The shipped content with everything approved. */
 const approvedRaw = (() => {
   const c = structuredClone(rawReal) as Loose;
   for (const s of c.placement.stages) s.status = 'approved';
+  for (const w of c.words) w.status = 'approved';
   return c;
 })();
 const course = loadCourse(approvedRaw);
 const draftRaw = (() => {
   const c = structuredClone(rawReal) as Loose;
   for (const s of c.placement.stages) s.status = 'draft';
+  for (const w of c.words) w.status = 'approved';
   return c;
 })();
 
@@ -118,6 +121,12 @@ describe('PlacementRun', () => {
     const run = start();
     answer(run, [false, false, false, true]);
     expect(run.result().skills).toEqual([{ skill: 'words', correct: 0, asked: 3 }]);
+  });
+});
+
+describe('placementStart', () => {
+  it('gives the starting unit for a number of passed stages', () => {
+    expect([0, 1, 2, 5].map((n) => placementStart(course, n))).toEqual(['u00', 'u06', 'u12', null]);
   });
 });
 

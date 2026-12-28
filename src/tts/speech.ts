@@ -76,6 +76,11 @@ export class Speaker {
     return this.voice !== null;
   }
 
+  /** Silences whatever is still being spoken. */
+  stop(): void {
+    this.synth?.cancel();
+  }
+
   speak(text: string, slow = false): Promise<void> {
     const synth = this.synth;
     if (!synth || !this.voice) return Promise.resolve();

@@ -7,6 +7,7 @@ import {
   composeLesson,
   composeReview,
   composeUnitTest,
+  requeueStep,
   type ComposeContext,
   type Exercise,
   type Step,
@@ -99,13 +100,14 @@ export async function runSession(app: App, host: SessionHost, spec: SessionSpec,
     });
     if (!ok || finished) return;
     finished = true;
+    app.speaker.stop();
     await cleanup();
     app.emit();
     host.home();
   };
   const closeBtn = h('button', { class: 'icon-btn', 'aria-label': uz.common.close, on: { click: () => void exit() } }, svgIcon(ICONS.close));
   const body = h('div', { class: 'lesson-body' });
-  const needsVoice = steps.some((s) => s.kind === 'exercise' && (s.exercise.type === 'sound' || s.exercise.type === 'listen'));
+  const needsVoice = steps.some((s) => s.kind === 'exercise' && (s.exercise.type === 'sound' || s.exercise.type === 'listen' || s.exercise.type === 'sentence' || s.exercise.type === 'passage'));
   const banner = !app.speaker.hasVoice && (needsVoice || spec.kind === 'lesson') ? noVoiceBanner(app, undefined, true) : null;
   const screen = h('div', { class: 'screen full' }, h('div', { class: 'lesson-top' }, closeBtn, progress), banner, body);
   host.showFull(screen);
@@ -120,10 +122,7 @@ export async function runSession(app: App, host: SessionHost, spec: SessionSpec,
   const requeue = (ex: Exercise) => {
     if (spec.kind === 'test' || requeued.has(ex)) return;
     requeued.add(ex);
-    const step: Step = { kind: 'exercise', exercise: ex };
-    const last = steps[steps.length - 1];
-    if (spec.kind === 'lesson' && last?.kind === 'match') steps.splice(steps.length - 1, 0, step);
-    else steps.push(step);
+    requeueStep(steps, { kind: 'exercise', exercise: ex });
   };
 
   const showFeedback = (ex: Exercise, a: Answered) => {
@@ -180,6 +179,8 @@ export async function runSession(app: App, host: SessionHost, spec: SessionSpec,
   };
 
   const next = () => {
+    // A long text may still be playing.
+    if (spec.kind === 'lesson' && app.course.lessons.get(spec.lessonId)?.reading) app.speaker.stop();
     pos++;
     if (pos < steps.length) show();
     else void finish();
@@ -221,6 +222,13 @@ function watchLabel(app: App, key: ItemKey): string | null {
     return e ? `${e.en} — ${e.uz}` : null;
   }
   if (kind === 'letter') return `${id.toUpperCase()} ${id}`;
+  if (kind === 'text') {
+    const [lessonId, part = ''] = id.split(':');
+    const example = app.course.words.get(part)?.examples[0];
+    if (example) return `${example.en} — ${example.uz}`;
+    const q = app.course.lessons.get(lessonId!)?.reading?.questions[Number(part) - 1];
+    return q ? `${q.uz} — ${q.answer}` : null;
+  }
   const s = app.course.sounds.get(id);
   return s ? `${s.ipa} — ${s.title}` : null;
 }

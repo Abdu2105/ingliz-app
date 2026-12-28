@@ -49,6 +49,94 @@
         "brown"
       ],
       "grammar": "a-an-plural"
+    },
+    {
+      "id": "u05l5",
+      "words": [
+        "and",
+        "or",
+        "but",
+        "not",
+        "here"
+      ]
+    },
+    {
+      "id": "u05r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Tom",
+            "en": "Is this your bag?",
+            "uz": "Bu sizning sumkangizmi?"
+          },
+          {
+            "who": "Anna",
+            "en": "No, it is not. My bag is green.",
+            "uz": "Yoʻq, unday emas. Mening sumkam yashil."
+          },
+          {
+            "who": "Tom",
+            "en": "Is it here?",
+            "uz": "U shu yerdami?"
+          },
+          {
+            "who": "Anna",
+            "en": "Yes! That is my bag.",
+            "uz": "Ha! Ana u mening sumkam."
+          },
+          {
+            "who": "Tom",
+            "en": "What is this? Is it a pen or a pencil?",
+            "uz": "Bu nima? Bu ruchkami yoki qalammi?"
+          },
+          {
+            "who": "Anna",
+            "en": "It is a pencil. My pencil is yellow, but my pen is black.",
+            "uz": "Bu qalam. Qalamim sariq, lekin ruchkam qora."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Annaning sumkasi qanday rangda?",
+            "answer": "Yashil",
+            "wrong": [
+              "Qizil",
+              "Koʻk",
+              "Qora"
+            ]
+          },
+          {
+            "uz": "Tom oxirida qaysi narsani soʻradi?",
+            "answer": "Qalamni",
+            "wrong": [
+              "Kalitni",
+              "Kitobni",
+              "Daftarni"
+            ]
+          },
+          {
+            "uz": "Annaning qaysi narsasi qora?",
+            "answer": "Ruchkasi",
+            "wrong": [
+              "Qalami",
+              "Sumkasi",
+              "Kitobi"
+            ]
+          },
+          {
+            "uz": "Annaning qalami qanday rangda?",
+            "answer": "Sariq",
+            "wrong": [
+              "Yashil",
+              "Qora",
+              "Oq"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

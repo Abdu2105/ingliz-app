@@ -91,6 +91,8 @@ const SOLVE = String.raw`
     else if (prompt === 'Inglizchasini tanlang') answer = options.map((o) => o.textContent).find((t) => words.some((w) => w.en === t && w.uz.join(', ') === hero));
     else if (prompt === 'Qaysi harf aytildi?') answer = last().toUpperCase() + ' ' + last().toLowerCase();
     else if (prompt.startsWith('Bu soʻz qaysi harf')) answer = last()[0].toUpperCase() + ' ' + last()[0].toLowerCase();
+    else if (prompt.startsWith('Eshiting. Bu gap') || prompt === 'Bu gap nimani anglatadi?') answer = words.flatMap((w) => w.examples).find((e) => (e.en === last() || e.en === hero) && options.some((o) => o.textContent === e.uz)).uz;
+    else if (prompt.startsWith('Matnni eshiting') || prompt.startsWith('Oʻqing va savolga')) answer = [...app.course.lessons.values()].flatMap((l) => l.reading?.questions ?? []).find((q) => body.textContent.includes(q.uz) && options.some((o) => o.textContent === q.answer)).answer;
     else answer = last();
     const right = options.find((o) => o.textContent === answer);
     if (!right) return 'unsolved:' + prompt + ':' + answer;
@@ -114,7 +116,7 @@ const openBrowsers = new Set();
 
 /** Lesson ids of a unit in path order, read from the content the build ships. */
 const DATA = process.env.DATA_DIR ?? resolve(import.meta.dirname, '..', '..', 'data');
-const lessonIds = (file) => JSON.parse(readFileSync(join(DATA, 'units', file), 'utf8')).lessons.map((l) => l.id);
+const lessonIds = (file) => JSON.parse(readFileSync(join(DATA, 'units', file), 'utf8')).lessons.filter((l) => !l.reading || l.reading.status === 'approved').map((l) => l.id);
 
 async function run(theme) {
   const dir = join(OUT, theme);

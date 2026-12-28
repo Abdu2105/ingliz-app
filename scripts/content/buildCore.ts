@@ -232,7 +232,7 @@ export function buildContent(plan: Plan, sources: BuildSources, raw: RawContent)
     // Drop planned-out words from draft lessons; keep lessons that still teach something.
     const planned = new Set(wordIds);
     for (const l of unit.lessons as Json[]) l.words = (l.words ?? []).filter((id: string) => planned.has(id) || words.find((w) => w.id === id)?.status === 'approved');
-    unit.lessons = (unit.lessons as Json[]).filter((l) => l.words.length || l.letters?.length || l.sounds?.length || l.extra?.length || l.grammar);
+    unit.lessons = (unit.lessons as Json[]).filter((l) => l.words.length || l.letters?.length || l.sounds?.length || l.extra?.length || l.grammar || l.reading);
 
     const fresh = wordIds.filter((id) => !placed.has(id));
     let next = Math.max(0, ...(unit.lessons as Json[]).map((l) => Number(/l(\d+)$/.exec(l.id)?.[1] ?? 0))) + 1;
@@ -248,6 +248,8 @@ export function buildContent(plan: Plan, sources: BuildSources, raw: RawContent)
       if (free) free.grammar = g;
       else unit.lessons.push({ id: `${unit.id}l${next++}`, grammar: g });
     }
+    // The reading and listening lesson closes the unit.
+    unit.lessons = [...(unit.lessons as Json[]).filter((l) => !l.reading), ...(unit.lessons as Json[]).filter((l) => l.reading)];
     raw.units[file] = unit;
     report.units.push(file);
   }

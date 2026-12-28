@@ -49,6 +49,74 @@
         "their"
       ],
       "grammar": "possessives"
+    },
+    {
+      "id": "u04r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "My name is Sara. I am fifteen.",
+            "uz": "Mening ismim Sara. Men oʻn besh yoshdaman."
+          },
+          {
+            "en": "My father is Tom. My mother is Anna.",
+            "uz": "Otam — Tom. Onam — Anna."
+          },
+          {
+            "en": "My brother is ten. His name is Sam.",
+            "uz": "Ukam oʻn yoshda. Uning ismi Sem."
+          },
+          {
+            "en": "My sister is a baby. Her name is Mary.",
+            "uz": "Singlim chaqaloq. Uning ismi Meri."
+          },
+          {
+            "en": "Our grandmother is from London.",
+            "uz": "Buvimiz Londondan."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Sara necha yoshda?",
+            "answer": "15 yoshda",
+            "wrong": [
+              "5 yoshda",
+              "10 yoshda",
+              "14 yoshda"
+            ]
+          },
+          {
+            "uz": "Saraning otasi kim?",
+            "answer": "Tom",
+            "wrong": [
+              "Sem",
+              "Jon",
+              "Ali"
+            ]
+          },
+          {
+            "uz": "Meri kim?",
+            "answer": "Saraning singlisi",
+            "wrong": [
+              "Saraning onasi",
+              "Saraning buvisi",
+              "Saraning doʻsti"
+            ]
+          },
+          {
+            "uz": "Kim Londondan?",
+            "answer": "Buvisi",
+            "wrong": [
+              "Otasi",
+              "Onasi",
+              "Ukasi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

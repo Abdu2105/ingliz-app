@@ -3,7 +3,7 @@ import type { Course, CourseLesson } from '../content/loader';
 import type { DayRecord } from '../storage/schema';
 import type { Outcome } from './answer';
 import { goalReached } from './daily';
-import type { ItemKey } from './items';
+import { isKind, type ItemKey } from './items';
 import type { LessonRecord, UnitRecord } from './progress';
 import { UNIT_TEST_PASS } from './lesson';
 import { newCard, Rating, ratingFor, reviewCard, SessionRatings, type CardRecord, type ExerciseType } from './srs';
@@ -58,6 +58,7 @@ export function commitLesson(
   const keys = new Set<ItemKey>([...lesson.items, ...[...log.ratings.entries()].map(([k]) => k)]);
   const out: CardRecord[] = [];
   for (const key of keys) {
+    if (isKind(key, 'text')) continue;
     const card = cards.get(key) ?? newCard(key, now);
     out.push(reviewCard(card, log.ratings.get(key) ?? Rating.Good, now));
   }

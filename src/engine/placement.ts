@@ -3,9 +3,8 @@
  * the first stage that is not passed. See docs/LEARNING.md "Placement test".
  */
 import type { Course } from '../content/loader';
-import type { Word } from '../content/schema';
 import { itemKey, type ItemKey } from './items';
-import { buildExercise, OPTIONS, wordExercise, type ComposeContext, type Exercise } from './lesson';
+import { buildExercise, easiestSentences, sentenceOptions, taughtTokens, wordExercise, type ComposeContext, type Exercise } from './lesson';
 import type { Progress } from './progress';
 import { shuffle, type Rng } from './rng';
 
@@ -49,13 +48,17 @@ function stageRange(course: Course, stage: number): { from: number; to: number }
   return { from: stage === 0 ? 1 : orderOf(stage - 1) + 1, to: orderOf(stage) };
 }
 
+/** The unit to start from after passing this many stages; null when the whole course is known. */
+export function placementStart(course: Course, passed: number): string | null {
+  if (passed >= course.placement.length) return null;
+  const from = passed === 0 ? 0 : stageRange(course, passed).from;
+  return course.units.find((u) => u.order >= from)!.id;
+}
+
 /** Levels can only be measured when every unit can be played. */
 export function placementAvailable(course: Course): boolean {
   return course.placement.length > 0 && course.units.every((u) => u.playable);
 }
-
-const FUNCTION_WORDS = "a an the is are am was were do does did don't isn't and or but not me him us them to of for with i'm it's he's she's".split(' ');
-const tokens = (s: string) => s.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
 
 export function composeStage(course: Course, stage: number, { rng, audio }: PlacementOptions): PlacementQuestion[] {
   const { from, to } = stageRange(course, stage);
@@ -79,8 +82,12 @@ export function composeStage(course: Course, stage: number, { rng, audio }: Plac
   const pool = shuffle([...new Set(own.flatMap((l) => l.words))], rng).map((id) => course.words.get(id)!);
   const listening: PlacementQuestion[] = [];
   if (audio) {
-    const known = new Set([...FUNCTION_WORDS, ...upTo.flatMap((u) => u.lessons.flatMap((l) => l.words.flatMap((w) => tokens(course.words.get(w)!.en))))]);
-    for (const w of takeSentences(pool, known)) listening.push(sentenceQuestion(w, own, ctx));
+    const words = [...pool];
+    for (const w of easiestSentences(pool, taughtTokens(course, upTo.flatMap((u) => u.lessons)), PLAN.listenSentences)) {
+      pool.splice(pool.indexOf(w), 1);
+      const { en, uz } = w.examples[0]!;
+      listening.push({ kind: 'sentence', skill: 'listening', item: itemKey('word', w.id), audio: en, options: sentenceOptions(w, words, rng), answer: uz });
+    }
     const w = pool.shift()!;
     listening.unshift({ kind: 'exercise', skill: 'listening', exercise: wordExercise('listen', w, ctx) });
   }
@@ -90,26 +97,6 @@ export function composeStage(course: Course, stage: number, { rng, audio }: Plac
     .slice(0, wordCount)
     .map((w, i) => ({ kind: 'exercise', skill: 'words', exercise: wordExercise(i % 2 === 0 ? 'choiceEnUz' : 'choiceUzEn', w, ctx) }));
   return [...words, ...listening, ...grammar, ...reading];
-}
-
-/** Takes words out of the pool whose first example stays closest to the vocabulary taught so far. */
-function takeSentences(pool: Word[], known: ReadonlySet<string>): Word[] {
-  const unknown = (w: Word) => tokens(w.examples[0]!.en).filter((t) => !known.has(t) && !known.has(t.replace(/e?s$/, ''))).length;
-  const picked = pool
-    .map((w) => ({ w, n: unknown(w) }))
-    .sort((a, b) => a.n - b.n)
-    .slice(0, PLAN.listenSentences)
-    .map((x) => x.w);
-  for (const w of picked) pool.splice(pool.indexOf(w), 1);
-  return picked;
-}
-
-function sentenceQuestion(word: Word, lessons: Course['units'][number]['lessons'], ctx: ComposeContext): PlacementQuestion {
-  const { en, uz } = word.examples[0]!;
-  const others = shuffle([...new Set(lessons.flatMap((l) => l.words).map((id) => ctx.course.words.get(id)!.examples[0]!.uz))], ctx.rng)
-    .filter((s) => s !== uz)
-    .slice(0, OPTIONS - 1);
-  return { kind: 'sentence', skill: 'listening', item: itemKey('word', word.id), audio: en, options: shuffle([uz, ...others], ctx.rng), answer: uz };
 }
 
 /** One attempt at the test: ask `current`, report with `answer`, until `current` is null. */
@@ -155,11 +142,10 @@ export class PlacementRun {
 
   result(): PlacementResult {
     const total = this.course.placement.length;
-    const from = this.stage === 0 ? 0 : this.stage < total ? stageRange(this.course, this.stage).from : null;
     return {
       passed: this.stage,
       total,
-      startUnitId: from === null ? null : this.course.units.find((u) => u.order >= from)!.id,
+      startUnitId: placementStart(this.course, this.stage),
       skills: SKILLS.flatMap((skill) => {
         const c = this.counts.get(skill);
         return c ? [{ skill, ...c }] : [];

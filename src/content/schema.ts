@@ -88,6 +88,17 @@ export type BuildExercise = z.infer<typeof BuildExercise>;
 export const HandExercise = z.discriminatedUnion('type', [BuildExercise]);
 export type HandExercise = z.infer<typeof HandExercise>;
 
+/** A short text or dialogue. The first two questions are asked by ear, the last two with the text. */
+export const Reading = z
+  .object({
+    status: Status,
+    lines: z.array(z.object({ who: NonEmpty.optional(), en: NonEmpty, uz: NonEmpty }).strict()).min(2),
+    questions: z.array(z.object({ uz: NonEmpty, answer: NonEmpty, wrong: z.array(NonEmpty).length(3) }).strict()).length(4),
+    note: z.string().default(''),
+  })
+  .strict();
+export type Reading = z.infer<typeof Reading>;
+
 export const Lesson = z
   .object({
     id: Id,
@@ -101,10 +112,15 @@ export const Lesson = z
     /** A grammar lesson opens with this topic's explanation card and drills its exercises. */
     grammar: Id.optional(),
     extra: z.array(HandExercise).default([]),
+    /** Makes this a reading and listening lesson; it teaches no new items. */
+    reading: Reading.optional(),
   })
   .strict()
-  .refine((l) => l.words.length + l.letters.length + l.sounds.length + l.extra.length > 0 || l.grammar, {
+  .refine((l) => l.words.length + l.letters.length + l.sounds.length + l.extra.length > 0 || l.grammar || l.reading, {
     message: 'lesson has nothing to teach',
+  })
+  .refine((l) => !l.reading || !(l.words.length + l.letters.length + l.sounds.length + l.extra.length > 0 || l.grammar), {
+    message: 'a reading lesson holds only its text',
   });
 export type Lesson = z.infer<typeof Lesson>;
 
@@ -272,7 +288,7 @@ export type ContentFileKind = 'words' | 'unit' | 'grammar' | 'sounds' | 'credits
  */
 export const UZ_FIELDS: Record<ContentFileKind, string[]> = {
   words: ['[].uz[]', '[].uzRead', '[].examples[].uz'],
-  unit: ['title', 'lessons[].title', 'lessons[].extra[].uz'],
+  unit: ['title', 'lessons[].title', 'lessons[].extra[].uz', 'lessons[].reading.lines[].uz', 'lessons[].reading.questions[].uz', 'lessons[].reading.questions[].answer', 'lessons[].reading.questions[].wrong[]'],
   grammar: ['explanation', 'examples[].uz', 'exercises[].uz'],
   sounds: [
     'letters[].nameUz',

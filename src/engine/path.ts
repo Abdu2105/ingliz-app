@@ -36,6 +36,8 @@ export function lessonState(course: Course, p: Progress, lessonId: string, opts:
   if (!lesson) return 'locked';
   if (p.lessons.has(lessonId)) return 'done';
   const unit = course.units.find((u) => u.id === lesson.unitId)!;
+  // A passed unit can gain lessons in an update: all of them are open, none is required.
+  if (unit.playable && unitPassed(p, unit.id)) return 'open';
   if (!unitReachable(course, p, unit, opts)) return 'locked';
   if (opts.unlockAll) return 'open';
   const previous = unit.lessons[lesson.index - 2];

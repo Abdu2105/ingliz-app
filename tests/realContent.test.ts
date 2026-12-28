@@ -17,6 +17,7 @@ function allApproved(r: RawContent): RawContent {
   for (const g of Object.values(c.grammar) as any[]) g.status = 'approved';
   for (const l of c.sounds.letters) l.status = 'approved';
   for (const s of c.sounds.sounds) s.status = 'approved';
+  for (const u of Object.values(c.units) as any[]) for (const l of u.lessons) if (l.reading) l.reading.status = 'approved';
   return c;
 }
 const full = loadCourse(allApproved(raw));
@@ -50,6 +51,7 @@ describe('shipped content (data/)', () => {
   it('once approved, every lesson composes 12–16 exercises', () => {
     const introduced = new Set<ItemKey>();
     for (const lesson of full.lessons.values()) {
+      if (lesson.reading) continue; // 5 sentences and 4 questions, see reading.test.ts
       for (let seed = 1; seed <= 3; seed++) {
         const n = exercises(composeLesson(lesson.id, { course: full, introduced, rng: seededRng(seed), audio: true })).length;
         expect(n, `${lesson.id} seed ${seed}`).toBeGreaterThanOrEqual(12);

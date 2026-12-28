@@ -39,6 +39,78 @@
         "there"
       ],
       "grammar": "there-is"
+    },
+    {
+      "id": "u06r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "This is my house.",
+            "uz": "Bu mening uyim."
+          },
+          {
+            "en": "There is a kitchen, a bathroom and two bedrooms.",
+            "uz": "Oshxona, hammom va ikkita yotoqxona bor."
+          },
+          {
+            "en": "My room is blue.",
+            "uz": "Mening xonam koʻk."
+          },
+          {
+            "en": "There is a bed, a table and a chair.",
+            "uz": "Karavot, stol va stul bor."
+          },
+          {
+            "en": "There is no TV.",
+            "uz": "Televizor yoʻq."
+          },
+          {
+            "en": "Our garden is green.",
+            "uz": "Bogʻimiz yam-yashil."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Uyda nechta yotoqxona bor?",
+            "answer": "2 ta",
+            "wrong": [
+              "1 ta",
+              "3 ta",
+              "4 ta"
+            ]
+          },
+          {
+            "uz": "Xona qanday rangda?",
+            "answer": "Koʻk",
+            "wrong": [
+              "Oq",
+              "Yashil",
+              "Sariq"
+            ]
+          },
+          {
+            "uz": "Xonada nima yoʻq?",
+            "answer": "Televizor",
+            "wrong": [
+              "Stol",
+              "Stul",
+              "Karavot"
+            ]
+          },
+          {
+            "uz": "Nima yashil?",
+            "answer": "Bogʻ",
+            "wrong": [
+              "Eshik",
+              "Devor",
+              "Divan"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

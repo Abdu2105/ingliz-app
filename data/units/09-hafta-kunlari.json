@@ -32,6 +32,78 @@
         "sunday",
         "every"
       ]
+    },
+    {
+      "id": "u09r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "en": "Today is Friday.",
+            "uz": "Bugun juma."
+          },
+          {
+            "en": "Tomorrow is Saturday. It is the weekend!",
+            "uz": "Ertaga shanba. Dam olish kunlari!"
+          },
+          {
+            "en": "Every Saturday I drink coffee with my friend.",
+            "uz": "Har shanba doʻstim bilan qahva ichaman."
+          },
+          {
+            "en": "Every Sunday my family is here.",
+            "uz": "Har yakshanba oilam shu yerda boʻladi."
+          },
+          {
+            "en": "We eat chicken and rice.",
+            "uz": "Biz tovuq va guruch yeymiz."
+          },
+          {
+            "en": "We drink tea and eat cake.",
+            "uz": "Choy ichamiz va tort yeymiz."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Bugun qaysi kun?",
+            "answer": "Juma",
+            "wrong": [
+              "Payshanba",
+              "Shanba",
+              "Yakshanba"
+            ]
+          },
+          {
+            "uz": "Shanba kuni u kim bilan qahva ichadi?",
+            "answer": "Doʻsti bilan",
+            "wrong": [
+              "Onasi bilan",
+              "Otasi bilan",
+              "Singlisi bilan"
+            ]
+          },
+          {
+            "uz": "Oilasi qachon yigʻiladi?",
+            "answer": "Har yakshanba",
+            "wrong": [
+              "Har shanba",
+              "Har juma",
+              "Har dushanba"
+            ]
+          },
+          {
+            "uz": "Ular birga nima yeydi?",
+            "answer": "Tovuq va guruch",
+            "wrong": [
+              "Baliq va kartoshka",
+              "Shoʻrva va non",
+              "Goʻsht va sabzavot"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

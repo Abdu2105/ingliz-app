@@ -1,11 +1,12 @@
 /** Daraja testi: intro, the questions, and the result with its choice. See docs/PRODUCT.md "Placement test". */
 import type { App } from '../app/state';
-import { PlacementRun, placementUnits, type PlacementQuestion, type PlacementResult } from '../engine/placement';
+import { PlacementRun, placementStart, placementUnits, type PlacementQuestion, type PlacementResult } from '../engine/placement';
 import { uz } from '../i18n/uz';
 import { h, ICONS, svgIcon } from './dom';
 import { confirmDialog, playSfx } from './feedback';
 import type { SessionHost } from './session';
 import { readingStep, renderStep, sentenceStep, type Answered, type StepEnv } from './steps';
+import { noVoiceBanner } from './voice';
 
 /** How long the marked answer stays on screen before the next question. */
 const NEXT_DELAY_MS = 900;
@@ -68,7 +69,7 @@ async function runPlacement(app: App, host: SessionHost): Promise<void> {
   const stageLabel = h('div', { class: 'small muted' });
   const body = h('div', { class: 'lesson-body' });
   const closeBtn = h('button', { class: 'icon-btn', 'aria-label': uz.common.close, on: { click: () => void exit() } }, svgIcon(ICONS.close));
-  host.showFull(h('div', { class: 'screen full' }, h('div', { class: 'lesson-top' }, closeBtn, progress), stageLabel, body));
+  host.showFull(h('div', { class: 'screen full' }, h('div', { class: 'lesson-top' }, closeBtn, progress), app.speaker.hasVoice ? null : noVoiceBanner(app, undefined, true), stageLabel, body));
   host.setBackGuard(() => void exit());
 
   const show = () => {
@@ -78,7 +79,10 @@ async function runPlacement(app: App, host: SessionHost): Promise<void> {
       finished = true;
       host.setBackGuard(null);
       playSfx('done', app.settings.sfx);
-      host.showFull(resultView(app, host, run.result()));
+      const result = run.result();
+      // Saved before the choice, so leaving this screen does not lose the test. Profil shows it again.
+      void app.applyPlacement(result, false);
+      host.showFull(resultView(app, host, result));
       return;
     }
     const { stage, stages, question, questions } = run.position;
@@ -110,13 +114,28 @@ async function runPlacement(app: App, host: SessionHost): Promise<void> {
   show();
 }
 
+/** The last result, while it still leaves units to skip; null otherwise, or when the stages have changed. */
+export function savedPlacement(app: App): PlacementResult | null {
+  const saved = app.meta.placement;
+  if (!saved || saved.total !== app.course.placement.length) return null;
+  const startUnitId = placementStart(app.course, saved.passed);
+  if (!placementUnits(app.course, app.progress(), startUnitId).length) return null;
+  return { passed: saved.passed, total: saved.total, startUnitId, skills: [] };
+}
+
+/** Shows a saved result again, with its choice. */
+export function showPlacementResult(app: App, host: SessionHost, result: PlacementResult): void {
+  host.setBackGuard(null);
+  host.showFull(resultView(app, host, result));
+}
+
 function resultView(app: App, host: SessionHost, r: PlacementResult): HTMLElement {
   const start = app.course.units.find((u) => u.id === r.startUnitId);
   const toSkip = placementUnits(app.course, app.progress(), r.startUnitId);
   const buttons: HTMLButtonElement[] = [];
   const finish = async (skip: boolean) => {
     for (const b of buttons) b.disabled = true;
-    await app.applyPlacement(r, skip);
+    if (skip) await app.applyPlacement(r, true);
     host.home();
   };
   const button = (text: string, cls: string, skip: boolean) => buttons.push(h('button', { class: `btn block ${cls}`, text, on: { click: () => void finish(skip) } }));
@@ -134,12 +153,14 @@ function resultView(app: App, host: SessionHost, r: PlacementResult): HTMLElemen
     h('h1', { text: uz.placement.resultTitle }),
     h('div', { class: 'big-num', text: uz.placement.level(r.passed, r.total) }),
     h('p', { text: advice }),
-    h(
-      'div',
-      { class: 'stats-grid' },
-      r.skills.map((s) => h('div', { class: 'stat' }, h('div', { class: 'v', text: `${s.correct}/${s.asked}` }), h('div', { class: 'k', text: uz.placement.skills[s.skill] }))),
-    ),
-    toSkip.length ? h('p', { class: 'small muted', text: uz.placement.skipNote }) : null,
+    r.skills.length
+      ? h(
+          'div',
+          { class: 'stats-grid' },
+          r.skills.map((s) => h('div', { class: 'stat' }, h('div', { class: 'v', text: `${s.correct}/${s.asked}` }), h('div', { class: 'k', text: uz.placement.skills[s.skill] }))),
+        )
+      : null,
+    toSkip.length ? h('p', { text: uz.placement.skipNote }) : null,
     ...buttons,
   );
 }

@@ -29,6 +29,8 @@ export function itemAvailable(course: Course, key: ItemKey): boolean {
       return course.letters.has(id);
     case 'sound':
       return course.sounds.has(id);
+    case 'text':
+      return false;
   }
 }
 

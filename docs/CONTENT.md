@@ -41,6 +41,8 @@ Illustrative shapes (the schema file is authoritative once it exists):
 
 Example sentences without a Tatoeba source carry `"source": { "author": "claude" }`.
 
+A reading and listening lesson (`u07r`, always last in its unit) has a `title` and a `reading` block with nothing else: `status`, `lines` (`who?`, `en`, `uz`), exactly 4 `questions` (`uz`, `answer`, 3 `wrong`; the first 2 are asked by ear) and `note`. It uses only words taught up to its unit (`tests/reading.test.ts`). In review it is a `text` row: the owner can edit the translations, one line each, and comments on the questions.
+
 Conventions the validator enforces:
 - A unit file is named `NN-slug.json` where `NN` equals the unit's `order`; a grammar file is named `<id>.json`.
 - Exercise ids are global across units and grammar files. Use `<lessonId>b<n>` for a lesson's builds and `<grammarId>-e<n>` for a topic's exercises.
@@ -85,7 +87,7 @@ Conventions the validator enforces:
 - **Report**: new words, words CEFR-J does not list as A1, headwords with several A1 parts of speech, missing IPA, words with no Tatoeba candidate.
 
 **review.csv**
-- Columns: `kind` (word | example | grammar), `id`, `en`, `uz`, `uzRead`, `ipa_us`, `example_en`, `example_uz`, `status`, `comment`.
+- Columns: `kind` (word | example | grammar | text), `id`, `en`, `uz`, `uzRead`, `ipa_us`, `example_en`, `example_uz`, `status`, `comment`.
 - The owner fills `status` with `ok` or `fix` and writes a reason in `comment`.
 - Write the file as UTF-8 **with BOM** and CRLF, so Excel on Windows shows Uzbek characters correctly. Import must also accept files re-saved by Excel or Google Sheets.
 - On import, `ok` → `approved`; `fix` → status `fix` with the comment kept in `note` for the next drafting pass.

@@ -12,14 +12,25 @@ The learner starts from zero, studies 10–15 minutes a day, and needs the app t
 - **"Bilaman" (skip what one knows)**: an unfolded unit that is not passed has two buttons below its unit test. "Bu darsni bilaman" marks the unit's next open lesson as known, and "Boʻlimni bilaman" marks the whole unit, even a locked one, as known (every unfinished lesson, plus the unit test as passed). There is one daily budget of 3 per learning day: a lesson costs 1 and a unit costs 3, so the limit is one unit or three lessons. Every item of a skipped lesson that has no card yet gets a *known* card (stability 21 days, so it is *yodlangan*), with its first review spread over 21–34 days. Existing cards are not touched. Skipped lessons are recorded with `times: 0`, and a skipped unit is passed with a `bestScore` below the pass mark. The budget is counted from those records, so nothing extra is stored. Skipped items count as learned everywhere (Lugʻat, Grammatika, stats, share text), but a skip gives no XP, study time or streak, and it never triggers the uzRead auto-off. A confirmation guards each skip; there is no undo (`src/engine/skip.ts`).
 - The structure must accept A2+ units later without schema changes (`cefr` field on units and words).
 
+## Reading and listening lessons
+
+Each of units 1–27 ends with one, "Oʻqish va tinglash" (added in batches; `composeReading` in `src/engine/lesson.ts`). It is a lesson with a `reading` block instead of words:
+
+1. 5 sentences from the unit's approved examples: hear one, pick its Uzbek meaning.
+2. The text by ear, with 2 questions.
+3. The text in writing, each line playable, then 2 questions with the text in view.
+4. The text with its translation.
+
+With no English voice the sentences are shown and all 4 questions come with the text. The lesson gives XP and study time like any other, but has no scheduler items: its questions (item kind `t:`) never get a card. A text that is not approved hides only its own lesson. In a unit already passed the lesson is open but optional.
+
 ## Placement test
 
 "Daraja testi" (`src/engine/placement.ts`, stages and passages in `data/placement.json`) finds the unit to start from. It measures inside A1 only, because that is all the course teaches.
 
-- **Stages**: units 1–5, 6–11, 12–17, 18–22, 23–27, easiest first. Each asks 10 questions: 3 words (choice), 3 listening (1 word, 2 sentences → Uzbek meaning), 2 grammar (`build`) and 2 about a short passage. With no English voice, or while the passage is not approved, word questions take the place of the missing ones.
+- **Stages**: units 1–5, 6–11, 12–17, 18–22, 23–27, easiest first. Each asks 10 questions: 3 words (choice), 3 listening (1 word, 2 sentences → Uzbek meaning), 2 grammar (`build`) and 2 about a short passage. With no English voice (the banner says so), or while the passage is not approved, word questions take the place of the missing ones.
 - **Passing** takes 8 of 10. The third mistake in a stage ends the test; "Bilmayman" is a mistake. The learner starts at the first unit of the first stage not passed (unit 0 when none is).
 - **Afterwards the learner chooses**: mark every earlier unit as learned, or study everything. Marking works like "Bilaman" but ignores the daily limit and does not use it up, and spreads the first reviews at about 10 a day from day 21. Skipped lessons can be replayed.
-- No XP, study time, streak or card ratings; an abandoned test saves nothing; it can be retaken at any time.
+- No XP, study time, streak or card ratings; an abandoned test saves nothing; a finished one is saved before the choice, and Profil offers the result again while it leaves units to skip; it can be retaken at any time.
 
 ## Items and spaced repetition
 
@@ -34,7 +45,7 @@ An **item** is anything the scheduler tracks: each word, and each hand-written s
 - An item seen several times in one session gets one rating per session: its worst outcome.
 - **Direction follows stability**: a young card is drilled with recognition (EN→UZ choice, listening); once stability passes a threshold (start at 7 days), recall exercises (UZ→EN typing, sentence building) take over.
 - An item with ≥ 3 lapses is marked **qiyin**. Qiyin words appear in the share message and are filterable in Lug'at.
-- Item keys carry a kind prefix: `w:` word, `x:` hand-written exercise, `l:` letter, `s:` sound. Unit 0 letters and sounds are items too, so they come back in reviews.
+- Item keys carry a kind prefix: `w:` word, `x:` hand-written exercise, `l:` letter, `s:` sound. `t:` marks a question about a text: it is logged but never gets a card. Unit 0 letters and sounds are items too, so they come back in reviews.
 - Short-term learning steps are off (`enable_short_term: false`) and interval fuzz is off, so a card's next review is always a whole number of days and tests are deterministic. Retrievability (for "weakest items") uses fractional elapsed days.
 - **What gets rated**: in a lesson, every drilled item gets one rating (its worst outcome). The match round is not rated. Unit tests are never rated (they check, they do not schedule). Free practice is rated exactly like reviews.
 - In reviews and practice, an item's first answer is committed to its card immediately, so leaving midway keeps those ratings. Later answers to the same item in that session do not change the card.
@@ -63,7 +74,7 @@ Leaving mid-lesson discards the lesson (with a confirmation); reviews already an
 - **Grammar attachment**: a lesson names its topic in a `grammar` field (the topic must also be listed in the unit's `grammar`). The grammar card is shown before the word flashcards, and the topic's exercises join the lesson's hand-written `extra` exercises.
 - **Short lessons are padded**: when a lesson's own items give fewer than 12 exercises (e.g. a grammar lesson), recognition drills on words already met in the same unit fill the gap. The match round is padded the same way.
 - Exercises are ordered so the same item never appears twice in a row.
-- **Wrong answers are re-queued once**: in a lesson, just before the match round; in reviews and practice, at the end. Unit tests never re-queue.
+- **Wrong answers are re-queued once**: in a lesson, just before the closing match round or translated text; in reviews and practice, at the end. Unit tests never re-queue.
 - Unit 0 lessons: letter lessons drill letter name, listening and first letter of an example word; sound lessons teach two sounds each and drill every minimal pair from both sides (a lesson with few pairs hears some again to reach 12 exercises).
 
 ## Exercise types
@@ -77,6 +88,8 @@ Leaving mid-lesson discards the lesson (with a confirmation); reviews already an
 | `typeUzEn` | Uzbek meaning → type the English word |
 | `build` | Uzbek sentence → tap English word tiles into order (+2 distractor tiles) |
 | `match` | 5 EN↔UZ pairs |
+| `sentence` | hear a sentence (read it with no voice) → pick its Uzbek meaning |
+| `passage` | hear or read the lesson's text → answer an Uzbek question about it (4 options) |
 | `sound` | unit 0: hear a sound/word → pick the letter or the minimal-pair word |
 
 - The learner only ever types English; Uzbek answers are always chosen, never typed.

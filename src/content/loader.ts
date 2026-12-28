@@ -11,6 +11,7 @@ import type {
   Letter,
   PlacementStage,
   RawContent,
+  Reading,
   Sound,
   Unit,
   Word,
@@ -29,6 +30,8 @@ export interface CourseLesson {
   grammar?: string;
   /** Hand-written exercises: lesson extras, plus the grammar topic's exercises for a grammar lesson. */
   exercises: HandExercise[];
+  /** A reading and listening lesson: its approved text. */
+  reading?: Pick<Reading, 'lines' | 'questions'>;
   /** Every scheduler item this lesson introduces. */
   items: ItemKey[];
 }
@@ -86,7 +89,8 @@ export function buildCourse(bundle: ContentBundle): Course {
             (l.grammar === undefined || grammar.has(l.grammar)),
         );
       const courseLessons = playable
-        ? unit.lessons.map((l, i): CourseLesson => {
+        ? // A text that is not approved hides its own lesson only.
+          unit.lessons.filter((l) => !l.reading || l.reading.status === 'approved').map((l, i): CourseLesson => {
             const topic = l.grammar !== undefined ? grammar.get(l.grammar) : undefined;
             const handExercises = [...l.extra, ...(topic?.exercises ?? [])];
             const lesson: CourseLesson = {
@@ -104,6 +108,7 @@ export function buildCourse(bundle: ContentBundle): Course {
                 ...handExercises.map((e) => itemKey('exercise', e.id)),
               ],
             };
+            if (l.reading) lesson.reading = { lines: l.reading.lines, questions: l.reading.questions };
             if (l.title !== undefined) lesson.title = l.title;
             if (l.grammar !== undefined) lesson.grammar = l.grammar;
             for (const e of handExercises) exercises.set(e.id, e);

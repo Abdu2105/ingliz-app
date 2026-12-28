@@ -70,6 +70,9 @@ export function writeReviewResult(raw: RawContent, changed: string[], dataDir = 
   const touched = (kind: string) => changed.some((c) => c.startsWith(`${kind}:`));
   if (touched('word')) writeJson(join(dataDir, 'words.json'), raw.words);
   if (touched('letter') || touched('sound')) writeJson(join(dataDir, 'sounds.json'), raw.sounds);
+  for (const [file, unit] of Object.entries(raw.units)) {
+    if ((unit as { lessons: { id: string }[] }).lessons.some((l) => changed.includes(`text:${l.id}`))) writeJson(join(dataDir, 'units', file), unit);
+  }
   for (const [file, topic] of Object.entries(raw.grammar)) {
     if (changed.includes(`grammar:${(topic as { id: string }).id}`)) writeJson(join(dataDir, 'grammar', file), topic);
   }
@@ -83,6 +86,7 @@ export function reviewStatusSummary(raw: RawContent): string {
     ...(Object.values(raw.grammar) as { status: string }[]),
     ...(sounds.letters ?? []),
     ...(sounds.sounds ?? []),
+    ...(Object.values(raw.units) as { lessons: { reading?: { status: string } }[] }[]).flatMap((u) => u.lessons.flatMap((l) => (l.reading ? [l.reading] : []))),
   ];
   const count = (s: string) => all.filter((x) => x.status === s).length;
   return `now ${count('approved')} approved, ${count('fix')} fix, ${count('draft')} draft`;

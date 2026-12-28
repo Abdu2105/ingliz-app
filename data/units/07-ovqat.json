@@ -47,6 +47,84 @@
         "hungry"
       ],
       "grammar": "want-would-like"
+    },
+    {
+      "id": "u07r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Mother",
+            "en": "Are you hungry, Sam?",
+            "uz": "Qorning ochmi, Sem?"
+          },
+          {
+            "who": "Sam",
+            "en": "Yes, I am.",
+            "uz": "Ha, och."
+          },
+          {
+            "who": "Mother",
+            "en": "What would you like?",
+            "uz": "Nima xohlaysan?"
+          },
+          {
+            "who": "Sam",
+            "en": "I would like soup and bread, please.",
+            "uz": "Shoʻrva va non bersangiz, iltimos."
+          },
+          {
+            "who": "Mother",
+            "en": "Would you like an apple or a banana?",
+            "uz": "Olma xohlaysanmi yoki banan?"
+          },
+          {
+            "who": "Sam",
+            "en": "A banana, please. Thank you!",
+            "uz": "Banan, iltimos. Rahmat!"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Sem nima yemoqchi?",
+            "answer": "Shoʻrva va non",
+            "wrong": [
+              "Guruch va goʻsht",
+              "Baliq va kartoshka",
+              "Tuxum va non"
+            ]
+          },
+          {
+            "uz": "Sem qaysi mevani tanladi?",
+            "answer": "Banan",
+            "wrong": [
+              "Olma",
+              "Uzum",
+              "Apelsin"
+            ]
+          },
+          {
+            "uz": "Kimlar gaplashyapti?",
+            "answer": "Ona va oʻgʻil",
+            "wrong": [
+              "Ota va qiz",
+              "Ikki doʻst",
+              "Aka va singil"
+            ]
+          },
+          {
+            "uz": "Onasi avval Semdan nimani soʻradi?",
+            "answer": "Qorni ochmi",
+            "wrong": [
+              "Charchadimi",
+              "Kasalmi",
+              "Qayerga ketyapti"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

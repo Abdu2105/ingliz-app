@@ -26,6 +26,93 @@
         "cake",
         "sugar"
       ]
+    },
+    {
+      "id": "u08l3",
+      "words": [
+        "with",
+        "for",
+        "of",
+        "to"
+      ]
+    },
+    {
+      "id": "u08r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Man",
+            "en": "Good afternoon! Welcome to our cafe.",
+            "uz": "Xayrli kun! Kafemizga xush kelibsiz."
+          },
+          {
+            "who": "Anna",
+            "en": "Hello! A cup of coffee with milk, please.",
+            "uz": "Salom! Bir piyola sutli qahva, iltimos."
+          },
+          {
+            "who": "Man",
+            "en": "Would you like sugar?",
+            "uz": "Shakar xohlaysizmi?"
+          },
+          {
+            "who": "Anna",
+            "en": "No, thank you.",
+            "uz": "Yoʻq, rahmat."
+          },
+          {
+            "who": "Man",
+            "en": "And for your son?",
+            "uz": "Oʻgʻlingiz uchun-chi?"
+          },
+          {
+            "who": "Anna",
+            "en": "A glass of apple juice and a cake, please.",
+            "uz": "Bir stakan olma sharbati va tort, iltimos."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Anna oʻziga nima soʻradi?",
+            "answer": "Sutli qahva",
+            "wrong": [
+              "Sutli choy",
+              "Sutsiz qahva",
+              "Bir stakan suv"
+            ]
+          },
+          {
+            "uz": "Shakar haqida Anna nima dedi?",
+            "answer": "Kerak emas",
+            "wrong": [
+              "Ozgina kerak",
+              "Koʻproq kerak",
+              "Oʻgʻliga kerak"
+            ]
+          },
+          {
+            "uz": "Annaning oʻgʻli nima ichadi?",
+            "answer": "Olma sharbati",
+            "wrong": [
+              "Sut",
+              "Suv",
+              "Choy"
+            ]
+          },
+          {
+            "uz": "Suhbat qayerda boʻlyapti?",
+            "answer": "Kafeda",
+            "wrong": [
+              "Uyda",
+              "Maktabda",
+              "Doʻkonda"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

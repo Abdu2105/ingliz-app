@@ -45,6 +45,79 @@
         "nineteen",
         "twenty"
       ]
+    },
+    {
+      "id": "u02r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Tom",
+            "en": "Hello! I am Tom. I am nine.",
+            "uz": "Salom! Men Tomman. Men toʻqqiz yoshdaman."
+          },
+          {
+            "who": "Sara",
+            "en": "Hi, Tom! I am Sara. I am twelve.",
+            "uz": "Salom, Tom! Men Saraman. Men oʻn ikki yoshdaman."
+          },
+          {
+            "who": "Tom",
+            "en": "Sorry, eleven?",
+            "uz": "Kechirasiz, oʻn birmi?"
+          },
+          {
+            "who": "Sara",
+            "en": "No, twelve!",
+            "uz": "Yoʻq, oʻn ikki!"
+          },
+          {
+            "who": "Tom",
+            "en": "Thank you, Sara. Goodbye!",
+            "uz": "Rahmat, Sara. Xayr!"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Tom necha yoshda?",
+            "answer": "9 yoshda",
+            "wrong": [
+              "5 yoshda",
+              "10 yoshda",
+              "19 yoshda"
+            ]
+          },
+          {
+            "uz": "Sara necha yoshda?",
+            "answer": "12 yoshda",
+            "wrong": [
+              "2 yoshda",
+              "11 yoshda",
+              "20 yoshda"
+            ]
+          },
+          {
+            "uz": "Tom avval Saraning yoshini necha deb eshitdi?",
+            "answer": "11",
+            "wrong": [
+              "9",
+              "12",
+              "20"
+            ]
+          },
+          {
+            "uz": "Oxirida Tom nima deydi?",
+            "answer": "Rahmat aytib, xayrlashadi",
+            "wrong": [
+              "Uzr soʻrab, salomlashadi",
+              "Yoshini qayta aytadi",
+              "Xush kelibsiz deydi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

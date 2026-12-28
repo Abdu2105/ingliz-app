@@ -266,6 +266,23 @@ function emptyDayFor(app: App) {
   return { day: app.todayKey(), activeMs: 0, goalMet: false, xp: 0, answers: 0, correct: 0 };
 }
 
+describe('backup reminder start', () => {
+  const lesson = (id: string, doneAt: number) => ({ id, doneAt, times: 0, bestAccuracy: 0 });
+  const lessons = [lesson('u00l2', T0 - 3 * DAY), lesson('u00l1', T0 - 20 * DAY)];
+
+  it('is taken from the earliest lesson when older data lacks it', async () => {
+    const { app } = await makeApp(data({ lessons }));
+    expect(app.meta.firstLessonAt).toBe(T0 - 20 * DAY);
+    expect(backupReminderDue(app.meta, T0)).toBe(true);
+  });
+
+  it('is also filled in for an imported backup', async () => {
+    const { app } = await makeApp();
+    await app.replaceAll(data({ lessons }));
+    expect(app.meta.firstLessonAt).toBe(T0 - 20 * DAY);
+  });
+});
+
 describe('App.applyPlacement', () => {
   const result = { passed: 1, total: 3, startUnitId: 'u02', skills: [] };
 
@@ -299,6 +316,25 @@ describe('App.applyPlacement', () => {
     await app.applyPlacement(result, true);
     expect(app.cards.get('w:hello')).toEqual(own);
     expect(app.lessons.get('u01l1')).toEqual(lesson);
+  });
+
+  it('does not charge the first test when it is retaken the same day', async () => {
+    const { app } = await makeApp();
+    await app.applyPlacement({ ...result, startUnitId: 'u01' }, true);
+    vi.setSystemTime(T0 + 60 * MIN);
+    await app.applyPlacement(result, true);
+    expect([...app.units.keys()].sort()).toEqual(['u00', 'u01']);
+    expect(app.meta.placement!.at).toBe(T0 + 60 * MIN);
+    expect(app.skipBudgetLeft()).toBe(3);
+  });
+
+  it('dates skips made on a later day to that day', async () => {
+    const { app } = await makeApp();
+    await app.applyPlacement({ ...result, startUnitId: 'u01' }, true);
+    vi.setSystemTime(T0 + DAY);
+    await app.applyPlacement(result, true);
+    expect(app.units.get('u01')!.passedAt).toBe(T0 + DAY);
+    expect(app.skipBudgetLeft()).toBe(3);
   });
 
   it('only remembers the result when the learner wants to study everything', async () => {

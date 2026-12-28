@@ -79,6 +79,84 @@
         "excuse-me",
         "thanks"
       ]
+    },
+    {
+      "id": "u01r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Anna",
+            "en": "Good morning! I am Anna.",
+            "uz": "Xayrli tong! Men Annaman."
+          },
+          {
+            "who": "Ali",
+            "en": "Hi, Anna! I am Ali.",
+            "uz": "Salom, Anna! Men Aliman."
+          },
+          {
+            "who": "Anna",
+            "en": "Welcome, Ali!",
+            "uz": "Xush kelibsiz, Ali!"
+          },
+          {
+            "who": "Ali",
+            "en": "Thank you!",
+            "uz": "Rahmat!"
+          },
+          {
+            "who": "Anna",
+            "en": "Goodbye, Ali!",
+            "uz": "Xayr, Ali!"
+          },
+          {
+            "who": "Ali",
+            "en": "Goodbye!",
+            "uz": "Xayr!"
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Suhbat qaysi paytda boʻlyapti?",
+            "answer": "Ertalab",
+            "wrong": [
+              "Tushdan keyin",
+              "Kechqurun",
+              "Kechasi"
+            ]
+          },
+          {
+            "uz": "Anna kim bilan gaplashyapti?",
+            "answer": "Ali bilan",
+            "wrong": [
+              "Tom bilan",
+              "Sara bilan",
+              "Jon bilan"
+            ]
+          },
+          {
+            "uz": "Ali oʻzini tanishtirgach, Anna nima deydi?",
+            "answer": "Xush kelibsiz",
+            "wrong": [
+              "Kechirasiz",
+              "Iltimos",
+              "Xayrli tun"
+            ]
+          },
+          {
+            "uz": "Suhbat oxirida ular nima qiladi?",
+            "answer": "Xayrlashadi",
+            "wrong": [
+              "Tanishadi",
+              "Uzr soʻraydi",
+              "Salomlashadi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

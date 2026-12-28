@@ -47,6 +47,84 @@
         "how"
       ],
       "grammar": "to-be-2"
+    },
+    {
+      "id": "u03r",
+      "title": "Oʻqish va tinglash",
+      "reading": {
+        "status": "approved",
+        "lines": [
+          {
+            "who": "Ali",
+            "en": "Who is she?",
+            "uz": "U kim?"
+          },
+          {
+            "who": "Tom",
+            "en": "She is Anna. She is from London.",
+            "uz": "U Anna. U Londondan."
+          },
+          {
+            "who": "Ali",
+            "en": "Who is the boy?",
+            "uz": "Bola kim?"
+          },
+          {
+            "who": "Tom",
+            "en": "He is Sam. He is ten.",
+            "uz": "U Sem. U oʻn yoshda."
+          },
+          {
+            "who": "Ali",
+            "en": "Are they friends?",
+            "uz": "Ular doʻstmi?"
+          },
+          {
+            "who": "Tom",
+            "en": "Yes, they are friends.",
+            "uz": "Ha, ular doʻst."
+          }
+        ],
+        "questions": [
+          {
+            "uz": "Anna qayerdan?",
+            "answer": "Londondan",
+            "wrong": [
+              "Toshkentdan",
+              "Parijdan",
+              "Moskvadan"
+            ]
+          },
+          {
+            "uz": "Sem necha yoshda?",
+            "answer": "10 yoshda",
+            "wrong": [
+              "2 yoshda",
+              "6 yoshda",
+              "12 yoshda"
+            ]
+          },
+          {
+            "uz": "Sem kim?",
+            "answer": "Oʻgʻil bola",
+            "wrong": [
+              "Qiz bola",
+              "Katta yoshli erkak",
+              "Ayol"
+            ]
+          },
+          {
+            "uz": "Anna va Sem bir-biriga kim?",
+            "answer": "Doʻst",
+            "wrong": [
+              "Ona va oʻgʻil",
+              "Er-xotin",
+              "Bir-birini tanimaydi"
+            ]
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }

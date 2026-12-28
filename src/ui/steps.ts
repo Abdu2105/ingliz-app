@@ -3,7 +3,7 @@ import type { App } from '../app/state';
 import type { Word } from '../content/schema';
 import { checkAnswer, type Outcome } from '../engine/answer';
 import { parseItemKey, type ItemKey } from '../engine/items';
-import type { Exercise, MatchPair, Step } from '../engine/lesson';
+import type { Exercise, MatchPair, Step, TextLine } from '../engine/lesson';
 import { shuffle } from '../engine/rng';
 import { uz } from '../i18n/uz';
 import { h } from './dom';
@@ -313,6 +313,27 @@ function exerciseView(ex: Exercise, env: StepEnv): HTMLElement {
     }
     case 'build':
       return buildExerciseView(env, ex);
+    case 'sentence':
+      if (ex.audio) return sentenceStep({ audio: ex.en, options: ex.options, answer: ex.answer }, env);
+      return optionsExercise(env, {
+        prompt: uz.lesson.prompts.sentenceRead,
+        head: [h('div', { class: 'hero', lang: 'en', style: { fontSize: '1.4rem' }, text: ex.en })],
+        options: ex.options,
+        answer: ex.answer,
+        speak: ex.en,
+      });
+    case 'passage': {
+      const listen = ex.mode === 'listen';
+      const all = ex.lines.map((l) => l.en).join(' ');
+      if (listen) setTimeout(() => void app.speaker.speak(all), 200);
+      return optionsExercise(env, {
+        prompt: listen ? uz.lesson.prompts.passageListen : uz.placement.readingPrompt,
+        head: [listen ? audioRow(app, all, 'huge') : textLines(app, ex.lines, false), h('p', { style: { fontWeight: '700' }, text: ex.question })],
+        options: ex.options,
+        answer: ex.answer,
+        speak: '',
+      });
+    }
     case 'sound': {
       setTimeout(() => void app.speaker.speak(ex.audio), 200);
       const isLetter = ex.prompt !== 'pair';
@@ -328,6 +349,41 @@ function exerciseView(ex: Exercise, env: StepEnv): HTMLElement {
       });
     }
   }
+}
+
+// ---------------------------------------------------------------- reading lessons
+
+/** A text line by line, each line playable; a dialogue names its speakers. */
+function textLines(app: App, lines: TextLine[], translated: boolean): HTMLElement {
+  const list = h(
+    'ul',
+    { class: 'ex-list' },
+    lines.map((l) =>
+      h(
+        'li',
+        null,
+        app.speaker.hasVoice ? playButton(app, l.en) : null,
+        h(
+          'div',
+          null,
+          l.who ? h('div', { class: 'small muted', lang: 'en', text: l.who }) : null,
+          h('div', { lang: 'en', style: { fontWeight: '600' }, text: l.en }),
+          translated ? h('div', { class: 'muted', text: l.uz }) : null,
+        ),
+      ),
+    ),
+  );
+  return h('div', { class: 'card' }, list);
+}
+
+function textView(step: Extract<Step, { kind: 'text' }>, env: StepEnv): HTMLElement {
+  return h(
+    'div',
+    { class: 'pop' },
+    h('div', { class: 'prompt', text: step.translated ? uz.lesson.prompts.textTranslated : uz.lesson.prompts.textRead }),
+    textLines(env.app, step.lines, step.translated),
+    continueButton(env, uz.common.continue),
+  );
 }
 
 // ---------------------------------------------------------------- placement test
@@ -423,6 +479,8 @@ export function renderStep(step: Step, env: StepEnv): HTMLElement {
       return grammarCard(env.app, step.topicId, continueButton(env, uz.common.continue));
     case 'exercise':
       return exerciseView(step.exercise, env);
+    case 'text':
+      return textView(step, env);
     case 'match':
       return matchView(step.pairs, env);
   }

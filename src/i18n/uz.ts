@@ -105,6 +105,10 @@ export const uz = {
       firstLetter: 'Bu soʻz qaysi harf bilan boshlanadi?',
       pair: 'Qaysi soʻzni eshitdingiz?',
       match: 'Juftini toping',
+      sentenceRead: 'Bu gap nimani anglatadi?',
+      passageListen: 'Matnni eshiting va savolga javob bering',
+      textRead: 'Endi matnni oʻqing',
+      textTranslated: 'Tarjimasi bilan solishtiring',
     },
     typePlaceholder: 'Inglizcha yozing…',
     buildEmpty: 'Soʻzlarni bosib, gapni tuzing',
@@ -143,6 +147,7 @@ export const uz = {
     learnAll: 'Hammasini boshidan oʻrganaman',
     skipNote:
       'Oʻtkazib yuborilgan boʻlimlar oʻrganilgan deb belgilanadi. Ular ochiq qoladi, istagan payt qayta oʻtishingiz mumkin. Belgilashni bekor qilib boʻlmaydi.',
+    showResult: 'Natijani koʻrish',
     last: (level: string) => `Oxirgi natija: ${level}`,
   },
 

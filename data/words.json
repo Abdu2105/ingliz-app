@@ -14468,5 +14468,671 @@
     ],
     "status": "approved",
     "note": ""
+  },
+  {
+    "id": "and",
+    "en": "and",
+    "pos": "conj",
+    "ipa": {
+      "us": "ænd",
+      "gb": "ænd"
+    },
+    "uzRead": "ænd",
+    "uz": [
+      "va"
+    ],
+    "acceptEn": [
+      "and"
+    ],
+    "examples": [
+      {
+        "en": "My mother and father are here.",
+        "uz": "Onam va otam shu yerda.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "The pen is red and blue.",
+        "uz": "Ruchka qizil va koʻk.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "or",
+    "en": "or",
+    "pos": "conj",
+    "ipa": {
+      "us": "ɔːr",
+      "gb": "ɔː"
+    },
+    "uzRead": "or",
+    "uz": [
+      "yoki"
+    ],
+    "acceptEn": [
+      "or"
+    ],
+    "examples": [
+      {
+        "en": "Is it a pen or a pencil?",
+        "uz": "Bu ruchkami yoki qalammi?",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "Is your bag black or brown?",
+        "uz": "Sumkangiz qorami yoki jigarrangmi?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "but",
+    "en": "but",
+    "pos": "conj",
+    "ipa": {
+      "us": "bʌt",
+      "gb": "bʌt"
+    },
+    "uzRead": "bat",
+    "uz": [
+      "lekin",
+      "ammo"
+    ],
+    "acceptEn": [
+      "but"
+    ],
+    "examples": [
+      {
+        "en": "My bag is red, but my book is blue.",
+        "uz": "Sumkam qizil, lekin kitobim koʻk.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "This is a key, but it is not my key.",
+        "uz": "Bu kalit, lekin mening kalitim emas.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "not",
+    "en": "not",
+    "pos": "adv",
+    "ipa": {
+      "us": "nɑːt",
+      "gb": "nɒt"
+    },
+    "uzRead": "not",
+    "uz": [
+      "emas"
+    ],
+    "acceptEn": [
+      "not"
+    ],
+    "examples": [
+      {
+        "en": "This is not my book.",
+        "uz": "Bu mening kitobim emas.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "He is not my brother.",
+        "uz": "U mening akam emas.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "here",
+    "en": "here",
+    "pos": "adv",
+    "ipa": {
+      "us": "hiːr",
+      "gb": "hɪə"
+    },
+    "uzRead": "hiir",
+    "uz": [
+      "shu yerda",
+      "bu yerda"
+    ],
+    "acceptEn": [
+      "here"
+    ],
+    "examples": [
+      {
+        "en": "Your key is here.",
+        "uz": "Kalitingiz shu yerda.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "My friends are here.",
+        "uz": "Doʻstlarim shu yerda.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "with",
+    "en": "with",
+    "pos": "prep",
+    "ipa": {
+      "us": "wɪð",
+      "gb": "wɪð"
+    },
+    "uzRead": "wið",
+    "uz": [
+      "bilan"
+    ],
+    "acceptEn": [
+      "with"
+    ],
+    "examples": [
+      {
+        "en": "I drink coffee with my friend.",
+        "uz": "Men doʻstim bilan qahva ichaman.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "Tea with sugar, please.",
+        "uz": "Shakar bilan choy, iltimos.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "for",
+    "en": "for",
+    "pos": "prep",
+    "ipa": {
+      "us": "fɔːr",
+      "gb": "fɔː"
+    },
+    "uzRead": "for",
+    "uz": [
+      "uchun"
+    ],
+    "acceptEn": [
+      "for"
+    ],
+    "examples": [
+      {
+        "en": "This cake is for you.",
+        "uz": "Bu tort siz uchun.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "The juice is for my son.",
+        "uz": "Sharbat oʻgʻlim uchun.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "of",
+    "en": "of",
+    "pos": "prep",
+    "ipa": {
+      "us": "ʌv",
+      "gb": "ɒv"
+    },
+    "uzRead": "av",
+    "uz": [
+      "-ning"
+    ],
+    "acceptEn": [
+      "of"
+    ],
+    "examples": [
+      {
+        "en": "The door of the house is green.",
+        "uz": "Uyning eshigi yashil.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "A cup of tea, please.",
+        "uz": "Bir piyola choy, iltimos.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "to",
+    "en": "to",
+    "pos": "prep",
+    "ipa": {
+      "us": "tuː",
+      "gb": "tuː"
+    },
+    "uzRead": "tuu",
+    "uz": [
+      "-ga"
+    ],
+    "acceptEn": [
+      "to"
+    ],
+    "examples": [
+      {
+        "en": "Welcome to my house!",
+        "uz": "Uyimga xush kelibsiz!",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "I want to drink water.",
+        "uz": "Men suv ichmoqchiman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "me",
+    "en": "me",
+    "pos": "pron",
+    "ipa": {
+      "us": "miː",
+      "gb": "miː"
+    },
+    "uzRead": "mii",
+    "uz": [
+      "meni",
+      "menga"
+    ],
+    "acceptEn": [
+      "me"
+    ],
+    "examples": [
+      {
+        "en": "Help me, please.",
+        "uz": "Menga yordam bering, iltimos.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "Come with me.",
+        "uz": "Men bilan keling.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "him",
+    "en": "him",
+    "pos": "pron",
+    "ipa": {
+      "us": "hɪm",
+      "gb": "hɪm"
+    },
+    "uzRead": "him",
+    "uz": [
+      "uni (erkak)",
+      "unga (erkak)"
+    ],
+    "acceptEn": [
+      "him"
+    ],
+    "examples": [
+      {
+        "en": "I work with him.",
+        "uz": "Men u bilan ishlayman.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "This coffee is for him.",
+        "uz": "Bu qahva unga.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "us",
+    "en": "us",
+    "pos": "pron",
+    "ipa": {
+      "us": "ʌs",
+      "gb": "ʌs"
+    },
+    "uzRead": "as",
+    "uz": [
+      "bizni",
+      "bizga"
+    ],
+    "acceptEn": [
+      "us"
+    ],
+    "examples": [
+      {
+        "en": "The teacher helps us.",
+        "uz": "Oʻqituvchi bizga yordam beradi.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "Come with us.",
+        "uz": "Biz bilan keling.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "them",
+    "en": "them",
+    "pos": "pron",
+    "ipa": {
+      "us": "ðɛm",
+      "gb": "ðɛm"
+    },
+    "uzRead": "ðem",
+    "uz": [
+      "ularni",
+      "ularga"
+    ],
+    "acceptEn": [
+      "them"
+    ],
+    "examples": [
+      {
+        "en": "The doctor helps them.",
+        "uz": "Shifokor ularga yordam beradi.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "I live with them.",
+        "uz": "Men ular bilan yashayman.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "why",
+    "en": "why",
+    "pos": "adv",
+    "ipa": {
+      "us": "waɪ",
+      "gb": "waɪ"
+    },
+    "uzRead": "way",
+    "uz": [
+      "nega",
+      "nima uchun"
+    ],
+    "acceptEn": [
+      "why"
+    ],
+    "examples": [
+      {
+        "en": "Why are you sad?",
+        "uz": "Nega xafasiz?",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "Why are you here?",
+        "uz": "Nega bu yerdasiz?",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "because",
+    "en": "because",
+    "pos": "conj",
+    "ipa": {
+      "us": "bɪˈkɔːz",
+      "gb": "bɪˈkɒz"
+    },
+    "uzRead": "bikoz",
+    "uz": [
+      "chunki"
+    ],
+    "acceptEn": [
+      "because"
+    ],
+    "examples": [
+      {
+        "en": "I am happy because you are here.",
+        "uz": "Men xursandman, chunki siz shu yerdasiz.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "He is tired because he works every day.",
+        "uz": "U charchagan, chunki u har kuni ishlaydi.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "so",
+    "en": "so",
+    "pos": "conj",
+    "ipa": {
+      "us": "soʊ",
+      "gb": "səʊ"
+    },
+    "uzRead": "sou",
+    "uz": [
+      "shuning uchun"
+    ],
+    "acceptEn": [
+      "so"
+    ],
+    "examples": [
+      {
+        "en": "I am sick, so I am at home.",
+        "uz": "Men kasalman, shuning uchun uydaman.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "It is late, so go home.",
+        "uz": "Kech boʻldi, shuning uchun uyga boring.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
+  },
+  {
+    "id": "too",
+    "en": "too",
+    "pos": "adv",
+    "ipa": {
+      "us": "tuː",
+      "gb": "tuː"
+    },
+    "uzRead": "tuu",
+    "uz": [
+      "ham"
+    ],
+    "acceptEn": [
+      "too"
+    ],
+    "examples": [
+      {
+        "en": "I am happy, too.",
+        "uz": "Men ham xursandman.",
+        "source": {
+          "author": "claude"
+        }
+      },
+      {
+        "en": "My brother is tall, too.",
+        "uz": "Akam ham baland boʻyli.",
+        "source": {
+          "author": "claude"
+        }
+      }
+    ],
+    "cefr": "A1",
+    "lists": [
+      "cefrj",
+      "ngsl"
+    ],
+    "status": "approved",
+    "note": ""
   }
 ]

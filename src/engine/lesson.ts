@@ -3,7 +3,7 @@
  * See docs/LEARNING.md "Lesson composition" and "Exercise types".
  */
 import type { Course, CourseLesson } from '../content/loader';
-import type { HandExercise, Letter, Sound, SoundWord, Word } from '../content/schema';
+import type { HandExercise, Letter, Reading, Sound, SoundWord, Word } from '../content/schema';
 import { itemKey, parseItemKey, type ItemKey } from './items';
 import { shuffle, type Rng } from './rng';
 import { directionOf, type CardRecord, type ExerciseType } from './srs';
@@ -36,7 +36,13 @@ export type Exercise =
       audio: string;
       options: string[];
       answer: string;
-    };
+    }
+  /** Hear (or, with no voice, read) a sentence and pick its Uzbek meaning. */
+  | { type: 'sentence'; item: ItemKey; en: string; audio: boolean; options: string[]; answer: string }
+  /** A question about a text that is heard (`listen`) or shown (`read`). */
+  | { type: 'passage'; item: ItemKey; mode: 'listen' | 'read'; lines: TextLine[]; question: string; options: string[]; answer: string };
+
+export type TextLine = Reading['lines'][number];
 
 export interface MatchPair {
   en: string;
@@ -47,7 +53,8 @@ export type Step =
   | { kind: 'grammar'; topicId: string }
   | { kind: 'flashcard'; item: ItemKey }
   | { kind: 'exercise'; exercise: Exercise }
-  | { kind: 'match'; pairs: MatchPair[] };
+  | { kind: 'match'; pairs: MatchPair[] }
+  | { kind: 'text'; lines: TextLine[]; translated: boolean };
 
 export interface ComposeContext {
   course: Course;
@@ -345,13 +352,88 @@ function soundLessonExercises(lesson: CourseLesson, ctx: ComposeContext): Exerci
   return chain([first, extra, again], ctx);
 }
 
+// ---------------------------------------------------------------------------
+// Reading and listening
+
+const FUNCTION_WORDS = "a an the is are am was were do does did don't isn't and or but not me him us them to of for with i'm it's he's she's".split(' ');
+
+/** Lowercase English words of a sentence. */
+export function courseTokens(s: string): string[] {
+  return s.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+}
+
+/** Every English word taught by these lessons, plus basic function words. */
+export function taughtTokens(course: Course, lessons: CourseLesson[]): Set<string> {
+  return new Set([...FUNCTION_WORDS, ...lessons.flatMap((l) => l.words.flatMap((w) => courseTokens(course.words.get(w)!.en)))]);
+}
+
+/** The `count` words whose first example has the fewest words the learner has not been taught. */
+export function easiestSentences(words: Word[], known: ReadonlySet<string>, count: number): Word[] {
+  const unknown = (w: Word) => courseTokens(w.examples[0]!.en).filter((t) => !known.has(t) && !known.has(t.replace(/e?s$/, ''))).length;
+  return words
+    .map((w) => ({ w, n: unknown(w) }))
+    .sort((a, b) => a.n - b.n)
+    .slice(0, count)
+    .map((x) => x.w);
+}
+
+/** The meaning of a word's first example and three other examples' meanings, shuffled. */
+export function sentenceOptions(word: Word, among: Word[], rng: Rng): string[] {
+  const { uz } = word.examples[0]!;
+  const others = shuffle([...new Set(among.map((w) => w.examples[0]!.uz))], rng).filter((s) => s !== uz);
+  return shuffle([uz, ...others.slice(0, OPTIONS - 1)], rng);
+}
+
+export const READING_SENTENCES = 5;
+
+/** Sentences → hear the text, 2 questions → read it, 2 questions → the text with its translation. */
+function composeReading(lesson: CourseLesson, ctx: ComposeContext): Step[] {
+  const { course, rng, audio } = ctx;
+  const { lines, questions } = lesson.reading!;
+  const unit = course.units.find((u) => u.id === lesson.unitId)!;
+  const taught = course.units.filter((u) => u.order <= unit.order).flatMap((u) => u.lessons);
+  const words = shuffle([...new Set(unit.lessons.flatMap((l) => l.words))], rng).map((id) => course.words.get(id)!);
+  const sentences = easiestSentences(words, taughtTokens(course, taught), READING_SENTENCES).map((w): Step => {
+    const { en, uz } = w.examples[0]!;
+    return { kind: 'exercise', exercise: { type: 'sentence', item: itemKey('text', `${lesson.id}:${w.id}`), en, audio, options: sentenceOptions(w, words, rng), answer: uz } };
+  });
+  const asked = questions.map((q, i): Step => ({
+    kind: 'exercise',
+    exercise: {
+      type: 'passage',
+      item: itemKey('text', `${lesson.id}:${i + 1}`),
+      mode: audio && i < 2 ? 'listen' : 'read',
+      lines,
+      question: q.uz,
+      options: shuffle([q.answer, ...q.wrong], rng),
+      answer: q.answer,
+    },
+  }));
+  const byEar = audio ? 2 : 0;
+  return [
+    ...sentences,
+    ...asked.slice(0, byEar),
+    { kind: 'text', lines, translated: false },
+    ...asked.slice(byEar),
+    { kind: 'text', lines, translated: true },
+  ];
+}
+
 function withLesson(ctx: ComposeContext, lesson: CourseLesson): ComposeContext {
   return { ...ctx, introduced: new Set([...ctx.introduced, ...lesson.items]) };
+}
+
+/** Puts a missed exercise back: before the closing match round or translation, else at the end. */
+export function requeueStep(steps: Step[], step: Step): void {
+  const last = steps[steps.length - 1];
+  const closing = last?.kind === 'match' || (last?.kind === 'text' && last.translated);
+  steps.splice(closing ? steps.length - 1 : steps.length, 0, step);
 }
 
 export function composeLesson(lessonId: string, baseCtx: ComposeContext): Step[] {
   const lesson = baseCtx.course.lessons.get(lessonId);
   if (!lesson) throw new Error(`unknown lesson ${lessonId}`);
+  if (lesson.reading) return composeReading(lesson, baseCtx);
   const ctx = withLesson(baseCtx, lesson);
   const { course } = ctx;
   const steps: Step[] = [];
@@ -417,6 +499,8 @@ export function reviewExercise(key: ItemKey, card: CardRecord | undefined, ctx: 
       const pair = s.pairs[Math.floor(ctx.rng() * s.pairs.length)]!;
       return pairExercise(s, pair, ctx.rng() < 0.5 ? 0 : 1, ctx);
     }
+    case 'text':
+      return null;
   }
 }
 

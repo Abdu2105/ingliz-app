@@ -138,6 +138,9 @@ export function validateContent(raw: RawContent): ValidationResult {
       for (const w of lesson.words) if (!wordIds.has(w)) errors.push(`${at} ${lesson.id}: unknown word "${w}"`);
       for (const l of lesson.letters) if (!letterIds.has(l)) errors.push(`${at} ${lesson.id}: unknown letter "${l}"`);
       for (const s of lesson.sounds) if (!soundIds.has(s)) errors.push(`${at} ${lesson.id}: unknown sound "${s}"`);
+      for (const q of lesson.reading?.questions ?? []) {
+        if (new Set([q.answer, ...q.wrong]).size !== 4) errors.push(`${at} ${lesson.id}: repeated options in "${q.uz}"`);
+      }
       if (lesson.grammar !== undefined) {
         if (!grammarIds.has(lesson.grammar)) errors.push(`${at} ${lesson.id}: unknown grammar topic "${lesson.grammar}"`);
         else if (!unit.grammar.includes(lesson.grammar))

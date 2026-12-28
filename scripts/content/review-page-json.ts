@@ -22,10 +22,10 @@ interface UnitFile {
   order: number;
   title: string;
   grammar?: string[];
-  lessons: { words?: string[] }[];
+  lessons: { id: string; words?: string[] }[];
 }
 
-const KIND_ORDER = ['letter', 'sound', 'word', 'example', 'grammar'];
+const KIND_ORDER = ['letter', 'sound', 'word', 'example', 'grammar', 'text'];
 const UNIT0_TITLE = 'Alifbo va tovushlar';
 
 const [out, ...flags] = process.argv.slice(2);
@@ -59,6 +59,7 @@ for (const unit of units) {
 /** The unit a review row belongs to: unit 0 for letters and sounds, else the unit teaching it. */
 function unitOf(row: ReviewRow): number {
   if (row.kind === 'letter' || row.kind === 'sound') return 0;
+  if (row.kind === 'text') return units.find((u) => u.lessons.some((l) => l.id === row.id))!.order;
   const unit = row.kind === 'grammar' ? unitOfGrammar.get(row.id) : unitOfWord.get(row.id.split('#')[0]!);
   if (unit === undefined) throw new Error(`${row.kind} ${row.id} is in no unit`);
   return unit;
@@ -100,6 +101,8 @@ for (const item of items) {
   if (item.kind === 'word') ordered.push(...extraExamples.filter((e) => e.id.split('#')[0] === item.id));
 }
 
-const sections = units.map((unit) => ({ n: unit.order, title: unit.order === 0 ? UNIT0_TITLE : unit.title }));
+// Only units with something to review, so the page's next/previous buttons skip the rest.
+const used = new Set(ordered.map((item) => item.sec));
+const sections = units.filter((unit) => used.has(unit.order)).map((unit) => ({ n: unit.order, title: unit.order === 0 ? UNIT0_TITLE : unit.title }));
 writeFileSync(out, `{"collection":${JSON.stringify(collection)},"sections":${JSON.stringify(sections)},"items":[\n${ordered.map((i) => JSON.stringify(i)).join(',\n')}\n]}\n`);
 console.log(`review:page-json — ${out}: ${ordered.length} items in ${sections.length} sections, collection ${collection}`);
