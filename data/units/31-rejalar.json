@@ -32,7 +32,7 @@
             "an",
             "dream"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -59,7 +59,7 @@
             "buying",
             "decide"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -84,7 +84,7 @@
             "needs",
             "an"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -103,7 +103,7 @@
       "id": "u31r",
       "title": "Oʻqish va tinglash",
       "reading": {
-        "status": "draft",
+        "status": "approved",
         "lines": [
           {
             "who": "Mary",

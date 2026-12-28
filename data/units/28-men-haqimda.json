@@ -31,7 +31,7 @@
           "distractors": [
             "who"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -66,7 +66,7 @@
             "lives",
             "both"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -91,7 +91,7 @@
             "loves",
             "really"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -110,7 +110,7 @@
       "id": "u28r",
       "title": "Oʻqish va tinglash",
       "reading": {
-        "status": "draft",
+        "status": "approved",
         "lines": [
           {
             "en": "Hello! My first name is Sara. My last name is Brown.",

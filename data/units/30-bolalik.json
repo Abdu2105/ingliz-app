@@ -30,7 +30,7 @@
             "said",
             "tell"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -58,7 +58,7 @@
             "does",
             "him"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -86,7 +86,7 @@
             "don't",
             "hide"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -106,7 +106,7 @@
       "id": "u30r",
       "title": "Oʻqish va tinglash",
       "reading": {
-        "status": "draft",
+        "status": "approved",
         "lines": [
           {
             "who": "Anna",

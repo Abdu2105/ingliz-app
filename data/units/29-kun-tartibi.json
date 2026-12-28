@@ -28,7 +28,7 @@
             "for",
             "towel"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -58,7 +58,7 @@
             "begin",
             "in"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -85,7 +85,7 @@
             "during",
             "works"
           ],
-          "status": "draft",
+          "status": "approved",
           "note": ""
         }
       ]
@@ -105,7 +105,7 @@
       "id": "u29r",
       "title": "Oʻqish va tinglash",
       "reading": {
-        "status": "draft",
+        "status": "approved",
         "lines": [
           {
             "en": "Tom is a cook in a busy cafe.",
