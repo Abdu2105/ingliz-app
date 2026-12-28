@@ -57,7 +57,7 @@ Light-touch. Motivation for one beginner, not competition.
 Progress exists only on the phone, so the app protects it.
 - **Export**: versioned JSON saved as `inglizcha-zaxira-YYYY-MM-DD.txt` (`text/plain`), shared through the Web Share API (to Telegram "Saved Messages"), or downloaded as a fallback. It is `.txt` because Chrome on Android shares only allow-listed file types and `.json` is not one of them. Import accepts `.txt` and `.json`.
 - **Import**: validate the file, show what it contains, and replace progress only after confirmation.
-- **Reminder**: show a gentle reminder when the last backup is 14+ days old. With no backup yet, the 14 days count from the first finished lesson.
+- **Reminder**: show a gentle reminder when the last backup is 14+ days old. With no backup yet, the 14 days count from the first finished or skipped lesson.
 - **File format**: `{ app: "inglizcha", format: 1, exportedAt, data }`. A file from a newer format is refused with a request to update the app.
 - **Import replaces everything**, settings included (name, goal, theme…), not only progress.
 - **Persistent storage**: call `navigator.storage.persist()` after the first finished lesson.

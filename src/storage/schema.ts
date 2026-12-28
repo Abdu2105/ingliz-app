@@ -23,6 +23,7 @@ export const Meta = z.object({
   xp: z.number().int().min(0).default(0),
   bestStreak: z.number().int().min(0).default(0),
   lastBackupAt: z.number().optional(),
+  /** First finished or skipped lesson; the backup reminder counts from it. */
   firstLessonAt: z.number().optional(),
   persistRequested: z.boolean().default(false),
   /** uzRead was switched off once after the last A1 unit; never switched off automatically again. */

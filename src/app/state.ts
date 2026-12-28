@@ -280,6 +280,8 @@ export class App {
       this.lessons.set(rec.id, rec);
       await this.repo.putLesson(rec);
     }
+    // Skips are progress worth backing up too, so they start the reminder clock.
+    if (lessons.length && this.meta.firstLessonAt === undefined) await this.updateMeta({ firstLessonAt: this.now() });
   }
 
   private async maybeRequestPersist(): Promise<void> {

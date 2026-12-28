@@ -14,6 +14,7 @@ import {
   skipBudgetLeft,
   skipCounts,
   skippedUnitRecord,
+  testScoreToShow,
 } from '../src/engine/skip';
 import { newCard, Rating, reviewCard, type CardRecord } from '../src/engine/srs';
 import { validRaw, type Loose } from './fixtures/content';
@@ -97,6 +98,22 @@ describe('skippedUnitRecord', () => {
       bestScore: 0.5,
       attempts: 2,
     });
+  });
+});
+
+describe('testScoreToShow', () => {
+  it('shows nothing before the first attempt', () => {
+    expect(testScoreToShow(undefined)).toBeUndefined();
+    expect(testScoreToShow({ id: 'u01', passedAt: T0, bestScore: 0, attempts: 0 })).toBeUndefined();
+  });
+
+  it('shows the best score of a passed or a failed test', () => {
+    expect(testScoreToShow({ id: 'u01', passedAt: T0, bestScore: 0.9, attempts: 1 })).toBe(0.9);
+    expect(testScoreToShow({ id: 'u01', bestScore: 0.5, attempts: 1 })).toBe(0.5);
+  });
+
+  it('hides a failing score on a skipped unit, which already shows a tick', () => {
+    expect(testScoreToShow({ id: 'u01', passedAt: T0, bestScore: 0.5, attempts: 1 })).toBeUndefined();
   });
 });
 

@@ -67,6 +67,16 @@ function unitSkippedOn(u: UnitRecord, day: string): boolean {
   return u.passedAt !== undefined && u.bestScore < UNIT_TEST_PASS && dayKey(u.passedAt) === day;
 }
 
+/**
+ * The unit-test score to show on the path. A skipped unit is ticked although its test was never
+ * passed, so a failing score is hidden there: next to the tick it would read as a contradiction.
+ */
+export function testScoreToShow(u: UnitRecord | undefined): number | undefined {
+  if (!u || u.attempts === 0) return undefined;
+  if (u.passedAt !== undefined && u.bestScore < UNIT_TEST_PASS) return undefined;
+  return u.bestScore;
+}
+
 export function skipBudgetLeft(course: Course, p: Progress, now: number): number {
   const today = dayKey(now);
   const unitIds = new Set(course.units.map((u) => u.id));

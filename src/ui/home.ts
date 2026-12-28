@@ -1,7 +1,7 @@
 /** Bosh: streak, XP, the daily-goal ring, the lesson path and the Boshlash button. */
 import { lessonState, nextStep, testState, unitState } from '../engine/path';
 import { buildSession } from '../engine/session';
-import { canSkipUnit, lessonToSkip, SKIP_COST } from '../engine/skip';
+import { canSkipUnit, lessonToSkip, SKIP_COST, testScoreToShow } from '../engine/skip';
 import { backupReminderDue, daysSince } from '../storage/backup';
 import { uz } from '../i18n/uz';
 import { h, ICONS, svgIcon } from './dom';
@@ -114,8 +114,7 @@ export function renderHome(shell: Shell, el: HTMLElement): void {
     }
     if (unit.playable) {
       const ts = testState(app.course, progress, unit.id, opts);
-      const rec = progress.units.get(unit.id);
-      const best = rec && rec.attempts > 0 ? rec.bestScore : undefined;
+      const best = testScoreToShow(progress.units.get(unit.id));
       section.append(
         h(
           'button',

@@ -5,6 +5,7 @@ import { loadCourse } from '../src/content/loader';
 import type { ItemKey } from '../src/engine/items';
 import { SessionLog } from '../src/engine/results';
 import { lessonXp } from '../src/engine/xp';
+import { backupReminderDue } from '../src/storage/backup';
 import { openAppDb } from '../src/storage/db';
 import { Repo } from '../src/storage/repo';
 import { AppDataSchema, defaultMeta, defaultSettings, type AppData } from '../src/storage/schema';
@@ -155,7 +156,6 @@ describe('App skipping ("Bilaman")', () => {
     expect(app.cards.get('l:b')!.stability).toBe(21);
     expect(app.meta.xp).toBe(0);
     expect(app.today()).toEqual(emptyDayFor(app));
-    expect(app.meta.firstLessonAt).toBeUndefined();
     expect(app.skipBudgetLeft()).toBe(2);
 
     const saved = await repo.loadAll(T0);
@@ -201,6 +201,17 @@ describe('App skipping ("Bilaman")', () => {
     expect(await app.skipUnit('u01')).toBe(false);
     vi.setSystemTime(T0 + DAY);
     expect(await app.skipUnit('u01')).toBe(true);
+  });
+
+  it('starts the backup reminder clock with the first skip, and keeps it on later ones', async () => {
+    const { app, repo } = await makeApp();
+    await app.skipLesson('u00l1');
+    vi.setSystemTime(T0 + DAY);
+    await app.skipUnit('u01');
+    expect(app.meta.firstLessonAt).toBe(T0);
+    const saved = await repo.loadAll(T0);
+    expect(saved.meta.firstLessonAt).toBe(T0);
+    expect(backupReminderDue(saved.meta, T0 + 14 * DAY)).toBe(true);
   });
 
   it('refuses a unit already passed', async () => {
